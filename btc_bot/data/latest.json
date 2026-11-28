@@ -1,5 +1,5 @@
 {
- "asof": 1795903200,
+ "asof": 1795905000,
  "cfg": {
   "n": 20,
   "m": 10,
@@ -18,12 +18,12 @@
    "ready": true,
    "signal_on": false,
    "held": false,
-   "entry_level": 76200.0,
+   "entry_level": 75734.51,
    "exit_level": 55130.0,
-   "atr": 2856.904944726743,
+   "atr": 2780.6321974904063,
    "stop": null,
    "active_stop": null,
-   "last_close": 59299.69,
+   "last_close": 59347.08,
    "completed_days": 20
   },
   "SHORT": {
@@ -32,13 +32,13 @@
    "signal_on": true,
    "held": false,
    "entry_level": 55130.0,
-   "exit_level": 65268.0,
-   "atr": 2856.904944726743,
+   "exit_level": 64603.12,
+   "atr": 2780.6321974904063,
    "stop": 84110.84975023146,
-   "active_stop": 65268.0,
-   "last_close": 59299.69,
+   "active_stop": 64603.12,
+   "last_close": 59347.08,
    "completed_days": 20
   }
  },
- "updated_utc": "2026-11-28T22:01:11+00:00"
+ "updated_utc": "2026-11-28T22:30:16+00:00"
 }

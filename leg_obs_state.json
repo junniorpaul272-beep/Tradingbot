@@ -4,8 +4,8 @@
     "methodology_version": 3,
     "leg_id": "BEARISH|1.31365|1.30738",
     "opened_at": "2026-11-30T07:02:21.382199+00:00",
-    "bars_open": 3,
-    "last_processed_candle": "2026-11-30T07:05:00+00:00",
+    "bars_open": 4,
+    "last_processed_candle": "2026-11-30T07:10:00+00:00",
     "fate": null,
     "resolved_at": null,
     "formation_state": {
@@ -43,7 +43,7 @@
         "detail": "Leg formed \u2014 Bearish (via CHoCH)"
       }
     ],
-    "_tl_last_break_count": null,
+    "_tl_last_break_count": 3,
     "_tl_choch_active": false,
     "_tl_last_phase": "expansion"
   },
@@ -60,5 +60,5 @@
     "BEARISH|1.32246|1.31970"
   ],
   "methodology_version": 3,
-  "_persisted_at": "2026-11-30T07:17:24.556823+00:00"
+  "_persisted_at": "2026-11-30T07:22:20.681748+00:00"
 }

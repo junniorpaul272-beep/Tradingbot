@@ -1,24 +1,28 @@
 {
   "open": {
-    "id": "1e9f40c2c404",
+    "id": "0999dfa3c99e",
     "methodology_version": 1,
-    "leg_id": "BEARISH|1.31365|1.30606",
-    "opened_at": "2026-11-30T11:04:36.826903+00:00",
-    "bars_open": 23,
-    "last_processed_candle": "2026-11-30T12:50:00+00:00",
+    "leg_id": "BEARISH|1.31365|1.30555",
+    "opened_at": "2026-11-30T13:04:32.086034+00:00",
+    "bars_open": 0,
+    "last_processed_candle": "2026-11-30T12:55:00+00:00",
     "macro_bias": "BEARISH",
     "phase": "expansion",
     "watch_codes": [
       "PULLBACK_TO_FIB_POCKET"
     ],
     "caution_codes": [
+      "UNSWEPT_CHOCH",
       "ATR_INCOMPATIBLE"
     ],
     "reasons": [
       "HTF bias: BEARISH",
-      "1H volatility expanding",
-      "Low-ATR warning \u2014 4.3p, below the 6p floor",
-      "2.1 ATR from EMA_100 \u2014 extended"
+      "Fresh 15M BOS aligned with bias",
+      "15M CHoCH confirming direction",
+      "Order block already mitigated",
+      "Very-low-ATR warning \u2014 3.8p, below the 4p floor",
+      "3 breaks into this leg \u2014 getting old",
+      "2.6 ATR from EMA_100 \u2014 extended"
     ],
     "materialized_codes": [],
     "materialized_at_bar": {},
@@ -27,14 +31,14 @@
     "resolved_at": null,
     "tags": {
       "phase": "expansion",
-      "atr_5m_pips": 4.32389656293492,
-      "break_count": 2,
-      "campaign_continuation_count": 50,
+      "atr_5m_pips": 3.7589403288181567,
+      "break_count": 3,
+      "campaign_continuation_count": 74,
       "num_watch_codes": 1,
-      "num_caution_codes": 1,
-      "very_low_atr_warning": false
+      "num_caution_codes": 2,
+      "very_low_atr_warning": true
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-11-30T12:59:28.706056+00:00"
+  "_persisted_at": "2026-11-30T13:04:35.325803+00:00"
 }

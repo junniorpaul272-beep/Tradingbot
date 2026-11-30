@@ -12,7 +12,7 @@
     "hit_3r": 8
   },
   "EXP2_FIB": {
-    "logged": 9964,
+    "logged": 9969,
     "resolved": 9850,
     "wins": 2734,
     "losses": 7116,
@@ -67,7 +67,7 @@
     "hit_3r": 0
   },
   "EXP7_TIER_ATR": {
-    "logged": 218,
+    "logged": 219,
     "resolved": 177,
     "wins": 86,
     "losses": 91,
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-11-30T08:27:23.230313+00:00"
+  "_persisted_at": "2026-11-30T08:32:19.838926+00:00"
 }

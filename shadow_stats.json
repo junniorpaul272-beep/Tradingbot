@@ -68,11 +68,11 @@
   },
   "EXP7_TIER_ATR": {
     "logged": 226,
-    "resolved": 184,
-    "wins": 90,
+    "resolved": 185,
+    "wins": 91,
     "losses": 94,
-    "timed_out": 126,
-    "sum_r": 7.417727004256476,
+    "timed_out": 127,
+    "sum_r": 8.15619112191999,
     "hit_1r": 41,
     "hit_2r": 13,
     "hit_3r": 3
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-01T13:22:28.147089+00:00"
+  "_persisted_at": "2026-12-01T13:27:21.190708+00:00"
 }

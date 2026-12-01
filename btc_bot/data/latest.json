@@ -1,5 +1,5 @@
 {
- "asof": 1796112000,
+ "asof": 1796113800,
  "cfg": {
   "n": 20,
   "m": 10,
@@ -23,7 +23,7 @@
    "atr": 2779.7135582350916,
    "stop": null,
    "active_stop": null,
-   "last_close": 60697.85,
+   "last_close": 60661.44,
    "completed_days": 20
   },
   "SHORT": {
@@ -36,9 +36,9 @@
    "atr": 2779.7135582350916,
    "stop": 84110.84975023146,
    "active_stop": 64603.12,
-   "last_close": 60697.85,
+   "last_close": 60661.44,
    "completed_days": 20
   }
  },
- "updated_utc": "2026-12-01T08:01:18+00:00"
+ "updated_utc": "2026-12-01T08:30:26+00:00"
 }

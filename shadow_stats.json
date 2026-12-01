@@ -12,14 +12,14 @@
     "hit_3r": 8
   },
   "EXP2_FIB": {
-    "logged": 10197,
-    "resolved": 10079,
+    "logged": 10199,
+    "resolved": 10087,
     "wins": 2794,
-    "losses": 7285,
+    "losses": 7293,
     "timed_out": 499,
-    "sum_r": 386.3373471499526,
-    "hit_1r": 5975,
-    "hit_2r": 4125,
+    "sum_r": 378.3373471499526,
+    "hit_1r": 5977,
+    "hit_2r": 4127,
     "hit_3r": 3121
   },
   "EXP3_POI": {
@@ -89,7 +89,7 @@
     "hit_3r": 565
   },
   "EXP8_CISD": {
-    "logged": 259,
+    "logged": 260,
     "resolved": 259,
     "wins": 76,
     "losses": 183,
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-01T12:32:17.448723+00:00"
+  "_persisted_at": "2026-12-01T12:37:29.923739+00:00"
 }

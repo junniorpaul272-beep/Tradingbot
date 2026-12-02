@@ -12,12 +12,12 @@
     "hit_3r": 8
   },
   "EXP2_FIB": {
-    "logged": 10320,
-    "resolved": 10216,
+    "logged": 10324,
+    "resolved": 10218,
     "wins": 2835,
-    "losses": 7381,
+    "losses": 7383,
     "timed_out": 516,
-    "sum_r": 394.82551183458713,
+    "sum_r": 392.82551183458713,
     "hit_1r": 6041,
     "hit_2r": 4167,
     "hit_3r": 3157
@@ -46,11 +46,11 @@
   },
   "EXP5_ABLATION": {
     "logged": 1074,
-    "resolved": 948,
+    "resolved": 950,
     "wins": 457,
-    "losses": 491,
+    "losses": 493,
     "timed_out": 733,
-    "sum_r": 10.493926866948875,
+    "sum_r": 8.493926866948875,
     "hit_1r": 149,
     "hit_2r": 41,
     "hit_3r": 13
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-02T10:22:34.185189+00:00"
+  "_persisted_at": "2026-12-02T10:27:28.558809+00:00"
 }

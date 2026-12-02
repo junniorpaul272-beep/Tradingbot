@@ -2,24 +2,24 @@
   "_methodology_version": 2,
   "EXP1_STRUCTURE": {
     "logged": 554,
-    "resolved": 531,
-    "wins": 277,
+    "resolved": 532,
+    "wins": 278,
     "losses": 254,
-    "timed_out": 425,
-    "sum_r": 32.81157409848456,
+    "timed_out": 426,
+    "sum_r": 32.81931603396843,
     "hit_1r": 73,
     "hit_2r": 22,
     "hit_3r": 8
   },
   "EXP2_FIB": {
     "logged": 10272,
-    "resolved": 10153,
-    "wins": 2822,
-    "losses": 7331,
-    "timed_out": 499,
-    "sum_r": 424.3373471499526,
-    "hit_1r": 6018,
-    "hit_2r": 4161,
+    "resolved": 10170,
+    "wins": 2835,
+    "losses": 7335,
+    "timed_out": 516,
+    "sum_r": 440.82551183458713,
+    "hit_1r": 6031,
+    "hit_2r": 4165,
     "hit_3r": 3155
   },
   "EXP3_POI": {
@@ -46,11 +46,11 @@
   },
   "EXP5_ABLATION": {
     "logged": 1070,
-    "resolved": 945,
-    "wins": 454,
+    "resolved": 948,
+    "wins": 457,
     "losses": 491,
-    "timed_out": 730,
-    "sum_r": 10.470701060497284,
+    "timed_out": 733,
+    "sum_r": 10.493926866948875,
     "hit_1r": 149,
     "hit_2r": 41,
     "hit_3r": 13
@@ -68,17 +68,17 @@
   },
   "EXP7_TIER_ATR": {
     "logged": 227,
-    "resolved": 185,
-    "wins": 91,
+    "resolved": 186,
+    "wins": 92,
     "losses": 94,
-    "timed_out": 127,
-    "sum_r": 8.15619112191999,
+    "timed_out": 128,
+    "sum_r": 8.162918762372618,
     "hit_1r": 41,
     "hit_2r": 13,
     "hit_3r": 3
   },
   "EXPE_REJECTED_LIVE": {
-    "logged": 1161,
+    "logged": 1162,
     "resolved": 1138,
     "wins": 448,
     "losses": 690,
@@ -90,13 +90,13 @@
   },
   "EXP8_CISD": {
     "logged": 263,
-    "resolved": 260,
+    "resolved": 263,
     "wins": 76,
-    "losses": 184,
+    "losses": 187,
     "timed_out": 52,
-    "sum_r": -23.676128647926667,
-    "hit_1r": 113,
-    "hit_2r": 66,
+    "sum_r": -26.676128647926667,
+    "hit_1r": 116,
+    "hit_2r": 69,
     "hit_3r": 38
   },
   "EXP4_POLICY_LAB": {
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-01T15:57:23.914149+00:00"
+  "_persisted_at": "2026-12-02T07:02:44.933796+00:00"
 }

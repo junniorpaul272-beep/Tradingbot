@@ -4,8 +4,8 @@
     "methodology_version": 3,
     "leg_id": "BEARISH|1.31365|1.30156",
     "opened_at": "2026-12-01T07:02:27.184414+00:00",
-    "bars_open": 107,
-    "last_processed_candle": "2026-12-01T15:45:00+00:00",
+    "bars_open": 206,
+    "last_processed_candle": "2026-12-02T06:50:00+00:00",
     "fate": null,
     "resolved_at": null,
     "formation_state": {
@@ -69,7 +69,7 @@
       }
     ],
     "_tl_last_break_count": 1,
-    "_tl_choch_active": true,
+    "_tl_choch_active": false,
     "_tl_last_phase": "exhaustion"
   },
   "closed_ids": [
@@ -85,5 +85,5 @@
     "BEARISH|1.32246|1.31970"
   ],
   "methodology_version": 3,
-  "_persisted_at": "2026-12-01T15:57:23.800040+00:00"
+  "_persisted_at": "2026-12-02T07:02:44.920846+00:00"
 }

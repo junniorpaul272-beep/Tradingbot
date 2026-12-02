@@ -4,8 +4,8 @@
     "methodology_version": 1,
     "leg_id": "BEARISH|1.31365|1.30156",
     "opened_at": "2026-12-01T07:00:34.125473+00:00",
-    "bars_open": 210,
-    "last_processed_candle": "2026-12-02T07:05:00+00:00",
+    "bars_open": 211,
+    "last_processed_candle": "2026-12-02T07:10:00+00:00",
     "macro_bias": "BEARISH",
     "phase": "expansion",
     "watch_codes": [
@@ -23,10 +23,12 @@
       "3.3 ATR from EMA_100 \u2014 extended"
     ],
     "materialized_codes": [
-      "PULLBACK_TO_FIB_POCKET"
+      "PULLBACK_TO_FIB_POCKET",
+      "PULLBACK_TO_OB"
     ],
     "materialized_at_bar": {
-      "PULLBACK_TO_FIB_POCKET": 13
+      "PULLBACK_TO_FIB_POCKET": 13,
+      "PULLBACK_TO_OB": 211
     },
     "fate": null,
     "leg_fate": null,
@@ -42,5 +44,5 @@
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-02T07:15:37.472318+00:00"
+  "_persisted_at": "2026-12-02T07:20:42.044393+00:00"
 }

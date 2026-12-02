@@ -4,8 +4,8 @@
     "methodology_version": 3,
     "leg_id": "BEARISH|1.31365|1.30156",
     "opened_at": "2026-12-01T07:02:27.184414+00:00",
-    "bars_open": 242,
-    "last_processed_candle": "2026-12-02T09:50:00+00:00",
+    "bars_open": 243,
+    "last_processed_candle": "2026-12-02T09:55:00+00:00",
     "fate": null,
     "resolved_at": null,
     "formation_state": {
@@ -71,11 +71,16 @@
         "bar": 210,
         "kind": "zone_touch",
         "detail": "Tier 1 zone touched (Order Block)"
+      },
+      {
+        "bar": 243,
+        "kind": "phase_change",
+        "detail": "Phase changed: exhaustion \u2192 expansion"
       }
     ],
     "_tl_last_break_count": 1,
     "_tl_choch_active": false,
-    "_tl_last_phase": "exhaustion"
+    "_tl_last_phase": "expansion"
   },
   "closed_ids": [
     "BULLISH|1.35498|1.34751",
@@ -90,5 +95,5 @@
     "BEARISH|1.32246|1.31970"
   ],
   "methodology_version": 3,
-  "_persisted_at": "2026-12-02T10:02:22.783816+00:00"
+  "_persisted_at": "2026-12-02T10:07:20.755071+00:00"
 }

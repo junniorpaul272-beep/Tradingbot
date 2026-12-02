@@ -45,7 +45,7 @@
     "hit_3r": 0
   },
   "EXP5_ABLATION": {
-    "logged": 1071,
+    "logged": 1072,
     "resolved": 948,
     "wins": 457,
     "losses": 491,
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-02T07:32:27.267586+00:00"
+  "_persisted_at": "2026-12-02T07:37:20.241364+00:00"
 }

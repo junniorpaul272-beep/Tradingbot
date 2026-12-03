@@ -12,7 +12,7 @@
     "hit_3r": 8
   },
   "EXP2_FIB": {
-    "logged": 10440,
+    "logged": 10442,
     "resolved": 10336,
     "wins": 2847,
     "losses": 7489,
@@ -79,11 +79,11 @@
   },
   "EXPE_REJECTED_LIVE": {
     "logged": 1164,
-    "resolved": 1139,
+    "resolved": 1140,
     "wins": 448,
-    "losses": 691,
+    "losses": 692,
     "timed_out": 115,
-    "sum_r": 393.6078391805515,
+    "sum_r": 392.6078391805515,
     "hit_1r": 777,
     "hit_2r": 649,
     "hit_3r": 565
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-03T07:12:30.232168+00:00"
+  "_persisted_at": "2026-12-03T07:17:26.488738+00:00"
 }

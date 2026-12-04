@@ -1,7 +1,7 @@
 {
   "_methodology_version": 2,
   "EXP1_STRUCTURE": {
-    "logged": 565,
+    "logged": 566,
     "resolved": 537,
     "wins": 279,
     "losses": 258,
@@ -45,7 +45,7 @@
     "hit_3r": 0
   },
   "EXP5_ABLATION": {
-    "logged": 1093,
+    "logged": 1094,
     "resolved": 965,
     "wins": 460,
     "losses": 505,
@@ -78,12 +78,12 @@
     "hit_3r": 3
   },
   "EXPE_REJECTED_LIVE": {
-    "logged": 1171,
-    "resolved": 1147,
+    "logged": 1172,
+    "resolved": 1148,
     "wins": 448,
-    "losses": 699,
+    "losses": 700,
     "timed_out": 118,
-    "sum_r": 388.298282748013,
+    "sum_r": 387.298282748013,
     "hit_1r": 779,
     "hit_2r": 650,
     "hit_3r": 565
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-04T09:17:22.044396+00:00"
+  "_persisted_at": "2026-12-04T09:22:21.042150+00:00"
 }

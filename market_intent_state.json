@@ -1,11 +1,11 @@
 {
   "open": {
-    "id": "ef5c30327b19",
+    "id": "d82d0d94bc42",
     "methodology_version": 1,
-    "leg_id": "BEARISH|1.31365|1.29440",
-    "opened_at": "2026-12-04T07:00:39.609245+00:00",
-    "bars_open": 12,
-    "last_processed_candle": "2026-12-04T07:50:00+00:00",
+    "leg_id": "BEARISH|1.31365|1.29354",
+    "opened_at": "2026-12-04T08:05:27.314900+00:00",
+    "bars_open": 0,
+    "last_processed_candle": "2026-12-04T07:55:00+00:00",
     "macro_bias": "BEARISH",
     "phase": "exhaustion",
     "watch_codes": [
@@ -13,15 +13,16 @@
       "SWEEP_AND_RECLAIM"
     ],
     "caution_codes": [
+      "AGING_CAMPAIGN",
       "ATR_INCOMPATIBLE"
     ],
     "reasons": [
       "HTF bias: BEARISH",
       "Fresh 15M BOS aligned with bias",
       "Order block already mitigated",
-      "Very-low-ATR warning \u2014 3.5p, below the 4p floor",
+      "Very-low-ATR warning \u2014 3.9p, below the 4p floor",
       "4 breaks into this leg \u2014 getting old",
-      "5.4 ATR from EMA_100 \u2014 extended"
+      "6.1 ATR from EMA_100 \u2014 extended"
     ],
     "materialized_codes": [],
     "materialized_at_bar": {},
@@ -30,14 +31,14 @@
     "resolved_at": null,
     "tags": {
       "phase": "exhaustion",
-      "atr_5m_pips": 3.5212779723708154,
+      "atr_5m_pips": 3.8600210884019126,
       "break_count": 4,
-      "campaign_continuation_count": 1,
+      "campaign_continuation_count": 14,
       "num_watch_codes": 2,
-      "num_caution_codes": 1,
+      "num_caution_codes": 2,
       "very_low_atr_warning": true
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-04T08:00:33.584397+00:00"
+  "_persisted_at": "2026-12-04T08:05:30.221047+00:00"
 }

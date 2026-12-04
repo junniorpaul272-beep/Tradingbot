@@ -1,16 +1,16 @@
 {
   "open": {
-    "id": "57a69f1a6755",
+    "id": "ef5c30327b19",
     "methodology_version": 1,
-    "leg_id": "BEARISH|1.31365|1.29584",
-    "opened_at": "2026-12-03T07:00:38.704509+00:00",
-    "bars_open": 108,
-    "last_processed_candle": "2026-12-03T15:50:00+00:00",
+    "leg_id": "BEARISH|1.31365|1.29440",
+    "opened_at": "2026-12-04T07:00:39.609245+00:00",
+    "bars_open": 0,
+    "last_processed_candle": "2026-12-04T06:50:00+00:00",
     "macro_bias": "BEARISH",
-    "phase": "expansion",
+    "phase": "exhaustion",
     "watch_codes": [
-      "PULLBACK_TO_OB",
-      "PULLBACK_TO_FIB_POCKET"
+      "PULLBACK_TO_FIB_POCKET",
+      "SWEEP_AND_RECLAIM"
     ],
     "caution_codes": [
       "ATR_INCOMPATIBLE"
@@ -18,10 +18,10 @@
     "reasons": [
       "HTF bias: BEARISH",
       "Fresh 15M BOS aligned with bias",
-      "Order block confirmed, unmitigated",
-      "Very-low-ATR warning \u2014 3.3p, below the 4p floor",
-      "3 breaks into this leg \u2014 getting old",
-      "6.2 ATR from EMA_100 \u2014 extended"
+      "Order block already mitigated",
+      "Very-low-ATR warning \u2014 3.5p, below the 4p floor",
+      "4 breaks into this leg \u2014 getting old",
+      "5.4 ATR from EMA_100 \u2014 extended"
     ],
     "materialized_codes": [],
     "materialized_at_bar": {},
@@ -29,9 +29,9 @@
     "leg_fate": null,
     "resolved_at": null,
     "tags": {
-      "phase": "expansion",
-      "atr_5m_pips": 3.322204782227469,
-      "break_count": 3,
+      "phase": "exhaustion",
+      "atr_5m_pips": 3.5212779723708154,
+      "break_count": 4,
       "campaign_continuation_count": 1,
       "num_watch_codes": 2,
       "num_caution_codes": 1,
@@ -39,5 +39,5 @@
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-03T15:56:37.361099+00:00"
+  "_persisted_at": "2026-12-04T07:00:42.699336+00:00"
 }

@@ -1,0 +1,52 @@
+# Downloads OLDER 5-minute history (default 2010 -> 2020-02-29) for GBPUSD and USDJPY from Dukascopy.
+# This is the data nobody has tested on yet, so it is the cleanest check of the GBPUSD dip and the yen-fix short.
+# It downloads one year at a time (safer than one huge request) and merges the years into one file per pair.
+# Run: Actions tab -> "Download FX history" -> Run workflow. Then download the artifacts "history-gbpusd" and "history-usdjpy".
+# Output files are named like GBPUSD_5m_2010-2020_jsonl.txt so they never overwrite your existing files.
+name: Download FX history
+
+on:
+  workflow_dispatch:
+    inputs:
+      from_year:
+        description: "First year"
+        default: "2010"
+      to_year:
+        description: "Last year"
+        default: "2020"
+      last_date:
+        description: "End date inside the last year (the new data should stop before 2020-03-01)"
+        default: "2020-02-29"
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        instrument: [gbpusd, usdjpy]     # add eurusd, eurjpy, audusd, xauusd here if you want more pairs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download 5m candles year by year (bid prices, UTC)
+        run: |
+          for y in $(seq ${{ inputs.from_year }} ${{ inputs.to_year }}); do
+            from="$y-01-01"; to="$y-12-31"
+            if [ "$y" = "${{ inputs.to_year }}" ]; then to="${{ inputs.last_date }}"; fi
+            echo "== ${{ matrix.instrument }} $from -> $to"
+            npx --yes dukascopy-node -i "${{ matrix.instrument }}" -from "$from" -to "$to" \
+              -t m5 -f json -dir ./download --cache || echo "FAILED year $y (continuing)"
+          done
+          ls -la ./download
+      - name: Convert and merge to JSONL
+        run: python convert_dukascopy.py ./download ./out "_${{ inputs.from_year }}-${{ inputs.to_year }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-${{ matrix.instrument }}
+          path: out/*.txt

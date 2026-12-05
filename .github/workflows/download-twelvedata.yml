@@ -1,0 +1,38 @@
+# Downloads 5m / 15m / 1h candles from Twelve Data in your existing JSONL format.
+# SETUP: repo -> Settings -> Secrets and variables -> Actions -> New repository secret
+#        name: TWELVE_DATA_KEY   value: your free key from twelvedata.com
+# RUN:   Actions tab -> "Download Twelve Data" -> Run workflow, then download the "twelvedata-files" artifact.
+# Runs the symbols one after another on purpose: the free plan allows only 8 requests/minute for the whole key,
+# so parallel jobs would get rate-limited. Needs roughly 700 of the 800 daily requests and takes a bit over an hour.
+# If the daily limit is hit, whatever was downloaded is still saved and uploaded.
+name: Download Twelve Data
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Download
+        env:
+          TWELVE_API_KEY: ${{ secrets.TWELVE_DATA_KEY }}
+        run: |
+          mkdir -p out && cd out
+          for sym in GBP/USD EUR/USD EUR/JPY AUD/USD USD/JPY XAU/USD; do
+            for tf in 1h 15min 5min; do
+              python ../download_twelvedata.py "$sym" "$tf" || echo "FAILED $sym $tf"
+            done
+          done
+          ls -la
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: twelvedata-files
+          path: out/*.txt

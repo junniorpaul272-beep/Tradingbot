@@ -1,0 +1,47 @@
+# Downloads 5m / 15m / 1h candles from Dukascopy (free) for 6 instruments, in parallel,
+# and converts them to the same JSONL layout as your GBPUSD files.
+# Run it from GitHub: Actions tab -> "Download FX data" -> Run workflow.
+# When it finishes, open the run and download the "data-<instrument>" artifacts (zips).
+name: Download FX data
+
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "Start date (YYYY-MM-DD)"
+        default: "2020-03-01"
+      to:
+        description: "End date (YYYY-MM-DD)"
+        default: "2026-12-05"
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        # gbpusd is included so ALL pairs come from the same source as each other.
+        instrument: [gbpusd, eurusd, eurjpy, audusd, usdjpy, xauusd]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download candles (bid prices, UTC)
+        run: |
+          for tf in m5 m15 h1; do
+            npx --yes dukascopy-node -i "${{ matrix.instrument }}" \
+              -from "${{ inputs.from }}" -to "${{ inputs.to }}" \
+              -t "$tf" -f json -dir ./download --cache
+          done
+          ls -la ./download
+      - name: Convert to JSONL (datetime/open/high/low/close)
+        run: python convert_dukascopy.py ./download ./out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-${{ matrix.instrument }}
+          path: out/*.txt

@@ -1,0 +1,89 @@
+name: Yen Fix Paper Trader
+
+# TRIGGER: cron-job.org hitting the workflow_dispatch REST endpoint (GitHub's native `schedule:` is NOT used - it does not
+# fire on this account). Create TWO cron-job.org jobs (copy your live-scan job and only change the workflow file name in the
+# URL to yen-fix-paper.yml). The body stays {"ref":"main"}; the script decides what to do from the UTC time it is started:
+#   job 1: 00:20 UTC, Mon-Fri  -> "alert"  (Telegram heads-up if today is a yen-fix trade day)
+#   job 2: 01:45 UTC, Mon-Fri  -> "settle" (reads the 5-minute candles, journals the paper trade, back-fills missed days)
+# Optional manual run from the Actions tab: pick a mode, and a date to (re)journal a past trade day.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto | alert | settle | summary | calendar"
+        default: "auto"
+      date:
+        description: "Optional YYYY-MM-DD (settle only)"
+        default: ""
+
+concurrency:
+  group: yen-fix-paper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: main     # newest main at job start (same reasoning as live-scan.yml)
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r yen_fix_bot/requirements.txt
+
+      - name: Run yen fix bot
+        env:
+          TWELVE_DATA_KEY:  ${{ secrets.TWELVE_DATA_KEY }}
+          TELEGRAM_TOKEN:   ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODE: ${{ inputs.mode }}
+          DAY:  ${{ inputs.date }}
+        run: |
+          MODE="${MODE:-auto}"
+          ARGS=""
+          if [ -n "$DAY" ]; then ARGS="--date $DAY"; fi
+          python yen_fix_bot/yen_fix_bot.py "$MODE" $ARGS
+          python yen_fix_bot/yen_fix_bot.py calendar > /dev/null
+
+      - name: Validate journal before commit
+        run: |
+          set -e
+          test -f yen_fix_bot/journal/trades.csv
+          python - <<'PY'
+          import csv
+          rows = list(csv.DictReader(open("yen_fix_bot/journal/trades.csv")))
+          print("journal rows:", len(rows))
+          PY
+
+      - name: Save journal back to repo
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # This workflow is the sole writer of these files; nothing else in the repo is touched.
+          git add -f yen_fix_bot/journal yen_fix_bot/upcoming_calendar.md
+          git diff --cached --quiet || git commit -m "chore: yen fix journal update [skip ci]"
+          pushed=0
+          for attempt in 1 2 3 4; do
+            if git push; then pushed=1; break; fi
+            echo "Push rejected (attempt $attempt) - fetching and rebasing before retry..."
+            git fetch origin main
+            git rebase origin/main || { echo "::error::Rebase conflict - aborting"; git rebase --abort; exit 1; }
+          done
+          if [ "$pushed" -ne 1 ]; then echo "::error::Could not push after 4 attempts"; exit 1; fi
+
+      - name: Alert on job failure
+        if: failure()
+        env:
+          TELEGRAM_TOKEN:   ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            -d chat_id="${TELEGRAM_CHAT_ID}" \
+            -d text="⚠️ Yen fix paper trader FAILED - run #${{ github.run_number }}. Check Actions tab." > /dev/null

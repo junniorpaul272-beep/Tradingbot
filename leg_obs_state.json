@@ -1,96 +1,51 @@
 {
   "open": {
-    "id": "6768dc6310df",
+    "id": "b5004bd9da31",
     "methodology_version": 3,
-    "leg_id": "BEARISH|1.31365|1.29190",
-    "opened_at": "2026-12-04T11:07:25.737428+00:00",
-    "bars_open": 400,
-    "last_processed_candle": "2026-12-08T11:50:00+00:00",
+    "leg_id": "BULLISH|1.30248|1.29190",
+    "opened_at": "2026-12-09T07:02:25.921710+00:00",
+    "bars_open": 0,
+    "last_processed_candle": "2026-12-09T06:50:00+00:00",
     "fate": null,
     "resolved_at": null,
     "formation_state": {
       "macro_was_choch": true,
-      "macro_leg_direction": "BEARISH",
-      "macro_leg_length_pips": 217.5,
+      "macro_leg_direction": "BULLISH",
+      "macro_leg_length_pips": 105.8,
       "bos_15m_direction": "BEARISH",
-      "bos_15m_break_count": 2,
-      "bos_15m_was_choch": false,
-      "atr_pips": 4.64,
-      "atr_percentile_15m": 86.0,
-      "market_phase": "exhaustion",
-      "market_phase_age_bars": 49,
+      "bos_15m_break_count": 1,
+      "bos_15m_was_choch": true,
+      "atr_pips": 2.11,
+      "atr_percentile_15m": 59.6,
+      "market_phase": "expansion",
+      "market_phase_age_bars": 0,
       "measured_move_ratio": null,
       "measured_move_bucket": null,
-      "transition_cause": "EMA_EXHAUSTION",
-      "campaign_extension_multiple": 1.13,
-      "campaign_continuation_count": 50,
-      "atr_bucket": "high_vol",
+      "transition_cause": "FRESH_BOS",
+      "campaign_extension_multiple": 1.0,
+      "campaign_continuation_count": 1,
+      "atr_bucket": "normal_vol",
       "session": "london_early",
       "bias_state": "fresh",
       "spike_state": "normal",
-      "trend_strength_atr_mult": 6.03,
-      "volatility_state": "flat",
-      "compression_ratio": 4.0,
-      "pullback_depth_pct": 21.9
+      "trend_strength_atr_mult": 4.78,
+      "volatility_state": "expanding",
+      "compression_ratio": 4.01,
+      "pullback_depth_pct": 0.0
     },
-    "tier1_touched_bar": 157,
-    "tier2_touched_bar": 177,
+    "tier1_touched_bar": null,
+    "tier2_touched_bar": null,
     "tier3_touched_bar": null,
     "timeline": [
       {
         "bar": 0,
         "kind": "formed",
-        "detail": "Leg formed \u2014 Bearish (via CHoCH)"
-      },
-      {
-        "bar": 3,
-        "kind": "break",
-        "detail": "New 15M break \u2014 count now 3"
-      },
-      {
-        "bar": 45,
-        "kind": "choch",
-        "detail": "15M CHoCH confirmed"
-      },
-      {
-        "bar": 157,
-        "kind": "zone_touch",
-        "detail": "Tier 1 zone touched (Order Block)"
-      },
-      {
-        "bar": 157,
-        "kind": "phase_change",
-        "detail": "Phase changed: exhaustion \u2192 expansion"
-      },
-      {
-        "bar": 176,
-        "kind": "break",
-        "detail": "New 15M break \u2014 count now 2"
-      },
-      {
-        "bar": 177,
-        "kind": "zone_touch",
-        "detail": "Tier 2 zone touched (Fib pocket)"
-      },
-      {
-        "bar": 182,
-        "kind": "phase_change",
-        "detail": "Phase changed: expansion \u2192 transition"
-      },
-      {
-        "bar": 340,
-        "kind": "break",
-        "detail": "New 15M break \u2014 count now 4"
-      },
-      {
-        "bar": 389,
-        "kind": "choch",
-        "detail": "15M CHoCH confirmed"
+        "detail": "Leg formed \u2014 Bullish (via CHoCH)"
       }
     ],
     "_tl_last_break_count": 1,
     "_tl_choch_active": true,
-    "_tl_last_phase": "transition"
+    "_tl_last_phase": "expansion"
   },
   "closed_ids": [
     "BULLISH|1.35498|1.34751",
@@ -105,5 +60,5 @@
     "BEARISH|1.32246|1.31970"
   ],
   "methodology_version": 3,
-  "_persisted_at": "2026-12-08T12:02:21.387256+00:00"
+  "_persisted_at": "2026-12-09T07:02:27.165404+00:00"
 }

@@ -12,7 +12,7 @@
     "hit_3r": 8
   },
   "EXP2_FIB": {
-    "logged": 10882,
+    "logged": 10887,
     "resolved": 10775,
     "wins": 2923,
     "losses": 7852,
@@ -67,7 +67,7 @@
     "hit_3r": 0
   },
   "EXP7_TIER_ATR": {
-    "logged": 233,
+    "logged": 234,
     "resolved": 191,
     "wins": 93,
     "losses": 98,
@@ -78,7 +78,7 @@
     "hit_3r": 3
   },
   "EXPE_REJECTED_LIVE": {
-    "logged": 1181,
+    "logged": 1182,
     "resolved": 1155,
     "wins": 450,
     "losses": 705,
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-09T10:02:24.521124+00:00"
+  "_persisted_at": "2026-12-09T10:07:21.006030+00:00"
 }

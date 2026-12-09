@@ -4,8 +4,8 @@
     "methodology_version": 1,
     "leg_id": "BULLISH|1.30248|1.29190",
     "opened_at": "2026-12-09T07:00:39.026353+00:00",
-    "bars_open": 13,
-    "last_processed_candle": "2026-12-09T07:55:00+00:00",
+    "bars_open": 14,
+    "last_processed_candle": "2026-12-09T08:00:00+00:00",
     "macro_bias": "BULLISH",
     "phase": "expansion",
     "watch_codes": [
@@ -44,5 +44,5 @@
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-09T08:05:37.199597+00:00"
+  "_persisted_at": "2026-12-09T08:10:34.693511+00:00"
 }

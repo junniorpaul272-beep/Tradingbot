@@ -4,8 +4,8 @@
     "methodology_version": 1,
     "leg_id": "BULLISH|1.30248|1.29190",
     "opened_at": "2026-12-09T07:00:39.026353+00:00",
-    "bars_open": 9,
-    "last_processed_candle": "2026-12-09T07:35:00+00:00",
+    "bars_open": 10,
+    "last_processed_candle": "2026-12-09T07:40:00+00:00",
     "macro_bias": "BULLISH",
     "phase": "expansion",
     "watch_codes": [
@@ -24,8 +24,12 @@
       "Very-low-ATR warning \u2014 2.1p, below the 4p floor",
       "2.3 ATR from EMA_100 \u2014 extended"
     ],
-    "materialized_codes": [],
-    "materialized_at_bar": {},
+    "materialized_codes": [
+      "PULLBACK_TO_OB"
+    ],
+    "materialized_at_bar": {
+      "PULLBACK_TO_OB": 10
+    },
     "fate": null,
     "leg_fate": null,
     "resolved_at": null,
@@ -40,5 +44,5 @@
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-09T07:45:34.372118+00:00"
+  "_persisted_at": "2026-12-09T07:50:39.019958+00:00"
 }

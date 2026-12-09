@@ -1,26 +1,26 @@
 {
   "_methodology_version": 2,
   "EXP1_STRUCTURE": {
-    "logged": 582,
-    "resolved": 552,
-    "wins": 281,
+    "logged": 583,
+    "resolved": 553,
+    "wins": 282,
     "losses": 271,
-    "timed_out": 437,
-    "sum_r": 24.143723926562053,
-    "hit_1r": 75,
+    "timed_out": 438,
+    "sum_r": 25.140190357657357,
+    "hit_1r": 76,
     "hit_2r": 22,
     "hit_3r": 8
   },
   "EXP2_FIB": {
-    "logged": 10961,
-    "resolved": 10839,
-    "wins": 2925,
+    "logged": 10966,
+    "resolved": 10844,
+    "wins": 2930,
     "losses": 7914,
     "timed_out": 519,
-    "sum_r": 127.42960407218925,
-    "hit_1r": 6337,
-    "hit_2r": 4342,
-    "hit_3r": 3279
+    "sum_r": 142.42960407218925,
+    "hit_1r": 6342,
+    "hit_2r": 4347,
+    "hit_3r": 3284
   },
   "EXP3_POI": {
     "logged": 0,
@@ -45,13 +45,13 @@
     "hit_3r": 0
   },
   "EXP5_ABLATION": {
-    "logged": 1124,
-    "resolved": 992,
-    "wins": 465,
+    "logged": 1125,
+    "resolved": 995,
+    "wins": 468,
     "losses": 527,
-    "timed_out": 759,
-    "sum_r": -8.629315293692247,
-    "hit_1r": 155,
+    "timed_out": 762,
+    "sum_r": -5.639916000406332,
+    "hit_1r": 158,
     "hit_2r": 42,
     "hit_3r": 13
   },
@@ -68,22 +68,22 @@
   },
   "EXP7_TIER_ATR": {
     "logged": 237,
-    "resolved": 191,
-    "wins": 93,
+    "resolved": 192,
+    "wins": 94,
     "losses": 98,
-    "timed_out": 132,
-    "sum_r": 7.223921222229563,
+    "timed_out": 133,
+    "sum_r": 8.064926527770407,
     "hit_1r": 41,
     "hit_2r": 13,
     "hit_3r": 3
   },
   "EXPE_REJECTED_LIVE": {
     "logged": 1186,
-    "resolved": 1158,
-    "wins": 452,
+    "resolved": 1159,
+    "wins": 453,
     "losses": 706,
-    "timed_out": 119,
-    "sum_r": 390.66884164040835,
+    "timed_out": 120,
+    "sum_r": 391.50984694594916,
     "hit_1r": 783,
     "hit_2r": 654,
     "hit_3r": 568
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-09T14:32:36.177339+00:00"
+  "_persisted_at": "2026-12-09T14:37:36.178740+00:00"
 }

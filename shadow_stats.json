@@ -2,24 +2,24 @@
   "_methodology_version": 2,
   "EXP1_STRUCTURE": {
     "logged": 585,
-    "resolved": 554,
-    "wins": 283,
-    "losses": 271,
-    "timed_out": 439,
-    "sum_r": 26.28422327946809,
+    "resolved": 563,
+    "wins": 285,
+    "losses": 278,
+    "timed_out": 448,
+    "sum_r": 24.912085109392656,
     "hit_1r": 77,
     "hit_2r": 22,
     "hit_3r": 8
   },
   "EXP2_FIB": {
-    "logged": 11002,
-    "resolved": 10894,
+    "logged": 11012,
+    "resolved": 10900,
     "wins": 2936,
-    "losses": 7958,
-    "timed_out": 519,
-    "sum_r": 116.42960407218925,
-    "hit_1r": 6371,
-    "hit_2r": 4363,
+    "losses": 7964,
+    "timed_out": 525,
+    "sum_r": 114.7337829741855,
+    "hit_1r": 6377,
+    "hit_2r": 4366,
     "hit_3r": 3295
   },
   "EXP3_POI": {
@@ -46,11 +46,11 @@
   },
   "EXP5_ABLATION": {
     "logged": 1127,
-    "resolved": 996,
-    "wins": 469,
-    "losses": 527,
-    "timed_out": 763,
-    "sum_r": -4.4958830785955985,
+    "resolved": 1005,
+    "wins": 471,
+    "losses": 534,
+    "timed_out": 772,
+    "sum_r": -5.868021248671033,
     "hit_1r": 159,
     "hit_2r": 42,
     "hit_3r": 13
@@ -68,22 +68,22 @@
   },
   "EXP7_TIER_ATR": {
     "logged": 238,
-    "resolved": 193,
-    "wins": 95,
-    "losses": 98,
-    "timed_out": 134,
-    "sum_r": 8.825856226575585,
+    "resolved": 197,
+    "wins": 96,
+    "losses": 101,
+    "timed_out": 138,
+    "sum_r": 8.53317411143358,
     "hit_1r": 42,
     "hit_2r": 13,
     "hit_3r": 3
   },
   "EXPE_REJECTED_LIVE": {
-    "logged": 1188,
-    "resolved": 1160,
-    "wins": 454,
-    "losses": 706,
-    "timed_out": 121,
-    "sum_r": 392.27077664475433,
+    "logged": 1189,
+    "resolved": 1165,
+    "wins": 455,
+    "losses": 710,
+    "timed_out": 125,
+    "sum_r": 390.99362578284695,
     "hit_1r": 784,
     "hit_2r": 654,
     "hit_3r": 568
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-09T15:57:21.122885+00:00"
+  "_persisted_at": "2026-12-10T07:02:33.362554+00:00"
 }

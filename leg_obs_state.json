@@ -4,8 +4,8 @@
     "methodology_version": 3,
     "leg_id": "BULLISH|1.30628|1.29190",
     "opened_at": "2026-12-10T07:02:20.714430+00:00",
-    "bars_open": 12,
-    "last_processed_candle": "2026-12-10T07:50:00+00:00",
+    "bars_open": 13,
+    "last_processed_candle": "2026-12-10T07:55:00+00:00",
     "fate": null,
     "resolved_at": null,
     "formation_state": {
@@ -41,11 +41,16 @@
         "bar": 0,
         "kind": "formed",
         "detail": "Leg formed \u2014 Bullish (via CHoCH)"
+      },
+      {
+        "bar": 13,
+        "kind": "phase_change",
+        "detail": "Phase changed: expansion \u2192 transition"
       }
     ],
-    "_tl_last_break_count": null,
+    "_tl_last_break_count": 3,
     "_tl_choch_active": false,
-    "_tl_last_phase": "expansion"
+    "_tl_last_phase": "transition"
   },
   "closed_ids": [
     "BULLISH|1.35498|1.34751",
@@ -60,5 +65,5 @@
     "BEARISH|1.32246|1.31970"
   ],
   "methodology_version": 3,
-  "_persisted_at": "2026-12-10T07:57:22.898608+00:00"
+  "_persisted_at": "2026-12-10T08:02:23.973747+00:00"
 }

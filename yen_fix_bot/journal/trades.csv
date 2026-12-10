@@ -1,2 +1,3 @@
 date,weekday,status,rule,flags,entry_time_utc,entry_price,exit_time_utc,exit_price,stop_price,stop_hit,gross_bp,cost_bp,net_bp,net_pips,pre_fix_move_bp,usd_20,bal_20,usd_2k,bal_2k,usd_5k,bal_5k,usd_10k,bal_10k,notes
 2026-12-04,Fri,OK,pre-weekend,,00:55,160.954,01:30,160.981,161.759,False,-1.65,0.62,-2.28,-3.7,4.29,-0.23,19.77,-2.28,1997.72,-5.69,4994.31,-11.38,9988.62,
+2026-12-10,Thu,OK,gotobi,,00:55,161.051,01:30,160.901,161.856,False,9.35,0.62,8.73,14.0,-4.58,0.87,20.64,8.73,2006.45,21.83,5016.14,43.66,10032.28,

@@ -1,12 +1,5 @@
 [
   {
-    "time": "2026-12-07 10:35 UTC",
-    "live_bias": "CONSOLIDATION",
-    "shadow_bias": "CONSOLIDATION",
-    "agree": true,
-    "price": 1.29987
-  },
-  {
     "time": "2026-12-07 10:40 UTC",
     "live_bias": "CONSOLIDATION",
     "shadow_bias": "CONSOLIDATION",
@@ -3498,5 +3491,12 @@
     "shadow_bias": "BEARISH",
     "agree": true,
     "price": 1.29419
+  },
+  {
+    "time": "2026-12-11 14:37 UTC",
+    "live_bias": "BEARISH",
+    "shadow_bias": "BEARISH",
+    "agree": true,
+    "price": 1.29406
   }
 ]

@@ -4,8 +4,8 @@
     "methodology_version": 1,
     "leg_id": "BEARISH|1.30628|1.28971",
     "opened_at": "2026-12-11T07:00:47.815144+00:00",
-    "bars_open": 20,
-    "last_processed_candle": "2026-12-11T08:30:00+00:00",
+    "bars_open": 21,
+    "last_processed_candle": "2026-12-11T08:35:00+00:00",
     "macro_bias": "BEARISH",
     "phase": "expansion",
     "watch_codes": [
@@ -43,5 +43,5 @@
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-11T08:40:42.338682+00:00"
+  "_persisted_at": "2026-12-11T08:45:38.132266+00:00"
 }

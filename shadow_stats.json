@@ -1,26 +1,26 @@
 {
   "_methodology_version": 2,
   "EXP1_STRUCTURE": {
-    "logged": 587,
-    "resolved": 563,
-    "wins": 285,
+    "logged": 588,
+    "resolved": 565,
+    "wins": 287,
     "losses": 278,
-    "timed_out": 448,
-    "sum_r": 24.912085109392656,
+    "timed_out": 450,
+    "sum_r": 26.084172993686774,
     "hit_1r": 77,
     "hit_2r": 22,
     "hit_3r": 8
   },
   "EXP2_FIB": {
-    "logged": 11157,
-    "resolved": 11035,
-    "wins": 2972,
+    "logged": 11162,
+    "resolved": 11055,
+    "wins": 2992,
     "losses": 8063,
-    "timed_out": 525,
-    "sum_r": 123.7337829741855,
-    "hit_1r": 6457,
-    "hit_2r": 4422,
-    "hit_3r": 3342
+    "timed_out": 527,
+    "sum_r": 182.13878201510164,
+    "hit_1r": 6477,
+    "hit_2r": 4442,
+    "hit_3r": 3360
   },
   "EXP3_POI": {
     "logged": 0,
@@ -45,15 +45,15 @@
     "hit_3r": 0
   },
   "EXP5_ABLATION": {
-    "logged": 1140,
-    "resolved": 1009,
-    "wins": 474,
+    "logged": 1141,
+    "resolved": 1018,
+    "wins": 483,
     "losses": 535,
-    "timed_out": 775,
-    "sum_r": -2.592646045751276,
-    "hit_1r": 160,
-    "hit_2r": 43,
-    "hit_3r": 14
+    "timed_out": 782,
+    "sum_r": 12.053471334105927,
+    "hit_1r": 166,
+    "hit_2r": 47,
+    "hit_3r": 16
   },
   "EXP6_ALT_BIAS": {
     "logged": 4,
@@ -68,23 +68,23 @@
   },
   "EXP7_TIER_ATR": {
     "logged": 239,
-    "resolved": 197,
-    "wins": 96,
+    "resolved": 198,
+    "wins": 97,
     "losses": 101,
-    "timed_out": 138,
-    "sum_r": 8.53317411143358,
-    "hit_1r": 42,
+    "timed_out": 139,
+    "sum_r": 9.698394857634927,
+    "hit_1r": 43,
     "hit_2r": 13,
     "hit_3r": 3
   },
   "EXPE_REJECTED_LIVE": {
-    "logged": 1192,
-    "resolved": 1168,
-    "wins": 455,
+    "logged": 1193,
+    "resolved": 1169,
+    "wins": 456,
     "losses": 713,
-    "timed_out": 125,
-    "sum_r": 387.99362578284695,
-    "hit_1r": 785,
+    "timed_out": 126,
+    "sum_r": 389.1588465290483,
+    "hit_1r": 786,
     "hit_2r": 654,
     "hit_3r": 568
   },
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-10T15:57:29.480847+00:00"
+  "_persisted_at": "2026-12-11T07:02:42.382531+00:00"
 }

@@ -1,11 +1,11 @@
 {
   "open": {
-    "id": "bd1013684fea",
+    "id": "3249bfa60140",
     "methodology_version": 1,
-    "leg_id": "BEARISH|1.30628|1.28868",
-    "opened_at": "2026-12-14T09:05:37.349021+00:00",
-    "bars_open": 11,
-    "last_processed_candle": "2026-12-14T09:50:00+00:00",
+    "leg_id": "BEARISH|1.30628|1.28791",
+    "opened_at": "2026-12-14T10:02:37.070122+00:00",
+    "bars_open": 0,
+    "last_processed_candle": "2026-12-14T09:55:00+00:00",
     "macro_bias": "BEARISH",
     "phase": "exhaustion",
     "watch_codes": [
@@ -23,9 +23,9 @@
       "Fresh 15M BOS aligned with bias",
       "15M CHoCH confirming direction",
       "Order block confirmed, unmitigated",
-      "Low-ATR warning \u2014 5.5p, below the 6p floor",
+      "Low-ATR warning \u2014 4.2p, below the 6p floor",
       "4 breaks into this leg \u2014 getting old",
-      "3.6 ATR from EMA_100 \u2014 extended"
+      "3.7 ATR from EMA_100 \u2014 extended"
     ],
     "materialized_codes": [],
     "materialized_at_bar": {},
@@ -34,14 +34,14 @@
     "resolved_at": null,
     "tags": {
       "phase": "exhaustion",
-      "atr_5m_pips": 5.540487734553599,
+      "atr_5m_pips": 4.1772688463202625,
       "break_count": 4,
-      "campaign_continuation_count": 27,
+      "campaign_continuation_count": 39,
       "num_watch_codes": 3,
       "num_caution_codes": 3,
       "very_low_atr_warning": false
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-14T09:57:33.507019+00:00"
+  "_persisted_at": "2026-12-14T10:02:39.671996+00:00"
 }

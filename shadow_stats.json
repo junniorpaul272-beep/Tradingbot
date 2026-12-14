@@ -79,11 +79,11 @@
   },
   "EXPE_REJECTED_LIVE": {
     "logged": 1196,
-    "resolved": 1172,
+    "resolved": 1173,
     "wins": 457,
-    "losses": 715,
+    "losses": 716,
     "timed_out": 126,
-    "sum_r": 390.1588465290483,
+    "sum_r": 389.1588465290483,
     "hit_1r": 789,
     "hit_2r": 655,
     "hit_3r": 569
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-14T08:12:23.892975+00:00"
+  "_persisted_at": "2026-12-14T08:17:22.374895+00:00"
 }

@@ -4,8 +4,8 @@
     "methodology_version": 3,
     "leg_id": "BEARISH|1.30628|1.28791",
     "opened_at": "2026-12-14T10:07:20.262394+00:00",
-    "bars_open": 17,
-    "last_processed_candle": "2026-12-14T11:20:00+00:00",
+    "bars_open": 19,
+    "last_processed_candle": "2026-12-14T11:30:00+00:00",
     "fate": null,
     "resolved_at": null,
     "formation_state": {
@@ -46,9 +46,14 @@
         "bar": 2,
         "kind": "zone_touch",
         "detail": "Tier 3 zone touched (CHoCH/BOS aligned)"
+      },
+      {
+        "bar": 19,
+        "kind": "break",
+        "detail": "New 15M break \u2014 count now 2"
       }
     ],
-    "_tl_last_break_count": 1,
+    "_tl_last_break_count": 2,
     "_tl_choch_active": true,
     "_tl_last_phase": "exhaustion"
   },
@@ -65,5 +70,5 @@
     "BEARISH|1.32246|1.31970"
   ],
   "methodology_version": 3,
-  "_persisted_at": "2026-12-14T11:32:28.582949+00:00"
+  "_persisted_at": "2026-12-14T11:37:24.178508+00:00"
 }

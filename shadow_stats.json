@@ -2,13 +2,13 @@
   "_methodology_version": 2,
   "EXP1_STRUCTURE": {
     "logged": 598,
-    "resolved": 566,
-    "wins": 287,
+    "resolved": 567,
+    "wins": 288,
     "losses": 279,
-    "timed_out": 450,
-    "sum_r": 25.084172993686774,
-    "hit_1r": 77,
-    "hit_2r": 22,
+    "timed_out": 451,
+    "sum_r": 27.569722126634723,
+    "hit_1r": 78,
+    "hit_2r": 23,
     "hit_3r": 8
   },
   "EXP2_FIB": {
@@ -46,13 +46,13 @@
   },
   "EXP5_ABLATION": {
     "logged": 1155,
-    "resolved": 1021,
-    "wins": 483,
+    "resolved": 1022,
+    "wins": 484,
     "losses": 538,
-    "timed_out": 784,
-    "sum_r": 9.806362213584796,
-    "hit_1r": 166,
-    "hit_2r": 47,
+    "timed_out": 785,
+    "sum_r": 12.291911346532743,
+    "hit_1r": 167,
+    "hit_2r": 48,
     "hit_3r": 16
   },
   "EXP6_ALT_BIAS": {
@@ -121,5 +121,5 @@
     "hit_2r": 16,
     "hit_3r": 8
   },
-  "_persisted_at": "2026-12-14T11:52:37.739859+00:00"
+  "_persisted_at": "2026-12-14T11:57:29.188564+00:00"
 }

@@ -1,11 +1,11 @@
 {
   "open": {
-    "id": "3249bfa60140",
+    "id": "6ceab973d3ef",
     "methodology_version": 1,
-    "leg_id": "BEARISH|1.30628|1.28791",
-    "opened_at": "2026-12-14T10:02:37.070122+00:00",
-    "bars_open": 23,
-    "last_processed_candle": "2026-12-14T11:50:00+00:00",
+    "leg_id": "BEARISH|1.30628|1.28704",
+    "opened_at": "2026-12-14T12:01:24.331256+00:00",
+    "bars_open": 0,
+    "last_processed_candle": "2026-12-14T11:55:00+00:00",
     "macro_bias": "BEARISH",
     "phase": "exhaustion",
     "watch_codes": [
@@ -23,9 +23,10 @@
       "Fresh 15M BOS aligned with bias",
       "15M CHoCH confirming direction",
       "Order block confirmed, unmitigated",
-      "Low-ATR warning \u2014 4.2p, below the 6p floor",
+      "1H volatility expanding",
+      "Low-ATR warning \u2014 4.7p, below the 6p floor",
       "4 breaks into this leg \u2014 getting old",
-      "3.7 ATR from EMA_100 \u2014 extended"
+      "4.6 ATR from EMA_100 \u2014 extended"
     ],
     "materialized_codes": [],
     "materialized_at_bar": {},
@@ -34,14 +35,14 @@
     "resolved_at": null,
     "tags": {
       "phase": "exhaustion",
-      "atr_5m_pips": 4.1772688463202625,
+      "atr_5m_pips": 4.733937423064492,
       "break_count": 4,
-      "campaign_continuation_count": 39,
+      "campaign_continuation_count": 63,
       "num_watch_codes": 3,
       "num_caution_codes": 3,
       "very_low_atr_warning": false
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-14T11:56:32.518722+00:00"
+  "_persisted_at": "2026-12-14T12:01:27.069256+00:00"
 }

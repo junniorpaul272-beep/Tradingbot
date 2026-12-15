@@ -4,8 +4,8 @@
     "methodology_version": 1,
     "leg_id": "BEARISH|1.30628|1.28371",
     "opened_at": "2026-12-15T07:00:35.883856+00:00",
-    "bars_open": 3,
-    "last_processed_candle": "2026-12-15T07:05:00+00:00",
+    "bars_open": 4,
+    "last_processed_candle": "2026-12-15T07:10:00+00:00",
     "macro_bias": "BEARISH",
     "phase": "exhaustion",
     "watch_codes": [
@@ -22,8 +22,12 @@
       "4 breaks into this leg \u2014 getting old",
       "6.7 ATR from EMA_100 \u2014 extended"
     ],
-    "materialized_codes": [],
-    "materialized_at_bar": {},
+    "materialized_codes": [
+      "FRESH_DISPLACEMENT"
+    ],
+    "materialized_at_bar": {
+      "FRESH_DISPLACEMENT": 4
+    },
     "fate": null,
     "leg_fate": null,
     "resolved_at": null,
@@ -38,5 +42,5 @@
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-15T07:15:33.059766+00:00"
+  "_persisted_at": "2026-12-15T07:20:43.464248+00:00"
 }

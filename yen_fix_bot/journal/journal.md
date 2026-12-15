@@ -21,3 +21,13 @@ My notes:
 - USDJPY path vs entry price (bp, negative = fell = good for the short): 00:55 +0.0, 01:00 -1.6, 01:05 -6.9, 01:10 -6.9, 01:15 -9.2, 01:20 -14.1, 01:25 -9.1, 01:30 -9.3, 01:35 -6.7
 
 My notes: 
+
+## 2026-12-15 (Tue) - gotobi
+
+- **WIN**: sold 161.934 at 1:55 AM Lagos (00:55 UTC), bought back 161.865 at 2:30 AM Lagos (01:30 UTC)
+- Gross +4.24 bp, cost 0.62 bp, **net +3.62 bp = +5.9 pips**
+- Accounts: $20 (0.01 lot) +0.36 | $2k (0.1 lot) +3.63 | $5k (0.25 lot) +9.06 | $10k (0.5 lot) +18.13
+- Move into the fix (00:30 -> 00:55 UTC = 1:30 AM -> 1:55 AM Lagos): +4.4 bp (positive = USDJPY rose before the fix, what the pattern expects)
+- USDJPY path vs entry price, Lagos time (bp, negative = fell = good for the short): 1:55 AM +0.0, 2:00 AM -2.9, 2:05 AM -7.1, 2:10 AM -5.3, 2:15 AM -6.0, 2:20 AM -5.5, 2:25 AM -5.4, 2:30 AM -4.2, 2:35 AM -2.7
+
+My notes: 

@@ -4,8 +4,8 @@
     "methodology_version": 3,
     "leg_id": "BEARISH|1.30628|1.27384",
     "opened_at": "2026-12-16T13:07:22.712701+00:00",
-    "bars_open": 3,
-    "last_processed_candle": "2026-12-16T13:10:00+00:00",
+    "bars_open": 4,
+    "last_processed_candle": "2026-12-16T13:15:00+00:00",
     "fate": null,
     "resolved_at": null,
     "formation_state": {
@@ -60,5 +60,5 @@
     "BEARISH|1.32246|1.31970"
   ],
   "methodology_version": 3,
-  "_persisted_at": "2026-12-16T13:22:30.959803+00:00"
+  "_persisted_at": "2026-12-16T13:27:27.191664+00:00"
 }

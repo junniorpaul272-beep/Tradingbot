@@ -1,0 +1,1 @@
+{"queued_at": "2026-12-17T08:05:38.002962+00:00", "leg_id": "SELL|1.30628|1.27293|TIER_1_POI", "side": "SELL", "entry": 1.27641, "sl_raw": 1.27797, "atr_pips": 3.241063848521961, "note": "Live risk gate suppressed this trade \u2014 15.6p > 9.7p ATR cap (3.0x)", "tags": {"_blocked_by_risk_gate_width": true, "tier_label": "TIER_1_POI", "risk_pips": 15.6, "atr_ratio": 4.81}}

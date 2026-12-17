@@ -2,23 +2,23 @@
   "_methodology_version": 2,
   "EXP1_STRUCTURE": {
     "logged": 620,
-    "resolved": 596,
+    "resolved": 598,
     "wins": 311,
-    "losses": 285,
+    "losses": 287,
     "timed_out": 478,
-    "sum_r": 37.6111436864315,
+    "sum_r": 35.6111436864315,
     "hit_1r": 85,
     "hit_2r": 23,
     "hit_3r": 8
   },
   "EXP2_FIB": {
     "logged": 11688,
-    "resolved": 11580,
+    "resolved": 11586,
     "wins": 3107,
-    "losses": 8473,
+    "losses": 8479,
     "timed_out": 546,
-    "sum_r": 94.01272482939157,
-    "hit_1r": 6739,
+    "sum_r": 88.01272482939157,
+    "hit_1r": 6745,
     "hit_2r": 4625,
     "hit_3r": 3501
   },
@@ -46,11 +46,11 @@
   },
   "EXP5_ABLATION": {
     "logged": 1185,
-    "resolved": 1058,
+    "resolved": 1062,
     "wins": 511,
-    "losses": 547,
+    "losses": 551,
     "timed_out": 819,
-    "sum_r": 23.91809085981811,
+    "sum_r": 19.91809085981811,
     "hit_1r": 177,
     "hit_2r": 48,
     "hit_3r": 16
@@ -68,22 +68,22 @@
   },
   "EXP7_TIER_ATR": {
     "logged": 252,
-    "resolved": 209,
+    "resolved": 211,
     "wins": 107,
-    "losses": 102,
+    "losses": 104,
     "timed_out": 148,
-    "sum_r": 15.273993147079786,
+    "sum_r": 13.273993147079786,
     "hit_1r": 46,
     "hit_2r": 14,
     "hit_3r": 4
   },
   "EXPE_REJECTED_LIVE": {
     "logged": 1223,
-    "resolved": 1198,
+    "resolved": 1200,
     "wins": 470,
-    "losses": 728,
+    "losses": 730,
     "timed_out": 134,
-    "sum_r": 395.3670978797176,
+    "sum_r": 393.3670978797176,
     "hit_1r": 801,
     "hit_2r": 664,
     "hit_3r": 577
@@ -101,11 +101,11 @@
   },
   "EXP4_POLICY_LAB": {
     "logged": 60,
-    "resolved": 58,
+    "resolved": 60,
     "wins": 23,
-    "losses": 35,
+    "losses": 37,
     "timed_out": 19,
-    "sum_r": 1.3352606819239994,
+    "sum_r": -0.6647393180760006,
     "hit_1r": 31,
     "hit_2r": 14,
     "hit_3r": 3
@@ -121,5 +121,5 @@
     "hit_2r": 22,
     "hit_3r": 12
   },
-  "_persisted_at": "2026-12-17T08:42:35.803610+00:00"
+  "_persisted_at": "2026-12-17T08:47:55.885836+00:00"
 }

@@ -1,0 +1,39 @@
+name: V5 Repository Audit (read-only)
+
+# Run ONCE by hand from the Actions tab. It reads the repo and writes only v5_audit/AUDIT_MANIFEST.md and .json
+# (it never edits, deletes or moves any existing file). Not triggered by cron-job.org.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: v5-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run audit
+        run: python v5_audit/audit_repo.py .
+      - name: Save the two report files
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f v5_audit/AUDIT_MANIFEST.md v5_audit/AUDIT_MANIFEST.json
+          git diff --cached --quiet || git commit -m "chore: v5 audit manifest [skip ci]"
+          pushed=0
+          for attempt in 1 2 3 4; do
+            if git push; then pushed=1; break; fi
+            git fetch origin main
+            git rebase origin/main || { echo "::error::rebase conflict"; git rebase --abort; exit 1; }
+          done
+          if [ "$pushed" -ne 1 ]; then echo "::error::push failed"; exit 1; fi

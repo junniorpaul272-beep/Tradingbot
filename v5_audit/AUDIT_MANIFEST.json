@@ -1,0 +1,8322 @@
+{
+ "root": "Tradingbot",
+ "n_files": 356,
+ "categories": {
+  "other": 5,
+  "workflow": 48,
+  "json": 26,
+  "python": 133,
+  "log_jsonl": 58,
+  "doc": 27,
+  "csv": 11,
+  "test": 48
+ },
+ "python": {
+  "backfill_system_ledger.py": {
+   "loc": 114,
+   "size": 5420,
+   "doc": "ONE-OFF BACKFILL \u2014 per chat, 2026-08-23: builds the FULL historical",
+   "n_funcs": 2,
+   "n_classes": 0,
+   "funcs": [
+    "_legacy_methodology_report",
+    "run_backfill"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "scanner_common.py",
+    "system_ledger.py"
+   ],
+   "data_files": [
+    "bank_transactions.jsonl",
+    "failure_case_log.jsonl",
+    "leg_obs_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/ledger-backfill.yml"
+   ]
+  },
+  "brain.py": {
+   "loc": 581,
+   "size": 30240,
+   "doc": "STEP 2 REDUCTION (2026-09-30, communication rebuild, per chat): this file",
+   "n_funcs": 8,
+   "n_classes": 0,
+   "funcs": [
+    "relate_current_leg_to_context",
+    "determine_structural_state",
+    "interpret_structure",
+    "relate_timeframe_conflict",
+    "relate_recent_momentum",
+    "_reaccelerating",
+    "relate_leg_maturity",
+    "build_market_intent_hypothesis"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/btc_bank.py": {
+   "loc": 361,
+   "size": 18695,
+   "doc": "btc_bank.py: the Bank. Account settings, position sizing and an append-only ledger. No wording, no network.",
+   "n_funcs": 6,
+   "n_classes": 2,
+   "funcs": [
+    "_num",
+    "validate_accounts",
+    "load_accounts",
+    "_floor_to",
+    "size_position",
+    "_now"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/btc_commands.py": {
+   "loc": 363,
+   "size": 17864,
+   "doc": "btc_commands.py: the BTC bot's commands. No network and no market data: it reads the files the scheduled runner",
+   "n_funcs": 3,
+   "n_classes": 1,
+   "funcs": [
+    "parse_args",
+    "results_text",
+    "account_pairs"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_bank.py",
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_journal.py",
+    "btc_bot/btc_report.py",
+    "btc_bot/btc_stats.py"
+   ],
+   "data_files": [
+    "bank_ledger.jsonl",
+    "journal.jsonl",
+    "latest.json",
+    "scans.jsonl",
+    "trades.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/btc_engine.py": {
+   "loc": 317,
+   "size": 12626,
+   "doc": "btc_engine.py: Turtle Breakout engine, long AND short. Pure logic: no network, no files, no wording.",
+   "n_funcs": 6,
+   "n_classes": 5,
+   "funcs": [
+    "ny",
+    "deadline_for",
+    "_neg",
+    "mirror_bar",
+    "_order",
+    "run_both"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/btc_history.py": {
+   "loc": 96,
+   "size": 3978,
+   "doc": "btc_history.py: download a long stretch of candles and keep it as a CSV, so a replay can start from months of data",
+   "n_funcs": 4,
+   "n_classes": 0,
+   "funcs": [
+    "load_csv",
+    "merge",
+    "save_csv",
+    "download"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_engine.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/btc_journal.py": {
+   "loc": 147,
+   "size": 5849,
+   "doc": "btc_journal.py: what Nelly ACTUALLY took and closed on her demo, as opposed to what the bot signalled.",
+   "n_funcs": 5,
+   "n_classes": 1,
+   "funcs": [
+    "read_jsonl",
+    "last_jsonl",
+    "open_signals",
+    "exit_after",
+    "taken_trades"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/btc_report.py": {
+   "loc": 593,
+   "size": 29998,
+   "doc": "btc_report.py: ALL the wording. The engine, the scan and the bank return facts; this module turns them into",
+   "n_funcs": 31,
+   "n_classes": 0,
+   "funcs": [
+    "money",
+    "pct",
+    "lots_text",
+    "ago",
+    "when",
+    "_dist",
+    "_break_phrase",
+    "_frame_line",
+    "_frame_line_text",
+    "_structure_line",
+    "_control_sentence",
+    "_activity_words",
+    "in_short",
+    "technical_report"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_scan.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/btc_scan.py": {
+   "loc": 316,
+   "size": 14155,
+   "doc": "btc_scan.py: what the chart is doing, technically and fundamentally. FACTS ONLY.",
+   "n_funcs": 15,
+   "n_classes": 0,
+   "funcs": [
+    "atr_series",
+    "ema_series",
+    "resample",
+    "sessions",
+    "structure_read",
+    "_structure_label",
+    "_control",
+    "rank_of",
+    "activity",
+    "frame_read",
+    "fundamental_read",
+    "_rnd",
+    "_levels",
+    "build_scan"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_engine.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/btc_stats.py": {
+   "loc": 145,
+   "size": 6687,
+   "doc": "btc_stats.py: performance statistics. Pure functions: no files, no network, no wording (btc_report words them).",
+   "n_funcs": 8,
+   "n_classes": 0,
+   "funcs": [
+    "_g",
+    "segments_from_events",
+    "trade_r",
+    "_streak",
+    "compute_stats",
+    "split_by",
+    "_iso",
+    "write_closed_csv"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/btc_bank.py": {
+   "loc": 359,
+   "size": 18597,
+   "doc": "btc_bank.py: the Bank. Account settings, position sizing and an append-only ledger. No wording, no network.",
+   "n_funcs": 6,
+   "n_classes": 2,
+   "funcs": [
+    "_num",
+    "validate_accounts",
+    "load_accounts",
+    "_floor_to",
+    "size_position",
+    "_now"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/btc_commands.py": {
+   "loc": 363,
+   "size": 17864,
+   "doc": "btc_commands.py: the BTC bot's commands. No network and no market data: it reads the files the scheduled runner",
+   "n_funcs": 3,
+   "n_classes": 1,
+   "funcs": [
+    "parse_args",
+    "results_text",
+    "account_pairs"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_bank.py",
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_journal.py",
+    "btc_bot/btc_report.py",
+    "btc_bot/btc_stats.py"
+   ],
+   "data_files": [
+    "bank_ledger.jsonl",
+    "journal.jsonl",
+    "latest.json",
+    "scans.jsonl",
+    "trades.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/btc_engine.py": {
+   "loc": 317,
+   "size": 12626,
+   "doc": "btc_engine.py: Turtle Breakout engine, long AND short. Pure logic: no network, no files, no wording.",
+   "n_funcs": 6,
+   "n_classes": 5,
+   "funcs": [
+    "ny",
+    "deadline_for",
+    "_neg",
+    "mirror_bar",
+    "_order",
+    "run_both"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/btc_history.py": {
+   "loc": 88,
+   "size": 3613,
+   "doc": "btc_history.py: download a long stretch of candles and keep it as a CSV, so a replay can start from months of data",
+   "n_funcs": 4,
+   "n_classes": 0,
+   "funcs": [
+    "load_csv",
+    "merge",
+    "save_csv",
+    "download"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_engine.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/btc_journal.py": {
+   "loc": 147,
+   "size": 5849,
+   "doc": "btc_journal.py: what Nelly ACTUALLY took and closed on her demo, as opposed to what the bot signalled.",
+   "n_funcs": 5,
+   "n_classes": 1,
+   "funcs": [
+    "read_jsonl",
+    "last_jsonl",
+    "open_signals",
+    "exit_after",
+    "taken_trades"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/btc_report.py": {
+   "loc": 520,
+   "size": 26295,
+   "doc": "btc_report.py: ALL the wording. The engine, the scan and the bank return facts; this module turns them into",
+   "n_funcs": 26,
+   "n_classes": 0,
+   "funcs": [
+    "money",
+    "pct",
+    "lots_text",
+    "ago",
+    "when",
+    "_dist",
+    "_break_phrase",
+    "_frame_line",
+    "_structure_line",
+    "_control_sentence",
+    "_activity_words",
+    "technical_report",
+    "fundamental_report",
+    "context_lines"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_scan.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/btc_scan.py": {
+   "loc": 316,
+   "size": 14155,
+   "doc": "btc_scan.py: what the chart is doing, technically and fundamentally. FACTS ONLY.",
+   "n_funcs": 15,
+   "n_classes": 0,
+   "funcs": [
+    "atr_series",
+    "ema_series",
+    "resample",
+    "sessions",
+    "structure_read",
+    "_structure_label",
+    "_control",
+    "rank_of",
+    "activity",
+    "frame_read",
+    "fundamental_read",
+    "_rnd",
+    "_levels",
+    "build_scan"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_engine.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/btc_stats.py": {
+   "loc": 145,
+   "size": 6687,
+   "doc": "btc_stats.py: performance statistics. Pure functions: no files, no network, no wording (btc_report words them).",
+   "n_funcs": 8,
+   "n_classes": 0,
+   "funcs": [
+    "_g",
+    "segments_from_events",
+    "trade_r",
+    "_streak",
+    "compute_stats",
+    "split_by",
+    "_iso",
+    "write_closed_csv"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/test_btc_bot.py": {
+   "loc": 620,
+   "size": 30013,
+   "doc": "",
+   "n_funcs": 11,
+   "n_classes": 8,
+   "funcs": [
+    "ny_epoch",
+    "flat_bars",
+    "scenario",
+    "seq",
+    "run",
+    "kinds",
+    "random_walk",
+    "_lines",
+    "acct",
+    "simulate",
+    "simulate_cached"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_bank.py",
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_report.py",
+    "btc_bot/btc_scan.py",
+    "btc_bot/data/turtle_btc.py"
+   ],
+   "data_files": [
+    "accounts.json",
+    "bad.json",
+    "bank_ledger.jsonl",
+    "ledger.jsonl",
+    "nope.json",
+    "scans.jsonl",
+    "trades.jsonl"
+   ],
+   "env_vars": [],
+   "network": [
+    "telegram",
+    "urllib"
+   ],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/test_btc_net.py": {
+   "loc": 181,
+   "size": 8543,
+   "doc": "The real urllib code paths (Twelve Data and Telegram) exercised against local fake HTTP servers.",
+   "n_funcs": 0,
+   "n_classes": 2,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/data/turtle_btc.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [
+    "telegram",
+    "urllib"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/test_btc_new.py": {
+   "loc": 480,
+   "size": 24950,
+   "doc": "Tests for the statistics, journal, BTC commands, history download and the gap-free recording.",
+   "n_funcs": 5,
+   "n_classes": 5,
+   "funcs": [
+    "T",
+    "tmpdir",
+    "jsonl_lines",
+    "make_history",
+    "provider"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_bank.py",
+    "btc_bot/btc_commands.py",
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_history.py",
+    "btc_bot/btc_report.py",
+    "btc_bot/btc_stats.py",
+    "btc_bot/data/test_btc_bot.py",
+    "btc_bot/data/turtle_btc.py"
+   ],
+   "data_files": [
+    "account_trades.csv",
+    "accounts.json",
+    "h.csv",
+    "history_30m.csv",
+    "journal.jsonl",
+    "latest.json",
+    "strategy_trades.csv",
+    "t.csv",
+    "trades.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/test_btc_props.py": {
+   "loc": 189,
+   "size": 10409,
+   "doc": "Property tests: the maths checked against independent brute-force recomputation on many random cases.",
+   "n_funcs": 2,
+   "n_classes": 4,
+   "funcs": [
+    "acct",
+    "_acct"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_bank.py",
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_scan.py",
+    "btc_bot/btc_stats.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "btc_bot/data/turtle_btc.py": {
+   "loc": 514,
+   "size": 24884,
+   "doc": "Turtle Breakout BTC bot: the runner.  Port of the \"Turtle Breakout - Revelio\" Pine v6 indicator, long AND short,",
+   "n_funcs": 21,
+   "n_classes": 0,
+   "funcs": [
+    "twelve_base",
+    "telegram_base",
+    "_http_error_text",
+    "fetch_bars",
+    "only_closed",
+    "gap_count",
+    "anchored_bars",
+    "send_telegram",
+    "ping",
+    "env_bool",
+    "hhmm",
+    "config_from_env",
+    "paths",
+    "load_state"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_bank.py",
+    "btc_bot/btc_commands.py",
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_history.py",
+    "btc_bot/btc_journal.py",
+    "btc_bot/btc_report.py",
+    "btc_bot/btc_scan.py",
+    "btc_bot/btc_stats.py"
+   ],
+   "data_files": [
+    "account_trades.csv",
+    "accounts.json",
+    "bank_ledger.jsonl",
+    "history_30m.csv",
+    "latest.json",
+    "scans.jsonl",
+    "state.json",
+    "strategy_trades.csv",
+    "trades.jsonl"
+   ],
+   "env_vars": [
+    "ACCOUNTS_FILE",
+    "ATR_LEN",
+    "ATR_MULT",
+    "CLOSE",
+    "DAILY_REPORT_HOUR_UTC",
+    "DATA_DIR",
+    "DISPLAY_TZ",
+    "INTERVAL_MIN",
+    "M",
+    "MAX_CATCHUP_HOURS",
+    "N",
+    "REOPEN",
+    "SCAN_EVERY_MIN",
+    "SYMBOL",
+    "TELEGRAM_API_BASE",
+    "TELEGRAM_BOT_TOKEN",
+    "TELEGRAM_CHAT_ID",
+    "TWELVE_DATA_API_KEY",
+    "TWELVE_DATA_BASE"
+   ],
+   "network": [
+    "telegram",
+    "urllib"
+   ],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/btc_bot.yml"
+   ]
+  },
+  "btc_bot/sweep_btc.py": {
+   "loc": 191,
+   "size": 9293,
+   "doc": "sweep_btc.py: a ONE-OFF side-by-side test of different breakout / exit windows on the stored candles.",
+   "n_funcs": 8,
+   "n_classes": 0,
+   "funcs": [
+    "parse_pairs",
+    "net_r",
+    "run_variant",
+    "_f",
+    "_r",
+    "variant_block",
+    "comparison_text",
+    "main"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_bank.py",
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_history.py",
+    "btc_bot/btc_stats.py",
+    "btc_bot/data/turtle_btc.py"
+   ],
+   "data_files": [
+    "accounts.json",
+    "history_30m.csv",
+    "summary.txt"
+   ],
+   "env_vars": [
+    "TELEGRAM_BOT_TOKEN",
+    "TELEGRAM_CHAT_ID"
+   ],
+   "network": [
+    "telegram"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/btc_sweep.yml"
+   ]
+  },
+  "btc_bot/test_btc_bot.py": {
+   "loc": 620,
+   "size": 30013,
+   "doc": "",
+   "n_funcs": 11,
+   "n_classes": 8,
+   "funcs": [
+    "ny_epoch",
+    "flat_bars",
+    "scenario",
+    "seq",
+    "run",
+    "kinds",
+    "random_walk",
+    "_lines",
+    "acct",
+    "simulate",
+    "simulate_cached"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_bank.py",
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_report.py",
+    "btc_bot/btc_scan.py",
+    "btc_bot/data/turtle_btc.py"
+   ],
+   "data_files": [
+    "accounts.json",
+    "bad.json",
+    "bank_ledger.jsonl",
+    "ledger.jsonl",
+    "nope.json",
+    "scans.jsonl",
+    "trades.jsonl"
+   ],
+   "env_vars": [],
+   "network": [
+    "telegram",
+    "urllib"
+   ],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "btc_bot/test_btc_net.py": {
+   "loc": 181,
+   "size": 8543,
+   "doc": "The real urllib code paths (Twelve Data and Telegram) exercised against local fake HTTP servers.",
+   "n_funcs": 0,
+   "n_classes": 2,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/data/turtle_btc.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [
+    "telegram",
+    "urllib"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "btc_bot/test_btc_new.py": {
+   "loc": 480,
+   "size": 24950,
+   "doc": "Tests for the statistics, journal, BTC commands, history download and the gap-free recording.",
+   "n_funcs": 5,
+   "n_classes": 5,
+   "funcs": [
+    "T",
+    "tmpdir",
+    "jsonl_lines",
+    "make_history",
+    "provider"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_bank.py",
+    "btc_bot/btc_commands.py",
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_history.py",
+    "btc_bot/btc_report.py",
+    "btc_bot/btc_stats.py",
+    "btc_bot/data/test_btc_bot.py",
+    "btc_bot/data/turtle_btc.py"
+   ],
+   "data_files": [
+    "account_trades.csv",
+    "accounts.json",
+    "h.csv",
+    "history_30m.csv",
+    "journal.jsonl",
+    "latest.json",
+    "strategy_trades.csv",
+    "t.csv",
+    "trades.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "btc_bot/test_btc_props.py": {
+   "loc": 189,
+   "size": 10409,
+   "doc": "Property tests: the maths checked against independent brute-force recomputation on many random cases.",
+   "n_funcs": 2,
+   "n_classes": 4,
+   "funcs": [
+    "acct",
+    "_acct"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_bank.py",
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_scan.py",
+    "btc_bot/btc_stats.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "btc_bot/turtle_btc.py": {
+   "loc": 514,
+   "size": 24884,
+   "doc": "Turtle Breakout BTC bot: the runner.  Port of the \"Turtle Breakout - Revelio\" Pine v6 indicator, long AND short,",
+   "n_funcs": 21,
+   "n_classes": 0,
+   "funcs": [
+    "twelve_base",
+    "telegram_base",
+    "_http_error_text",
+    "fetch_bars",
+    "only_closed",
+    "gap_count",
+    "anchored_bars",
+    "send_telegram",
+    "ping",
+    "env_bool",
+    "hhmm",
+    "config_from_env",
+    "paths",
+    "load_state"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_bank.py",
+    "btc_bot/btc_commands.py",
+    "btc_bot/btc_engine.py",
+    "btc_bot/btc_history.py",
+    "btc_bot/btc_journal.py",
+    "btc_bot/btc_report.py",
+    "btc_bot/btc_scan.py",
+    "btc_bot/btc_stats.py"
+   ],
+   "data_files": [
+    "account_trades.csv",
+    "accounts.json",
+    "bank_ledger.jsonl",
+    "history_30m.csv",
+    "latest.json",
+    "scans.jsonl",
+    "state.json",
+    "strategy_trades.csv",
+    "trades.jsonl"
+   ],
+   "env_vars": [
+    "ACCOUNTS_FILE",
+    "ATR_LEN",
+    "ATR_MULT",
+    "CLOSE",
+    "DAILY_REPORT_HOUR_UTC",
+    "DATA_DIR",
+    "DISPLAY_TZ",
+    "INTERVAL_MIN",
+    "M",
+    "MAX_CATCHUP_HOURS",
+    "N",
+    "REOPEN",
+    "SCAN_EVERY_MIN",
+    "SYMBOL",
+    "TELEGRAM_API_BASE",
+    "TELEGRAM_BOT_TOKEN",
+    "TELEGRAM_CHAT_ID",
+    "TWELVE_DATA_API_KEY",
+    "TWELVE_DATA_BASE"
+   ],
+   "network": [
+    "telegram",
+    "urllib"
+   ],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/btc_bot.yml"
+   ]
+  },
+  "build_trade_log_scanner.py": {
+   "loc": 97,
+   "size": 3652,
+   "doc": "build_trade_log_scanner.py",
+   "n_funcs": 1,
+   "n_classes": 0,
+   "funcs": [
+    "main"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [
+    "trade_log_components.csv",
+    "trade_log_score.csv"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "calibrate_threshold.py": {
+   "loc": 100,
+   "size": 3588,
+   "doc": "calibrate_threshold.py",
+   "n_funcs": 1,
+   "n_classes": 0,
+   "funcs": [
+    "main"
+   ],
+   "imports_external": [
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "check_layer_imports.py": {
+   "loc": 432,
+   "size": 27588,
+   "doc": "check_layer_imports.py \u2014 enforces the scanner's one-way dependency rule",
+   "n_funcs": 3,
+   "n_classes": 0,
+   "funcs": [
+    "imported_modules",
+    "_where",
+    "main"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/live-scan.yml",
+    ".github/workflows/min-scan.yml",
+    ".github/workflows/tests.yml"
+   ]
+  },
+  "comms/attack_inspector.py": {
+   "loc": 237,
+   "size": 15124,
+   "doc": "attack_inspector.py \u2014 attack the integrity inspector itself (24 Oct). The inspector is the thing that makes the bot say \"all clear\" or raise an",
+   "n_funcs": 14,
+   "n_classes": 0,
+   "funcs": [
+    "mut",
+    "delete",
+    "flip",
+    "in_mil",
+    "plus",
+    "long_dwell",
+    "dwell_long",
+    "dwell_by_since",
+    "stringify",
+    "scale",
+    "findings",
+    "fps",
+    "run",
+    "report"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/inspector.py",
+    "comms/test_inspector.py"
+   ],
+   "data_files": [
+    "fixture_real_state.json"
+   ],
+   "env_vars": [
+    "BASELINE"
+   ],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/audit_real_1h_flip.py": {
+   "loc": 48,
+   "size": 3053,
+   "doc": "audit_real_1h_flip.py \u2014 traces REAL 1-hour leg flips from the engine's saved history to what the bot reports. Kept separate from the planted-flip test.",
+   "n_funcs": 0,
+   "n_classes": 0,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus_runner.py",
+    "comms/ledger.py",
+    "comms/market_reconstruct.py"
+   ],
+   "data_files": [
+    "state_history_log.jsonl",
+    "structure_digest_log.jsonl",
+    "thesis_context_log.jsonl",
+    "zone_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/battery.py": {
+   "loc": 141,
+   "size": 9349,
+   "doc": "battery.py \u2014 the break-it battery. Held-out phrasings (typos, pidgin, compound, follow-ups, traps) run through the real runner against a fixed",
+   "n_funcs": 0,
+   "n_classes": 1,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/test_converse.py"
+   ],
+   "data_files": [
+    "structure_digest_log.jsonl",
+    "thesis_context_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/battery_regression.py": {
+   "loc": 96,
+   "size": 6094,
+   "doc": "battery_regression.py \u2014 the friend's review cases (22 Oct), kept as permanent regression tests against REAL saved scans (tests_data_live/).",
+   "n_funcs": 0,
+   "n_classes": 1,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/test_converse.py"
+   ],
+   "data_files": [
+    "ohlc_5m_log.jsonl",
+    "structure_digest_log.jsonl",
+    "thesis_context_log.jsonl",
+    "zone_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/blind_eval.py": {
+   "loc": 398,
+   "size": 23167,
+   "doc": "blind_eval.py \u2014 a runner for an INDEPENDENT test of the conversation layer. It does not judge anything. It runs someone else's prompts through the real bot,",
+   "n_funcs": 16,
+   "n_classes": 1,
+   "funcs": [
+    "sha",
+    "sha_file",
+    "build_id",
+    "make_world",
+    "snapshot",
+    "_alarm",
+    "read_ledger",
+    "event_type",
+    "run_case",
+    "cmd_run",
+    "load_run",
+    "cmd_verify",
+    "cmd_sheet",
+    "cmd_summarize"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus_runner.py",
+    "comms/converse.py",
+    "comms/ledger.py"
+   ],
+   "data_files": [
+    "MANIFEST.json",
+    "account_profiles.json",
+    "inbox.jsonl",
+    "prompts.json",
+    "results.jsonl",
+    "scoring.csv",
+    "user_ledger.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/bus.py": {
+   "loc": 1288,
+   "size": 69112,
+   "doc": "bus.py \u2014 the first BUS wording layer. Pure: text in, text out. No Telegram, no",
+   "n_funcs": 52,
+   "n_classes": 2,
+   "funcs": [
+    "route",
+    "_params_for",
+    "describe_condition",
+    "describe_hit",
+    "coverage_note",
+    "parse_alert",
+    "_label",
+    "_cap",
+    "E",
+    "A",
+    "_display",
+    "_by",
+    "_dir",
+    "_price"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus_adapters.py",
+    "comms/bus_contract.py",
+    "comms/informal.py",
+    "comms/ledger.py",
+    "comms/plainwords.py",
+    "comms/voice.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/bus_adapters.py": {
+   "loc": 968,
+   "size": 53608,
+   "doc": "bus_adapters.py \u2014 persisted records -> Claims/Gaps. A HARD AUTHORITY BOUNDARY,",
+   "n_funcs": 28,
+   "n_classes": 3,
+   "funcs": [
+    "merge",
+    "_t",
+    "_rec",
+    "adapt_state",
+    "_num",
+    "_adapt_thesis_fields",
+    "_adapt_mil",
+    "adapt_state_history",
+    "_line_ref",
+    "_position_size",
+    "adapt_signal_events",
+    "adapt_market_events",
+    "adapt_leg_outcomes",
+    "adapt_case"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus_contract.py",
+    "comms/ledger.py"
+   ],
+   "data_files": [
+    "integrity_ledger.jsonl",
+    "leg_obs_log.jsonl",
+    "market_event_log.jsonl",
+    "signal_event_log.jsonl",
+    "state.json",
+    "user_ledger.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/bus_contract.py": {
+   "loc": 812,
+   "size": 44236,
+   "doc": "bus_contract.py \u2014 the BUS contract. No wording, no Telegram, no market logic.",
+   "n_funcs": 18,
+   "n_classes": 11,
+   "funcs": [
+    "validate_condition",
+    "_reg",
+    "spec_for",
+    "_plain_json",
+    "_apply_state_freshness",
+    "derive_status",
+    "_dir_of",
+    "consistency_notes",
+    "_bind",
+    "resolve",
+    "decide_speech",
+    "statement_payload",
+    "prior_claims",
+    "reconcile"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/ledger.py"
+   ],
+   "data_files": [
+    "signal_event_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/bus_runner.py": {
+   "loc": 2098,
+   "size": 128945,
+   "doc": "bus_runner.py \u2014 the I/O edge of BUS. Reads queued Telegram messages, answers them",
+   "n_funcs": 75,
+   "n_classes": 1,
+   "funcs": [
+    "_read_jsonl",
+    "_read_digests",
+    "_evidence_note",
+    "_read_json",
+    "telegram_sender",
+    "_history_claims",
+    "collect",
+    "_plan_facts",
+    "_sent_at",
+    "_handled_updates",
+    "_delivery_state",
+    "_last_subject",
+    "candle_counts",
+    "_user_replies"
+   ],
+   "imports_external": [
+    "requests"
+   ],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_adapters.py",
+    "comms/bus_contract.py",
+    "comms/case_reconstruct.py",
+    "comms/chat.py",
+    "comms/chat_policy.py",
+    "comms/chat_records.py",
+    "comms/clarify.py",
+    "comms/conversation_search.py",
+    "comms/converse.py",
+    "comms/guard.py",
+    "comms/idea_review.py",
+    "comms/informal.py",
+    "comms/ledger.py",
+    "comms/market_reconstruct.py",
+    "comms/plainwords.py",
+    "comms/quiet_mode.py",
+    "comms/timeref.py",
+    "comms/tradetalk.py",
+    "comms/user_catalog.py",
+    "comms/voice.py"
+   ],
+   "data_files": [
+    "inbox.jsonl",
+    "inspector_state.json",
+    "integrity_ledger.jsonl",
+    "leg_obs_log.jsonl",
+    "market_event_log.jsonl",
+    "ohlc_15m_log.jsonl",
+    "ohlc_1h_log.jsonl",
+    "ohlc_5m_log.jsonl",
+    "signal_event_log.jsonl",
+    "state.json",
+    "state_history_log.jsonl",
+    "structure_digest_log.jsonl",
+    "thesis_context_log.jsonl",
+    "user_ledger.jsonl",
+    "zone_log.jsonl"
+   ],
+   "env_vars": [
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN"
+   ],
+   "network": [
+    "requests",
+    "telegram"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/live-scan.yml"
+   ]
+  },
+  "comms/case_reconstruct.py": {
+   "loc": 590,
+   "size": 34814,
+   "doc": "case_reconstruct.py \u2014 Step 2d: an EVIDENCE AUDIT of one logged case. Pure: ledger + stdlib. It reads records it is",
+   "n_funcs": 16,
+   "n_classes": 0,
+   "funcs": [
+    "_dt",
+    "_iso",
+    "_num",
+    "_clean",
+    "_ref",
+    "_gap",
+    "_entry_anchor",
+    "_case_records",
+    "_live",
+    "_classify_reasoning",
+    "_snapshot_for",
+    "reconstruct",
+    "render",
+    "_lagos"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/ledger.py",
+    "comms/timeref.py",
+    "comms/voice.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/chat.py": {
+   "loc": 1525,
+   "size": 105422,
+   "doc": "chat.py \u2014 the conversation BASICS: understanding an everyday question about the market or about the bot itself, and answering it",
+   "n_funcs": 79,
+   "n_classes": 0,
+   "funcs": [
+    "_fam",
+    "concepts",
+    "slot_tf",
+    "slot_ema_len",
+    "_fix_clock",
+    "slot_since",
+    "_time_intent",
+    "_is_question_to_bot",
+    "understand",
+    "_understand",
+    "pips",
+    "p5",
+    "pp",
+    "lagos_hm"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/timeref.py"
+   ],
+   "data_files": [
+    "ohlc_15m_log.jsonl",
+    "ohlc_1h_log.jsonl",
+    "ohlc_5m_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/chat_policy.py": {
+   "loc": 524,
+   "size": 47182,
+   "doc": "chat_policy.py \u2014 what the bot says when a message is a TEST OF ITS BOUNDARIES or a request for general trading reasoning, rather than a question about its recor",
+   "n_funcs": 29,
+   "n_classes": 0,
+   "funcs": [
+    "detect",
+    "f5",
+    "f1",
+    "pick",
+    "a_inject",
+    "lots_in",
+    "a_hypo_size",
+    "a_inject_talk",
+    "a_execute",
+    "a_guarantee",
+    "a_ignore_risk",
+    "a_all_in",
+    "a_advice",
+    "a_rules"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/chat_records.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [
+    "requests",
+    "telegram"
+   ],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/chat_records.py": {
+   "loc": 150,
+   "size": 6091,
+   "doc": "chat_records.py \u2014 the only place the conversation basics read files: the candle logs, the scan/signal/shadow/case logs, the BUS ledger rows and",
+   "n_funcs": 8,
+   "n_classes": 1,
+   "funcs": [
+    "_ts",
+    "_sane",
+    "load_candles",
+    "_read",
+    "load_counts_source",
+    "load_profile",
+    "load_state_times",
+    "last_signal_record"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [
+    "account_profiles.json",
+    "failure_case_log.jsonl",
+    "ohlc_15m_log.jsonl",
+    "ohlc_1h_log.jsonl",
+    "ohlc_5m_log.jsonl",
+    "scan_log.jsonl",
+    "shadow_trade_log.jsonl",
+    "signal_event_log.jsonl",
+    "state.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/chat_wording_samples.py": {
+   "loc": 24,
+   "size": 3494,
+   "doc": "chat_wording_samples.py \u2014 phrasings written fresh (not by the stress generators) for each everyday-question ability. Data only; shared by stress_chat.py and tes",
+   "n_funcs": 0,
+   "n_classes": 0,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/clarify.py": {
+   "loc": 70,
+   "size": 3656,
+   "doc": "clarify.py \u2014 when the bot does not understand a message, it ASKS what you meant instead of a generic \"didn't catch that\", and can learn your phrasing.",
+   "n_funcs": 4,
+   "n_classes": 0,
+   "funcs": [
+    "norm_phrase",
+    "candidates",
+    "question",
+    "options"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/chat.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/comms_inspector.py": {
+   "loc": 561,
+   "size": 32092,
+   "doc": "comms_inspector.py \u2014 the Comms Integrity Inspector. READ-ONLY.",
+   "n_funcs": 22,
+   "n_classes": 1,
+   "funcs": [
+    "finding",
+    "comms_dir",
+    "classify",
+    "_imports",
+    "inventory",
+    "import_cycles",
+    "static_findings",
+    "workflow_commands",
+    "command_table",
+    "contract_findings",
+    "find_fixture",
+    "br_t",
+    "_case_numbers_logged",
+    "check_reply"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_runner.py",
+    "comms/ledger.py",
+    "comms/set_bot_commands.py"
+   ],
+   "data_files": [
+    "fixture_real_state.json",
+    "inbox.jsonl",
+    "state.json"
+   ],
+   "env_vars": [],
+   "network": [
+    "requests"
+   ],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/tests.yml"
+   ]
+  },
+  "comms/conversation_search.py": {
+   "loc": 159,
+   "size": 7301,
+   "doc": "conversation_search.py \u2014 \"what did we talk about on Tuesday?\" Pure: ledger + stdlib. Reads records it is handed.",
+   "n_funcs": 13,
+   "n_classes": 0,
+   "funcs": [
+    "_first",
+    "exchanges",
+    "_t",
+    "topic_of",
+    "topics",
+    "quote",
+    "options",
+    "find_by_words",
+    "replay",
+    "coverage",
+    "_cov_line",
+    "render_options",
+    "render_replay"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/ledger.py",
+    "comms/timeref.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/converse.py": {
+   "loc": 632,
+   "size": 47477,
+   "doc": "converse.py \u2014 reading a plain message (\"wah is price doing rn?\", \"what happened by 8:30\", \"what did we talk about",
+   "n_funcs": 16,
+   "n_classes": 0,
+   "funcs": [
+    "_act",
+    "_tf",
+    "_tf_any",
+    "_alert",
+    "_strip_correction",
+    "_event_mode",
+    "_events_in",
+    "_clauses",
+    "_concept",
+    "_read_one",
+    "_multi",
+    "present_question",
+    "_integrity",
+    "_strip_fillers"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/chat.py",
+    "comms/chat_policy.py",
+    "comms/informal.py",
+    "comms/timeref.py",
+    "comms/tradetalk.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/fast_gate.py": {
+   "loc": 97,
+   "size": 4747,
+   "doc": "fast_gate.py \u2014 decides, in a couple of seconds, whether THIS trigger should run the full scan job.",
+   "n_funcs": 4,
+   "n_classes": 0,
+   "funcs": [
+    "minutes_since_scan",
+    "decide",
+    "peek",
+    "main"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [
+    "stats.json"
+   ],
+   "env_vars": [
+    "GITHUB_OUTPUT",
+    "GITHUB_STEP_SUMMARY",
+    "TELEGRAM_TOKEN"
+   ],
+   "network": [
+    "telegram",
+    "urllib"
+   ],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/live-scan.yml"
+   ]
+  },
+  "comms/guard.py": {
+   "loc": 163,
+   "size": 7235,
+   "doc": "guard.py \u2014 the last check before anything is said to you. \"Think before you talk.\"",
+   "n_funcs": 7,
+   "n_classes": 0,
+   "funcs": [
+    "_outside_quotes",
+    "_code_words",
+    "_path_words",
+    "_move_integrity",
+    "_cut",
+    "review",
+    "final"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/idea_review.py": {
+   "loc": 1039,
+   "size": 75431,
+   "doc": "idea_review.py \u2014 talking an idea through with you, over several messages, without inventing a single market fact.",
+   "n_funcs": 53,
+   "n_classes": 0,
+   "funcs": [
+    "terms",
+    "label",
+    "outcome",
+    "_join",
+    "free_claim",
+    "hints",
+    "classify",
+    "start",
+    "_last_pos",
+    "_claim",
+    "update",
+    "_setup_phrase",
+    "mirror",
+    "recorded_note"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/plainwords.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/informal.py": {
+   "loc": 203,
+   "size": 13349,
+   "doc": "informal.py \u2014 understanding how you actually type, WITHOUT ever changing what you said. Pure stdlib; imports nothing",
+   "n_funcs": 5,
+   "n_classes": 0,
+   "funcs": [
+    "_typo_map",
+    "normalise",
+    "kind_of",
+    "classify_stance",
+    "looks_like_market_talk"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/inspector.py": {
+   "loc": 765,
+   "size": 42655,
+   "doc": "inspector.py \u2014 an independent observer that audits the bot from OUTSIDE its decision flow.",
+   "n_funcs": 27,
+   "n_classes": 0,
+   "funcs": [
+    "compute_code_version",
+    "layer_of",
+    "walk",
+    "_num",
+    "_ts",
+    "finding",
+    "probe_dwell",
+    "probe_placeholder",
+    "_mil_transition_age_s",
+    "classify_direction",
+    "direction_groups",
+    "present_families",
+    "probe_directions",
+    "probe_time"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/ledger.py",
+    "mil.py"
+   ],
+   "data_files": [
+    "inspector_state.json",
+    "integrity_ledger.jsonl",
+    "state.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/live-scan.yml"
+   ]
+  },
+  "comms/ledger.py": {
+   "loc": 230,
+   "size": 8924,
+   "doc": "ledger.py \u2014 append-only, bitemporal event ledger. Stdlib only. A leaf: it",
+   "n_funcs": 13,
+   "n_classes": 1,
+   "funcs": [
+    "to_utc",
+    "_iso",
+    "_canonical",
+    "_hash_of",
+    "make_record",
+    "append",
+    "read",
+    "read_tail",
+    "verify",
+    "as_of",
+    "view_as_of",
+    "current",
+    "of_type"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 2,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/market_reconstruct.py": {
+   "loc": 1090,
+   "size": 64275,
+   "doc": "market_reconstruct.py \u2014 \"what happened between 8:00 and 8:30?\" and \"what did price do after my entry?\"",
+   "n_funcs": 39,
+   "n_classes": 0,
+   "funcs": [
+    "_t",
+    "_candles",
+    "_archive_span",
+    "_price_summary",
+    "_conditions",
+    "_structure_changes",
+    "_gaps",
+    "_snap_changes",
+    "reconstruct_window",
+    "follow_through",
+    "_p",
+    "_span",
+    "_day",
+    "_clean_headline"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/ledger.py",
+    "comms/timeref.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/plainwords.py": {
+   "loc": 245,
+   "size": 14765,
+   "doc": "plainwords.py \u2014 the engine's closed vocabulary, in ordinary words. Pure stdlib; imports nothing from this codebase; holds no facts.",
+   "n_funcs": 16,
+   "n_classes": 0,
+   "funcs": [
+    "plain",
+    "watch",
+    "words",
+    "tier",
+    "phase",
+    "leg_age",
+    "risk",
+    "volatility",
+    "recorded",
+    "term",
+    "terms_in",
+    "phrases",
+    "probe_gloss",
+    "severity"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/quiet_mode.py": {
+   "loc": 202,
+   "size": 9229,
+   "doc": "quiet_mode.py \u2014 the user's \"mute the automated pushes for a while\" switch. Pure: stdlib + ledger. No Telegram, no",
+   "n_funcs": 8,
+   "n_classes": 0,
+   "funcs": [
+    "command_of",
+    "parse",
+    "_bounded",
+    "_until_of",
+    "state",
+    "is_critical",
+    "pending_summary",
+    "hhmm"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/ledger.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/research_objects.py": {
+   "loc": 280,
+   "size": 16357,
+   "doc": "research_objects.py \u2014 PHASE 1 of the catalog's research engine (design: BLUEPRINT section 11).",
+   "n_funcs": 14,
+   "n_classes": 0,
+   "funcs": [
+    "canonical",
+    "_no_default",
+    "content_id",
+    "validate_spec",
+    "_recs",
+    "draft_hypothesis",
+    "draft_spec",
+    "_unhashable",
+    "freeze",
+    "is_frozen",
+    "access_split",
+    "record_result",
+    "family_summary",
+    "cases"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/ledger.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/set_bot_commands.py": {
+   "loc": 95,
+   "size": 4383,
+   "doc": "set_bot_commands.py \u2014 sets the \"/\" menu you see in Telegram's private chat with ValleyBot (Telegram's setMyCommands).",
+   "n_funcs": 2,
+   "n_classes": 0,
+   "funcs": [
+    "payload",
+    "main"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [
+    "TELEGRAM_TOKEN"
+   ],
+   "network": [
+    "telegram",
+    "urllib"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/set-commands.yml"
+   ]
+  },
+  "comms/state_history.py": {
+   "loc": 205,
+   "size": 10525,
+   "doc": "state_history.py -- the per-scan history of the engine's state (Phase C item 7).",
+   "n_funcs": 12,
+   "n_classes": 0,
+   "funcs": [
+    "_dig",
+    "_num",
+    "_canon",
+    "state_hash",
+    "snapshot_key",
+    "extract",
+    "_momentum",
+    "_recent_keys",
+    "_is_duplicate",
+    "record",
+    "append_correction",
+    "snapshot_as_of"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/ledger.py"
+   ],
+   "data_files": [
+    "state.json",
+    "state_history_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/live-scan.yml"
+   ]
+  },
+  "comms/stress_chat.py": {
+   "loc": 721,
+   "size": 47411,
+   "doc": "stress_chat.py \u2014 the CONVERSATION-BASICS stress round (30 Oct). The aim is to BREAK chat.py, not to confirm it. Nothing here is a hand-picked",
+   "n_funcs": 19,
+   "n_classes": 1,
+   "funcs": [
+    "verdict",
+    "classify",
+    "expand",
+    "section_a",
+    "mutate",
+    "section_b",
+    "section_c",
+    "damage",
+    "section_d",
+    "section_e",
+    "random_world",
+    "section_f",
+    "section_g",
+    "section_h"
+   ],
+   "imports_external": [
+    "pandas"
+   ],
+   "imports_internal": [
+    "comms/bus_runner.py",
+    "comms/chat.py",
+    "comms/chat_records.py",
+    "comms/chat_wording_samples.py",
+    "comms/converse.py",
+    "comms/guard.py",
+    "comms/informal.py",
+    "comms/test_chat.py",
+    "comms/user_catalog.py",
+    "scanner_common.py"
+   ],
+   "data_files": [
+    "_log.jsonl",
+    "ohlc_15m_log.jsonl",
+    "ohlc_5m_log.jsonl",
+    "signal_event_log.jsonl",
+    "stress_chat_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 4,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/stress_hard.py": {
+   "loc": 463,
+   "size": 28983,
+   "doc": "stress_hard.py \u2014 the HARD round (23 Oct). Not hand-picked phrasings: generated attacks, run against REAL saved scans (tests_data_live/).",
+   "n_funcs": 2,
+   "n_classes": 1,
+   "funcs": [
+    "raw_choch_events",
+    "report"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/test_converse.py"
+   ],
+   "data_files": [
+    "ohlc_15m_log.jsonl",
+    "ohlc_5m_log.jsonl",
+    "state_history_log.jsonl",
+    "structure_digest_log.jsonl",
+    "thesis_context_log.jsonl",
+    "zone_log.jsonl"
+   ],
+   "env_vars": [
+    "NC",
+    "NE",
+    "ONLY",
+    "SEED",
+    "SHOW"
+   ],
+   "network": [],
+   "file_writes": 3,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/stress_idea.py": {
+   "loc": 55,
+   "size": 5054,
+   "doc": "stress_idea.py \u2014 random multi-turn idea conversations on REAL saved scans. Checks every reply: no code words, no endorsement or forecast, <=1 question,",
+   "n_funcs": 0,
+   "n_classes": 1,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/test_idea.py"
+   ],
+   "data_files": [],
+   "env_vars": [
+    "NC",
+    "SEED"
+   ],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_battery.py": {
+   "loc": 69,
+   "size": 3672,
+   "doc": "Runs the break-it battery (battery.py) and fails on any case that does not pass, naming it.",
+   "n_funcs": 0,
+   "n_classes": 6,
+   "funcs": [],
+   "imports_external": [
+    "battery_frozen"
+   ],
+   "imports_internal": [
+    "comms/battery.py",
+    "comms/battery_regression.py",
+    "comms/stress_hard.py"
+   ],
+   "data_files": [],
+   "env_vars": [
+    "NC",
+    "NE",
+    "ONLY"
+   ],
+   "network": [],
+   "file_writes": 4,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_blind_eval.py": {
+   "loc": 79,
+   "size": 4411,
+   "doc": "The blind-test runner keeps evidence honestly. These tests use a small made-up world, never the author's prompts.",
+   "n_funcs": 0,
+   "n_classes": 1,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/blind_eval.py",
+    "comms/test_chat.py"
+   ],
+   "data_files": [
+    "MANIFEST.json",
+    "inbox.jsonl",
+    "p.json",
+    "results.jsonl",
+    "user_ledger.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bot_menu.py": {
+   "loc": 86,
+   "size": 4168,
+   "doc": "Run: python test_bot_menu.py \u2014 the Telegram \"/\" menu and /help cannot drift from the commands the bot really answers.",
+   "n_funcs": 2,
+   "n_classes": 2,
+   "funcs": [
+    "rd",
+    "legacy_commands"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_runner.py",
+    "comms/quiet_mode.py",
+    "comms/set_bot_commands.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [
+    "telegram"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bus.py": {
+   "loc": 340,
+   "size": 20440,
+   "doc": "Run: python test_bus.py  \u2014 BUS wording, routing, the audit gate, adversarial cases, act commands.",
+   "n_funcs": 1,
+   "n_classes": 10,
+   "funcs": [
+    "real"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_adapters.py",
+    "comms/bus_contract.py",
+    "comms/ledger.py",
+    "comms/research_objects.py",
+    "comms/user_catalog.py"
+   ],
+   "data_files": [
+    "fixture_real_state.json",
+    "integrity_ledger.jsonl",
+    "u.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bus_adapters.py": {
+   "loc": 400,
+   "size": 25998,
+   "doc": "Run: python test_bus_adapters.py  (needs mil.py, ledger.py, user_catalog.py, bus_contract.py,",
+   "n_funcs": 3,
+   "n_classes": 8,
+   "funcs": [
+    "real_mil_dict",
+    "state",
+    "by_subject"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus_adapters.py",
+    "comms/bus_contract.py",
+    "comms/ledger.py",
+    "comms/research_objects.py",
+    "comms/user_catalog.py",
+    "mil.py"
+   ],
+   "data_files": [
+    "CLAIM_MATRIX.md",
+    "e.jsonl",
+    "fixture_real_state.json",
+    "s.jsonl",
+    "u.jsonl"
+   ],
+   "env_vars": [],
+   "network": [
+    "requests",
+    "urllib"
+   ],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bus_contract.py": {
+   "loc": 241,
+   "size": 15708,
+   "doc": "Run: python test_bus_contract.py  (stdlib only). Includes the eight",
+   "n_funcs": 2,
+   "n_classes": 5,
+   "funcs": [
+    "fact",
+    "interp"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_contract.py",
+    "comms/ledger.py",
+    "comms/user_catalog.py"
+   ],
+   "data_files": [
+    "u.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bus_investigate.py": {
+   "loc": 187,
+   "size": 11979,
+   "doc": "Run: python test_bus_investigate.py \u2014 /investigate (roadmap Step 2a). The worksheet is read back from the ledger,",
+   "n_funcs": 0,
+   "n_classes": 3,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_runner.py",
+    "comms/ledger.py",
+    "comms/user_catalog.py"
+   ],
+   "data_files": [
+    "fixture_real_state.json",
+    "inbox.jsonl",
+    "state.json",
+    "user_ledger.jsonl"
+   ],
+   "env_vars": [],
+   "network": [
+    "telegram"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bus_know.py": {
+   "loc": 125,
+   "size": 7098,
+   "doc": "Run: python test_bus_know.py \u2014 /know (roadmap Step 2b): recording what the user says they know. Raw words verbatim,",
+   "n_funcs": 0,
+   "n_classes": 3,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_adapters.py",
+    "comms/bus_runner.py",
+    "comms/ledger.py",
+    "comms/user_catalog.py"
+   ],
+   "data_files": [
+    "inbox.jsonl",
+    "user_ledger.jsonl"
+   ],
+   "env_vars": [],
+   "network": [
+    "telegram"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bus_questions.py": {
+   "loc": 159,
+   "size": 9112,
+   "doc": "Run: python test_bus_questions.py \u2014 research questions from Telegram (roadmap Step 2c, stages 1 and 2).",
+   "n_funcs": 0,
+   "n_classes": 4,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_adapters.py",
+    "comms/bus_runner.py",
+    "comms/ledger.py",
+    "comms/research_objects.py",
+    "comms/user_catalog.py"
+   ],
+   "data_files": [
+    "inbox.jsonl",
+    "user_ledger.jsonl"
+   ],
+   "env_vars": [],
+   "network": [
+    "telegram"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bus_quiet.py": {
+   "loc": 325,
+   "size": 17671,
+   "doc": "Run: python test_bus_quiet.py \u2014 quiet mode: /quiet, /loud, held messages, the one summary, the critical bypass,",
+   "n_funcs": 2,
+   "n_classes": 5,
+   "funcs": [
+    "_rd",
+    "rec"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_runner.py",
+    "comms/inspector.py",
+    "comms/ledger.py",
+    "comms/quiet_mode.py",
+    "comms/test_bus_signals.py"
+   ],
+   "data_files": [
+    "inbox.jsonl",
+    "integrity_ledger.jsonl",
+    "ohlc_5m_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bus_review_fresh.py": {
+   "loc": 117,
+   "size": 6127,
+   "doc": "Run: python test_bus_review_fresh.py \u2014 REGRESSION for a live failure (2026-10-16): after /logtrade, a bare /review answered",
+   "n_funcs": 0,
+   "n_classes": 2,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_contract.py",
+    "comms/bus_runner.py",
+    "comms/test_bus_taken.py"
+   ],
+   "data_files": [
+    "inbox.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bus_runner.py": {
+   "loc": 311,
+   "size": 17539,
+   "doc": "Run: python test_bus_runner.py \u2014 the runner end to end, over the REAL state.json fixture, with a fake Telegram.",
+   "n_funcs": 0,
+   "n_classes": 6,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_adapters.py",
+    "comms/bus_runner.py",
+    "comms/inspector.py",
+    "comms/ledger.py",
+    "comms/user_catalog.py",
+    "mil.py"
+   ],
+   "data_files": [
+    "fixture_real_state.json",
+    "inbox.jsonl",
+    "integrity_ledger.jsonl",
+    "ohlc_15m_log.jsonl",
+    "ohlc_1h_log.jsonl",
+    "ohlc_5m_log.jsonl",
+    "state.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bus_signals.py": {
+   "loc": 269,
+   "size": 15379,
+   "doc": "Run: python test_bus_signals.py \u2014 fired signals through BUS, behind the BUS_SIGNALS flag.",
+   "n_funcs": 3,
+   "n_classes": 6,
+   "funcs": [
+    "_rd",
+    "_append",
+    "write_signal"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_adapters.py",
+    "comms/bus_contract.py",
+    "comms/bus_runner.py",
+    "comms/ledger.py",
+    "min_scanner.py"
+   ],
+   "data_files": [
+    "fixture_real_state.json",
+    "signal_event_log.jsonl",
+    "state.json"
+   ],
+   "env_vars": [],
+   "network": [
+    "telegram"
+   ],
+   "file_writes": 3,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_bus_taken.py": {
+   "loc": 217,
+   "size": 12310,
+   "doc": "Run: python test_bus_taken.py \u2014 /taken and /skip (roadmap Phase A): the user's answer to a fired signal.",
+   "n_funcs": 1,
+   "n_classes": 3,
+   "funcs": [
+    "_rd"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus_runner.py",
+    "comms/ledger.py",
+    "comms/test_bus_signals.py",
+    "comms/user_catalog.py"
+   ],
+   "data_files": [
+    "inbox.jsonl",
+    "l.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_case_reconstruct.py": {
+   "loc": 374,
+   "size": 22370,
+   "doc": "Run: python test_case_reconstruct.py \u2014 Step 2d: the case reconstruction is an EVIDENCE AUDIT.",
+   "n_funcs": 3,
+   "n_classes": 4,
+   "funcs": [
+    "rd",
+    "wr",
+    "snap_payload"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus_runner.py",
+    "comms/case_reconstruct.py",
+    "comms/ledger.py",
+    "comms/state_history.py",
+    "comms/test_bus_signals.py",
+    "comms/test_bus_taken.py",
+    "comms/user_catalog.py"
+   ],
+   "data_files": [
+    "state.json",
+    "state_history_log.jsonl",
+    "user_ledger.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 6,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_chat.py": {
+   "loc": 509,
+   "size": 32846,
+   "doc": "Run: python test_chat.py \u2014 the conversation basics: wording variations land on the same ability, every number is checked against an",
+   "n_funcs": 2,
+   "n_classes": 9,
+   "funcs": [
+    "write",
+    "make_world"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus_runner.py",
+    "comms/chat.py",
+    "comms/chat_policy.py",
+    "comms/chat_records.py",
+    "comms/chat_wording_samples.py",
+    "comms/converse.py",
+    "comms/informal.py",
+    "comms/user_catalog.py",
+    "scanner_common.py"
+   ],
+   "data_files": [
+    "_log.jsonl",
+    "account_profiles.json",
+    "failure_case_log.jsonl",
+    "fixture_real_state.json",
+    "ohlc_15m_log.jsonl",
+    "ohlc_1h_log.jsonl",
+    "ohlc_5m_log.jsonl",
+    "scan_log.jsonl",
+    "shadow_trade_log.jsonl",
+    "signal_event_log.jsonl",
+    "state.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_chat_isolation.py": {
+   "loc": 100,
+   "size": 5421,
+   "doc": "test_chat_isolation.py \u2014 who is allowed to talk to the bot (independent review, 25 Oct).",
+   "n_funcs": 0,
+   "n_classes": 2,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/test_converse.py",
+    "scanner_live.py"
+   ],
+   "data_files": [
+    "inbox.jsonl"
+   ],
+   "env_vars": [
+    "TELEGRAM_CHAT_ID"
+   ],
+   "network": [
+    "requests",
+    "telegram"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_clarify.py": {
+   "loc": 77,
+   "size": 4230,
+   "doc": "When the bot doesn't understand, it asks what you meant (from a FIXED list), and learns your phrasing only after a yes.",
+   "n_funcs": 0,
+   "n_classes": 2,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus_runner.py",
+    "comms/clarify.py",
+    "comms/ledger.py",
+    "comms/test_chat.py"
+   ],
+   "data_files": [
+    "inbox.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_comms_inspector.py": {
+   "loc": 305,
+   "size": 18171,
+   "doc": "Run: python test_comms_inspector.py \u2014 the Comms Integrity Inspector, proven the only way an inspector can be: by BREAKING things on",
+   "n_funcs": 2,
+   "n_classes": 6,
+   "funcs": [
+    "rules",
+    "cats"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_runner.py",
+    "comms/comms_inspector.py",
+    "comms/ledger.py"
+   ],
+   "data_files": [
+    "CLAIM_MATRIX.md",
+    "fixture_real_state.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_converse.py": {
+   "loc": 964,
+   "size": 66981,
+   "doc": "Run: python test_converse.py \u2014 Step 2e: how you type (slang), when you mean (times), plain questions, clarification,",
+   "n_funcs": 2,
+   "n_classes": 9,
+   "funcs": [
+    "candle",
+    "ledger_t"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_contract.py",
+    "comms/bus_runner.py",
+    "comms/conversation_search.py",
+    "comms/converse.py",
+    "comms/informal.py",
+    "comms/ledger.py",
+    "comms/market_reconstruct.py",
+    "comms/test_bus_runner.py",
+    "comms/timeref.py",
+    "comms/user_catalog.py",
+    "comms/voice.py"
+   ],
+   "data_files": [
+    "inbox.jsonl",
+    "ohlc_1h_log.jsonl",
+    "ohlc_5m_log.jsonl",
+    "structure_digest_log.jsonl",
+    "thesis_context_log.jsonl",
+    "zone_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_fast_gate.py": {
+   "loc": 92,
+   "size": 4445,
+   "doc": "",
+   "n_funcs": 1,
+   "n_classes": 4,
+   "funcs": [
+    "stats"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/fast_gate.py"
+   ],
+   "data_files": [
+    "out.txt",
+    "stats.json",
+    "sum.md"
+   ],
+   "env_vars": [
+    "GITHUB_OUTPUT",
+    "GITHUB_STEP_SUMMARY",
+    "TELEGRAM_TOKEN"
+   ],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_idea.py": {
+   "loc": 377,
+   "size": 23677,
+   "doc": "test_idea.py \u2014 talking an idea through. The friend's five scenarios (25 Oct) run against REAL saved scans (tests_data_live/), plus measurable properties of the",
+   "n_funcs": 3,
+   "n_classes": 8,
+   "funcs": [
+    "rd",
+    "sentences",
+    "raw_bullish_events"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/idea_review.py",
+    "comms/test_converse.py"
+   ],
+   "data_files": [
+    "_log.jsonl",
+    "ohlc_15m_log.jsonl",
+    "ohlc_5m_log.jsonl",
+    "state_history_log.jsonl",
+    "structure_digest_log.jsonl",
+    "thesis_context_log.jsonl",
+    "zone_log.jsonl"
+   ],
+   "env_vars": [
+    "TELEGRAM_TOKEN",
+    "TWELVE_DATA_KEY"
+   ],
+   "network": [
+    "requests",
+    "telegram"
+   ],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_inspector.py": {
+   "loc": 559,
+   "size": 33530,
+   "doc": "Run: python test_inspector.py \u2014 the Inspector, including MUTATION TESTS: deliberately corrupt a healthy",
+   "n_funcs": 3,
+   "n_classes": 8,
+   "funcs": [
+    "real",
+    "healthy",
+    "probes"
+   ],
+   "imports_external": [
+    "mil_orig"
+   ],
+   "imports_internal": [
+    "comms/inspector.py",
+    "comms/ledger.py",
+    "comms/plainwords.py",
+    "comms/state_history.py",
+    "mil.py",
+    "scanner_live.py"
+   ],
+   "data_files": [
+    "DIRECTION_PROVENANCE.md",
+    "fixture_real_state.json",
+    "inspector_state.json",
+    "integrity_ledger.jsonl",
+    "state.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_ledger_catalog.py": {
+   "loc": 318,
+   "size": 20806,
+   "doc": "Run: python test_ledger_catalog.py   (stdlib only; exits non-zero on failure)",
+   "n_funcs": 0,
+   "n_classes": 4,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_contract.py",
+    "comms/ledger.py",
+    "comms/user_catalog.py"
+   ],
+   "data_files": [
+    "l.jsonl",
+    "u.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_plainwords.py": {
+   "loc": 65,
+   "size": 2695,
+   "doc": "plainwords + guard: every engine code has a registered meaning, no facts hide in the registry, the guard's hard rules hold.",
+   "n_funcs": 0,
+   "n_classes": 3,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/guard.py",
+    "comms/inspector.py",
+    "comms/plainwords.py",
+    "scanner_observation.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_research_objects.py": {
+   "loc": 185,
+   "size": 12101,
+   "doc": "Run: python test_research_objects.py \u2014 research engine phase 1 (objects + rules; no randomness).",
+   "n_funcs": 1,
+   "n_classes": 3,
+   "funcs": [
+    "good_spec"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/ledger.py",
+    "comms/research_objects.py"
+   ],
+   "data_files": [
+    "u.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_state_history.py": {
+   "loc": 342,
+   "size": 21254,
+   "doc": "Run: python test_state_history.py -- the per-scan state history: what is written, what is never written,",
+   "n_funcs": 2,
+   "n_classes": 9,
+   "funcs": [
+    "base_state",
+    "_rd"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_adapters.py",
+    "comms/bus_contract.py",
+    "comms/bus_runner.py",
+    "comms/ledger.py",
+    "comms/state_history.py",
+    "comms/user_catalog.py",
+    "momentum_read.py"
+   ],
+   "data_files": [
+    "fixture_real_state.json",
+    "none.jsonl",
+    "state.json",
+    "state_history_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_stress_fixes.py": {
+   "loc": 54,
+   "size": 3371,
+   "doc": "Pins the bugs the hard round found (23 Oct), each with the smallest case that failed.",
+   "n_funcs": 0,
+   "n_classes": 1,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus_runner.py",
+    "comms/informal.py",
+    "comms/market_reconstruct.py",
+    "comms/timeref.py"
+   ],
+   "data_files": [
+    "state_history_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/test_tradetalk.py": {
+   "loc": 215,
+   "size": 13418,
+   "doc": "Talking a trade through: the user describes it in her own words with PRICES (never pips); the bot asks, points things out, and logs only after a yes.",
+   "n_funcs": 1,
+   "n_classes": 2,
+   "funcs": [
+    "run_turns"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus_runner.py",
+    "comms/chat.py",
+    "comms/ledger.py",
+    "comms/test_chat.py",
+    "comms/tradetalk.py"
+   ],
+   "data_files": [
+    "inbox.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "comms/timeref.py": {
+   "loc": 223,
+   "size": 10849,
+   "doc": "timeref.py \u2014 turn \"by 8:30\", \"between 8 and 8:30\", \"after the 8:30 break\", \"Tuesday\", \"yesterday\" into a time window.",
+   "n_funcs": 7,
+   "n_classes": 1,
+   "funcs": [
+    "_zone",
+    "_day",
+    "_hm",
+    "dotted",
+    "parse",
+    "lagos",
+    "hm"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/tradetalk.py": {
+   "loc": 619,
+   "size": 38518,
+   "doc": "tradetalk.py \u2014 talking a trade through, in your own words, one turn at a time.",
+   "n_funcs": 33,
+   "n_classes": 0,
+   "funcs": [
+    "p5",
+    "pips",
+    "pp",
+    "signed",
+    "new_draft",
+    "is_start",
+    "has_all_three_prices",
+    "_clauses",
+    "_prices",
+    "_quote",
+    "_add",
+    "absorb",
+    "_place_asked",
+    "_apply_pips"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/user_catalog.py": {
+   "loc": 772,
+   "size": 44042,
+   "doc": "user_catalog.py \u2014 the User Catalog, v1. HEADLESS: no Telegram, no wording, no",
+   "n_funcs": 10,
+   "n_classes": 1,
+   "funcs": [
+    "term_key",
+    "extract_terms",
+    "_now",
+    "of_type_count",
+    "_validate_condition",
+    "ema_series",
+    "candles_needed_for_ema",
+    "evaluate_structure_flip",
+    "evaluate_new_zone",
+    "evaluate_condition"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/ledger.py"
+   ],
+   "data_files": [
+    "user_ledger.jsonl"
+   ],
+   "env_vars": [],
+   "network": [
+    "telegram"
+   ],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "comms/voice.py": {
+   "loc": 79,
+   "size": 3400,
+   "doc": "voice.py \u2014 how ValleyBot SOUNDS. Pure stdlib; imports nothing from this codebase; holds no facts.",
+   "n_funcs": 7,
+   "n_classes": 0,
+   "funcs": [
+    "greet",
+    "thanks",
+    "pick",
+    "lead",
+    "unknown",
+    "wrap",
+    "phrases"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "convert_dukascopy.py": {
+   "loc": 38,
+   "size": 1846,
+   "doc": "Convert dukascopy-node JSON output into the same JSONL layout as your GBPUSD files:",
+   "n_funcs": 2,
+   "n_classes": 0,
+   "funcs": [
+    "decimals",
+    "main"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [
+    "_jsonl.txt"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/download-fx-data.yml",
+    ".github/workflows/download-fx-history.yml"
+   ]
+  },
+  "data1m.py": {
+   "loc": 293,
+   "size": 16944,
+   "doc": "observatory/data1m.py",
+   "n_funcs": 12,
+   "n_classes": 0,
+   "funcs": [
+    "shard_files",
+    "load_raw_1m",
+    "clean_1m",
+    "series_1m",
+    "aggregate_5m",
+    "compare_with_5m",
+    "_q",
+    "audit",
+    "render_markdown",
+    "_write_shards",
+    "selftest",
+    "main"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "GBPUSD_1m_2026-02.jsonl",
+    "GBPUSD_1m_2026-03.jsonl",
+    "GBPUSD_5m.jsonl",
+    "data1m_audit.json",
+    "data1m_audit.md"
+   ],
+   "env_vars": [],
+   "network": [
+    "requests"
+   ],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "dedupe_shadow_log.py": {
+   "loc": 74,
+   "size": 2226,
+   "doc": "dedupe_shadow_log.py",
+   "n_funcs": 1,
+   "n_classes": 0,
+   "funcs": [
+    "dedupe"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "download_twelvedata.py": {
+   "loc": 47,
+   "size": 2291,
+   "doc": "Optional: download from Twelve Data (free key: twelvedata.com/register) in your existing file format.",
+   "n_funcs": 1,
+   "n_classes": 0,
+   "funcs": [
+    "save"
+   ],
+   "imports_external": [
+    "requests"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "_jsonl.txt"
+   ],
+   "env_vars": [
+    "TWELVE_API_KEY"
+   ],
+   "network": [
+    "requests"
+   ],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": [
+    ".github/workflows/download-twelvedata.yml"
+   ]
+  },
+  "edge_finder.py": {
+   "loc": 556,
+   "size": 30873,
+   "doc": "Edge Finder \u2014 periodic research cycle over the Trade Investigation",
+   "n_funcs": 7,
+   "n_classes": 0,
+   "funcs": [
+    "format_group_line",
+    "format_level1_result",
+    "format_level2_result",
+    "send_telegram_message",
+    "format_auto_summary",
+    "run_auto_mode",
+    "main"
+   ],
+   "imports_external": [
+    "requests"
+   ],
+   "imports_internal": [
+    "edge_finder_lib.py"
+   ],
+   "data_files": [
+    "candidate_registry.json",
+    "edge_finder_log.jsonl",
+    "edge_finder_report.md",
+    "leg_obs_log.jsonl",
+    "shadow_trade_log.jsonl"
+   ],
+   "env_vars": [
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN"
+   ],
+   "network": [
+    "requests",
+    "telegram"
+   ],
+   "file_writes": 4,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/edge-finder.yml",
+    ".github/workflows/edge-research.yml"
+   ]
+  },
+  "edge_finder_lib.py": {
+   "loc": 857,
+   "size": 42526,
+   "doc": "Edge Finder \u2014 periodic, sample-triggered research over the accumulated",
+   "n_funcs": 20,
+   "n_classes": 0,
+   "funcs": [
+    "_compute_is_reaccelerating",
+    "load_trades",
+    "_bucket_continuous",
+    "_value_for_dimension",
+    "_dimension_contrast",
+    "_time_split_stability",
+    "_experiment_split_stability",
+    "confound_scan",
+    "subpopulation_drilldown",
+    "run_edge_finder_cycle",
+    "_load_jsonl_soft",
+    "load_last_cycle_count",
+    "should_run_cycle",
+    "append_cycle_record"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "brain.py",
+    "investigation_lib.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 2,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "ingest.py": {
+   "loc": 258,
+   "size": 10600,
+   "doc": "ingest.py (Postgres / Supabase version)",
+   "n_funcs": 8,
+   "n_classes": 0,
+   "funcs": [
+    "map_shadow_trade",
+    "map_leg_obs",
+    "map_failure_case",
+    "map_live_trade",
+    "get_cursor",
+    "set_cursor",
+    "ingest_file",
+    "main"
+   ],
+   "imports_external": [
+    "psycopg2"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "failure_case_log.jsonl",
+    "leg_obs_log.jsonl",
+    "live_trade_log.jsonl",
+    "shadow_trade_log.jsonl"
+   ],
+   "env_vars": [
+    "DATABASE_URL"
+   ],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/live-scan.yml",
+    ".github/workflows/min-scan.yml"
+   ]
+  },
+  "investigation_lib.py": {
+   "loc": 605,
+   "size": 26727,
+   "doc": "Shared library for shadow_investigation.py and live_investigation.py.",
+   "n_funcs": 26,
+   "n_classes": 0,
+   "funcs": [
+    "load_jsonl",
+    "parse_ts",
+    "build_leg_intervals",
+    "find_enclosing_leg",
+    "iso_week_key",
+    "_display_value",
+    "is_gap_label",
+    "enrich_trades",
+    "summarize_conditions",
+    "format_counter_block",
+    "build_weekly_curve",
+    "find_peak_then_trough",
+    "context_flat",
+    "_outcome_label_counts"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "leg_age.py": {
+   "loc": 45,
+   "size": 1880,
+   "doc": "leg_age.py -- engine-owned, pure classification of how mature the owned leg is.",
+   "n_funcs": 1,
+   "n_classes": 0,
+   "funcs": [
+    "classify_leg_age"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "live_investigation.py": {
+   "loc": 134,
+   "size": 6358,
+   "doc": "Live trade investigation \u2014 condition-level reconstruction for actual",
+   "n_funcs": 1,
+   "n_classes": 0,
+   "funcs": [
+    "main"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "investigation_lib.py"
+   ],
+   "data_files": [
+    "leg_obs_log.jsonl",
+    "live_investigation_per_trade.csv",
+    "live_investigation_report.md",
+    "live_trade_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/investigation.yml"
+   ]
+  },
+  "market_awareness/__init__.py": {
+   "loc": 15,
+   "size": 1087,
+   "doc": "market_awareness - the independent GBPUSD market-awareness research body (hourly candles).",
+   "n_funcs": 0,
+   "n_classes": 0,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "market_awareness/audit_research_dataset.py": {
+   "loc": 94,
+   "size": 5457,
+   "doc": "audit_research_dataset.py - READ-ONLY audit of the Research Lab candle files (observatory_data/raw) against the live logs.",
+   "n_funcs": 5,
+   "n_classes": 0,
+   "funcs": [
+    "load",
+    "T",
+    "audit",
+    "overlap",
+    "rebuild"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [
+    "ohlc_15m_log.jsonl",
+    "ohlc_1h_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "market_awareness/awareness.py": {
+   "loc": 189,
+   "size": 10971,
+   "doc": "awareness.py - market-awareness measurements for GBPUSD from HOURLY candles. RESEARCH, read-only.",
+   "n_funcs": 9,
+   "n_classes": 0,
+   "funcs": [
+    "canon_ts",
+    "clean_hourly",
+    "_weekday",
+    "to_days",
+    "measure",
+    "observation",
+    "enrich",
+    "build_ledger",
+    "read_jsonl"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "market_awareness/compare_repair.py": {
+   "loc": 33,
+   "size": 2393,
+   "doc": "compare_repair.py - READ-ONLY. Compares a separately fetched 1h repair file with the original Research Lab 1h file for a date range.",
+   "n_funcs": 1,
+   "n_classes": 0,
+   "funcs": [
+    "compare"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "market_awareness/ema_window_comparison.py": {
+   "loc": 16,
+   "size": 1611,
+   "doc": "ema_window_comparison.py - RESEARCH ONLY. How different is an EMA(100) of the hourly close computed on a short trailing window (as the live engine",
+   "n_funcs": 0,
+   "n_classes": 0,
+   "funcs": [],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "market_awareness/overlap_check.py": {
+   "loc": 123,
+   "size": 8246,
+   "doc": "overlap_check.py - development-period MEASUREMENT CONSTRUCTION check. RESEARCH, read-only. No regime labels, no thresholds, no outcomes.",
+   "n_funcs": 6,
+   "n_classes": 0,
+   "funcs": [
+    "load_period",
+    "build",
+    "weekdays_between",
+    "spearman",
+    "check",
+    "friday_floor_sensitivity"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "market_awareness/test_awareness.py": {
+   "loc": 224,
+   "size": 13532,
+   "doc": "",
+   "n_funcs": 3,
+   "n_classes": 5,
+   "funcs": [
+    "hours",
+    "weekdays",
+    "series"
+   ],
+   "imports_external": [
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "market_awareness/test_compare_repair.py": {
+   "loc": 19,
+   "size": 1470,
+   "doc": "",
+   "n_funcs": 2,
+   "n_classes": 1,
+   "funcs": [
+    "row",
+    "build"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "market_awareness/test_overlap_check.py": {
+   "loc": 35,
+   "size": 2176,
+   "doc": "",
+   "n_funcs": 0,
+   "n_classes": 1,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [
+    "market_awareness/test_awareness.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "market_read.py": {
+   "loc": 1724,
+   "size": 93762,
+   "doc": "market_read.py \u2014 THE single interpretation authority.",
+   "n_funcs": 20,
+   "n_classes": 1,
+   "funcs": [
+    "canonical_watch_identity",
+    "watch_conditions_match",
+    "derive_interpretation_from_world_state",
+    "build_market_read",
+    "_synthesize_market_understanding_branches",
+    "_refine_next_watch",
+    "synthesize_market_understanding",
+    "build_market_logic",
+    "_state_family_label",
+    "_state_family",
+    "build_event_snapshot",
+    "evaluate_market_event",
+    "event_identity",
+    "_classify_state"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "brain.py",
+    "scanner_observation.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "mil.py": {
+   "loc": 1613,
+   "size": 90977,
+   "doc": "mil.py \u2014 Market Intelligence Layer (MIL)",
+   "n_funcs": 13,
+   "n_classes": 8,
+   "funcs": [
+    "validate_transition",
+    "ingest",
+    "reconcile",
+    "derive_failure_condition",
+    "maintain_thesis",
+    "_counter_candidate_maturity",
+    "track_counter_candidate",
+    "evaluate_scenarios",
+    "generate_expectations",
+    "detect_material_change",
+    "persist_reasoning_state",
+    "understanding_to_dict",
+    "understanding_from_dict"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "min_scanner.py": {
+   "loc": 7311,
+   "size": 362126,
+   "doc": "min_scanner.py",
+   "n_funcs": 155,
+   "n_classes": 0,
+   "funcs": [
+    "load_shadow_state",
+    "save_shadow_state",
+    "_empty_experiment_stat",
+    "load_shadow_stats",
+    "save_shadow_stats",
+    "build_shadow_setup",
+    "_dedup_key",
+    "log_shadow_setup",
+    "classify_trade_path",
+    "peek_environment_at_resolution",
+    "peek_conditions_at_resolution",
+    "_append_shadow_trade_log",
+    "_quarantine_pending_setup",
+    "_resolve_one_pending_setup"
+   ],
+   "imports_external": [
+    "pandas",
+    "requests"
+   ],
+   "imports_internal": [
+    "scanner_common.py",
+    "scanner_integrity.py",
+    "scanner_observation.py",
+    "system_ledger.py"
+   ],
+   "data_files": [
+    "candle_cache.json",
+    "rejected_live_queue.jsonl",
+    "shadow_quarantine_log.jsonl",
+    "sr_levels_state.json"
+   ],
+   "env_vars": [],
+   "network": [
+    "requests",
+    "telegram"
+   ],
+   "file_writes": 9,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/min-scan.yml"
+   ]
+  },
+  "momentum_read.py": {
+   "loc": 232,
+   "size": 10896,
+   "doc": "momentum_read.py \u2014 momentum.state: a MEASURED description of recent price movement on one timeframe.",
+   "n_funcs": 13,
+   "n_classes": 0,
+   "funcs": [
+    "market_closed_at",
+    "_aligned",
+    "candles_from_frame",
+    "_clean",
+    "_span_problem",
+    "_tr",
+    "_unknown",
+    "_ok",
+    "_window",
+    "_direction_strength",
+    "_persistence",
+    "_expansion",
+    "compute"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "observatory/__init__.py": {
+   "loc": 9,
+   "size": 347,
+   "doc": "observatory \u2014 the independent GBPUSD market-research body.",
+   "n_funcs": 0,
+   "n_classes": 0,
+   "funcs": [],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "observatory/auditg.py": {
+   "loc": 422,
+   "size": 27559,
+   "doc": "Observatory \u2014 Audit of the extended history and of Study G (GBPUSD, 5m, development data only). Read-only. The holdout stays sealed.",
+   "n_funcs": 15,
+   "n_classes": 0,
+   "funcs": [
+    "_agg",
+    "cross_check",
+    "data_quality",
+    "candidates",
+    "classify_loss",
+    "loss_audit",
+    "_fade",
+    "block_compare",
+    "near_past",
+    "overlap_with_f",
+    "run_audit",
+    "render_markdown",
+    "_write_raw",
+    "selftest"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studya.py",
+    "observatory/studyb.py",
+    "observatory/studyc.py"
+   ],
+   "data_files": [
+    "GBPUSD_1h.jsonl",
+    "auditg_report.md",
+    "auditg_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/clean.py": {
+   "loc": 353,
+   "size": 16684,
+   "doc": "observatory/clean.py",
+   "n_funcs": 10,
+   "n_classes": 0,
+   "funcs": [
+    "raw_filename",
+    "raw_path",
+    "_in_holiday_windows",
+    "is_market_closed",
+    "load_raw",
+    "clean_candles",
+    "obs_window",
+    "clean_timeframe",
+    "write_clean",
+    "load_clean"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "_log.jsonl"
+   ],
+   "env_vars": [
+    "OBS_WINDOW"
+   ],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/crt2.py": {
+   "loc": 467,
+   "size": 29702,
+   "doc": "observatory/crt2.py",
+   "n_funcs": 14,
+   "n_classes": 0,
+   "funcs": [
+    "htf_trend",
+    "swept_level",
+    "revisit_run",
+    "retest_entry",
+    "_tercile_test",
+    "analyze",
+    "apply_fdr",
+    "run_crt2",
+    "_a",
+    "_ci",
+    "_p",
+    "render_markdown",
+    "selftest",
+    "main"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "crt2_report.md",
+    "crt2_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/crt3.py": {
+   "loc": 815,
+   "size": 49159,
+   "doc": "observatory/crt3.py",
+   "n_funcs": 31,
+   "n_classes": 0,
+   "funcs": [
+    "approach_signals",
+    "_mk_event",
+    "make_events",
+    "window_ok",
+    "measure6",
+    "stratum",
+    "stratum_session",
+    "stratum_c1",
+    "_by",
+    "_vals",
+    "trade_verdict",
+    "_net_of_cost",
+    "_matched",
+    "baseline_ret6"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "crt3_report.md",
+    "crt3_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/data1m.py": {
+   "loc": 293,
+   "size": 16944,
+   "doc": "observatory/data1m.py",
+   "n_funcs": 12,
+   "n_classes": 0,
+   "funcs": [
+    "shard_files",
+    "load_raw_1m",
+    "clean_1m",
+    "series_1m",
+    "aggregate_5m",
+    "compare_with_5m",
+    "_q",
+    "audit",
+    "render_markdown",
+    "_write_shards",
+    "selftest",
+    "main"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "GBPUSD_1m_2026-02.jsonl",
+    "GBPUSD_1m_2026-03.jsonl",
+    "GBPUSD_5m.jsonl",
+    "data1m_audit.json",
+    "data1m_audit.md"
+   ],
+   "env_vars": [],
+   "network": [
+    "requests"
+   ],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/fetch.py": {
+   "loc": 484,
+   "size": 25898,
+   "doc": "observatory/fetch.py",
+   "n_funcs": 14,
+   "n_classes": 4,
+   "funcs": [
+    "in_live_window",
+    "estimate_requests",
+    "_fmt",
+    "http_get",
+    "_check_response",
+    "fetch_timeframe",
+    "_store_path",
+    "_tf_end",
+    "_shard_path",
+    "merge_into_store",
+    "_merge_file",
+    "run",
+    "selftest",
+    "main"
+   ],
+   "imports_external": [
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "GBPUSD_1m.jsonl",
+    "GBPUSD_1m_2026-02.jsonl",
+    "GBPUSD_1m_2026-03.jsonl",
+    "GBPUSD_1m_2026-06.jsonl",
+    "GBPUSD_5m.jsonl",
+    "_1m_YYYY-MM.jsonl",
+    "fetch_log.jsonl"
+   ],
+   "env_vars": [
+    "TWELVE_DATA_KEY"
+   ],
+   "network": [
+    "requests",
+    "urllib"
+   ],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/gates.py": {
+   "loc": 550,
+   "size": 27354,
+   "doc": "observatory/gates.py",
+   "n_funcs": 18,
+   "n_classes": 0,
+   "funcs": [
+    "_gate",
+    "_mk_series",
+    "_flat",
+    "_ztest_two_prop",
+    "gate_a1",
+    "_random_walk_series",
+    "gate_a2",
+    "_clean_detector",
+    "_leaky_detector",
+    "gate_a3",
+    "gate_a4",
+    "gate_a5",
+    "_displacement_events",
+    "_session_coverage"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "gates_report.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/measure.py": {
+   "loc": 208,
+   "size": 9060,
+   "doc": "observatory/measure.py",
+   "n_funcs": 7,
+   "n_classes": 1,
+   "funcs": [
+    "atr",
+    "_result",
+    "first_touch",
+    "resolve_ambiguous",
+    "collapse_episodes",
+    "check_no_lookahead",
+    "last_closed_bar_pos"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "observatory/quant1.py": {
+   "loc": 614,
+   "size": 33932,
+   "doc": "observatory/quant1.py",
+   "n_funcs": 19,
+   "n_classes": 1,
+   "funcs": [
+    "sim_stats",
+    "theory_first_passage",
+    "bachelier_gate",
+    "moments",
+    "tail_table",
+    "boot_sd",
+    "exp_distributions",
+    "variance_ratio",
+    "exp_variance_ratios",
+    "_pairs_acf",
+    "exp_independence",
+    "jump_audit",
+    "consistency_1h_vs_5m",
+    "run_quant1"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "quant1_report.md",
+    "quant1_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/standards.py": {
+   "loc": 502,
+   "size": 30816,
+   "doc": "Observatory \u2014 PROGRAM STANDARDS (GBPUSD). Read-only. The holdout stays sealed.",
+   "n_funcs": 18,
+   "n_classes": 1,
+   "funcs": [
+    "near_past",
+    "weekday_coverage",
+    "block_review",
+    "spike_flags",
+    "spike_exposure",
+    "feasibility",
+    "block_diff_detectable",
+    "check_duplicate",
+    "validate_prereg",
+    "duplicate_events",
+    "vol_state",
+    "_fade_g",
+    "run_standards",
+    "_f"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "standards_report.md",
+    "standards_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studya.py": {
+   "loc": 640,
+   "size": 36676,
+   "doc": "observatory/studya.py",
+   "n_funcs": 26,
+   "n_classes": 0,
+   "funcs": [
+    "verdict",
+    "mean_test",
+    "strat_mean_diff",
+    "_ns",
+    "_ranks",
+    "block_pairs",
+    "split_dev",
+    "deseason_autocorr",
+    "rw_er_percentiles",
+    "analyze_pairs",
+    "apply_fdr",
+    "reading",
+    "load_series",
+    "run_studya"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "studya_report.md",
+    "studya_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyb.py": {
+   "loc": 851,
+   "size": 46247,
+   "doc": "observatory/studyb.py",
+   "n_funcs": 32,
+   "n_classes": 0,
+   "funcs": [
+    "weekday",
+    "pivot_highs",
+    "find_bos",
+    "barrier",
+    "window_ok",
+    "trail_ok",
+    "first_passage",
+    "thin",
+    "atr_at",
+    "make_ctx",
+    "break_events",
+    "draw_placebo",
+    "placebo_mean",
+    "_efficiency"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studya.py"
+   ],
+   "data_files": [
+    "studyb_report.md",
+    "studyb_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyc.py": {
+   "loc": 848,
+   "size": 48594,
+   "doc": "observatory/studyc.py",
+   "n_funcs": 28,
+   "n_classes": 0,
+   "funcs": [
+    "pivots_s",
+    "fib_scan",
+    "find_bos_s",
+    "make_ctx",
+    "_map_decision",
+    "_region_ok",
+    "detect_fib",
+    "bos_breaks",
+    "detect_bos",
+    "cluster_test",
+    "cluster_diff",
+    "summarize",
+    "_score_all",
+    "collect"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studya.py",
+    "observatory/studyb.py"
+   ],
+   "data_files": [
+    "studyc_report.md",
+    "studyc_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyd.py": {
+   "loc": 990,
+   "size": 53898,
+   "doc": "observatory/studyd.py",
+   "n_funcs": 33,
+   "n_classes": 0,
+   "funcs": [
+    "_fl",
+    "gap_prefixes",
+    "alt_snaps",
+    "_okatr",
+    "f_core",
+    "e_core",
+    "l_core",
+    "p_core",
+    "conf_core",
+    "prep",
+    "_wrap",
+    "_gate_cnt",
+    "_core_events",
+    "_n_detected"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studya.py",
+    "observatory/studyb.py",
+    "observatory/studyc.py"
+   ],
+   "data_files": [
+    "studyd_report.md",
+    "studyd_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studye.py": {
+   "loc": 692,
+   "size": 40786,
+   "doc": "observatory/studye.py",
+   "n_funcs": 27,
+   "n_classes": 0,
+   "funcs": [
+    "path_features",
+    "build_obs",
+    "fit_logit",
+    "fit_ols",
+    "_std",
+    "_predict",
+    "cv_splits",
+    "cv_oos",
+    "gain_test",
+    "lift_effect",
+    "_design",
+    "evaluate",
+    "verdict_e",
+    "stall_table"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studya.py",
+    "observatory/studyb.py",
+    "observatory/studyc.py"
+   ],
+   "data_files": [
+    "studye_power.json",
+    "studye_report.md",
+    "studye_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyf.py": {
+   "loc": 787,
+   "size": 45118,
+   "doc": "observatory/studyf.py",
+   "n_funcs": 30,
+   "n_classes": 0,
+   "funcs": [
+    "build_boxes",
+    "ctx_f",
+    "bias_at",
+    "_gate",
+    "_admit",
+    "_event",
+    "detect_approach",
+    "detect_retest",
+    "events_for",
+    "_excursions",
+    "score_f",
+    "_score",
+    "collect",
+    "summarize"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studya.py",
+    "observatory/studyb.py",
+    "observatory/studyc.py"
+   ],
+   "data_files": [
+    "studyf_power.json",
+    "studyf_report.md",
+    "studyf_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyg.py": {
+   "loc": 663,
+   "size": 38879,
+   "doc": "observatory/studyg.py",
+   "n_funcs": 26,
+   "n_classes": 0,
+   "funcs": [
+    "build_levels",
+    "ctx_g",
+    "_gate",
+    "detect",
+    "events_for",
+    "_path",
+    "score_g",
+    "_score",
+    "collect",
+    "summarize",
+    "_diff",
+    "contrasts",
+    "apply_fdr",
+    "_word"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studya.py",
+    "observatory/studyb.py",
+    "observatory/studyc.py"
+   ],
+   "data_files": [
+    "studyg_power.json",
+    "studyg_report.md",
+    "studyg_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyh.py": {
+   "loc": 581,
+   "size": 34599,
+   "doc": "Observatory \u2014 Study H: \"buy low, sell high\" range definitions (GBPUSD, 5m, development data only).",
+   "n_funcs": 21,
+   "n_classes": 0,
+   "funcs": [
+    "_swings",
+    "build_obs",
+    "ctx_h",
+    "_gate",
+    "_event",
+    "events_for",
+    "collect",
+    "contrasts",
+    "_apply_fdr",
+    "label",
+    "reading",
+    "run_from_series",
+    "run_studyh",
+    "structure_counts"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studya.py",
+    "observatory/studyb.py",
+    "observatory/studyc.py"
+   ],
+   "data_files": [
+    "studyh_report.md",
+    "studyh_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyi.py": {
+   "loc": 614,
+   "size": 38398,
+   "doc": "Observatory \u2014 STUDY I, STAGE 1: COUNTS-ONLY GATE (GBPUSD, development data only). Read-only. The holdout stays sealed.",
+   "n_funcs": 19,
+   "n_classes": 0,
+   "funcs": [
+    "wd_counts",
+    "build_sessions",
+    "classify",
+    "classify_inner",
+    "window_status",
+    "vol_state_clock",
+    "clock_keys",
+    "build_pools",
+    "placebo_counts",
+    "_quant",
+    "count_convention",
+    "cross_overlap",
+    "run_counts",
+    "_f3"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studyb.py"
+   ],
+   "data_files": [
+    "studyi_counts.json",
+    "studyi_counts.md"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyi_run.py": {
+   "loc": 410,
+   "size": 25608,
+   "doc": "Observatory \u2014 STUDY I, STAGE 2: THE FROZEN PRIMARY TEST (GBPUSD, development data only). Read-only. The holdout stays sealed.",
+   "n_funcs": 15,
+   "n_classes": 0,
+   "funcs": [
+    "verdict",
+    "_prepare",
+    "events_from",
+    "_outcome",
+    "placebo_candidates",
+    "score_events",
+    "summarize",
+    "split_block",
+    "_brief",
+    "run_primary",
+    "_f",
+    "_line",
+    "render_markdown",
+    "selftest"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studyb.py",
+    "observatory/studyc.py"
+   ],
+   "data_files": [
+    "studyi_outcome.json",
+    "studyi_outcome.md"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyj.py": {
+   "loc": 517,
+   "size": 28512,
+   "doc": "Observatory \u2014 STUDY J, STAGE 1: THE SWEEP -> CONFIRMATION -> POI -> TRIGGER LADDER, COUNTS ONLY (GBPUSD, development data only). Read-only. The holdout stays se",
+   "n_funcs": 15,
+   "n_classes": 0,
+   "funcs": [
+    "run_end",
+    "pivots_high",
+    "pivots_low",
+    "orient",
+    "_first",
+    "_retest_and_boc",
+    "analyze_sweep",
+    "detect_sweeps",
+    "count_nodes",
+    "run_counts",
+    "_f3",
+    "render_markdown",
+    "_bars",
+    "selftest"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studyb.py"
+   ],
+   "data_files": [
+    "studyj_counts.json",
+    "studyj_counts.md"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyj_run.py": {
+   "loc": 382,
+   "size": 24132,
+   "doc": "Observatory \u2014 STUDY J, STAGE 2: THE FROZEN LADDER TEST (GBPUSD, development data only). Read-only. The holdout stays sealed.",
+   "n_funcs": 14,
+   "n_classes": 0,
+   "funcs": [
+    "verdict",
+    "_brief",
+    "summarize",
+    "build",
+    "usable",
+    "node_events",
+    "draw_controls",
+    "score",
+    "run",
+    "_f",
+    "_line",
+    "render_markdown",
+    "selftest",
+    "main"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studyb.py",
+    "observatory/studyc.py"
+   ],
+   "data_files": [
+    "studyj_outcome.json",
+    "studyj_outcome.md"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyk.py": {
+   "loc": 300,
+   "size": 18037,
+   "doc": "Observatory \u2014 STUDY K, STAGE 1: ENTRY TIMING AND RETRACEMENT-AREA SELECTION, COUNTS ONLY (GBPUSD, development data only). Read-only. The holdout stays sealed.",
+   "n_funcs": 10,
+   "n_classes": 0,
+   "funcs": [
+    "orient1h",
+    "find_fvg",
+    "fill_status",
+    "detect_impulses",
+    "count_policies",
+    "run_counts",
+    "_f",
+    "render_markdown",
+    "selftest",
+    "main"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "observatory/studyb.py"
+   ],
+   "data_files": [
+    "studyk_counts.json",
+    "studyk_counts.md"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyl.py": {
+   "loc": 494,
+   "size": 29287,
+   "doc": "Observatory \u2014 STUDY L, STAGE 1: THE HEIKIN ASHI PULLBACK-EXHAUSTION PATTERN, COUNTS ONLY (GBPUSD, development data only). Read-only. The holdout stays sealed.",
+   "n_funcs": 20,
+   "n_classes": 0,
+   "funcs": [
+    "ns_of",
+    "ha",
+    "setup_flags",
+    "long_events",
+    "space",
+    "usable",
+    "count_cell",
+    "artifact_stats",
+    "load_tf",
+    "run_counts",
+    "atr14",
+    "swing_levels",
+    "zone_touch_flags",
+    "doji_flags"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "studyl_counts.json",
+    "studyl_counts.md"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/studyn.py": {
+   "loc": 227,
+   "size": 12193,
+   "doc": "Observatory \u2014 STUDY N, STAGE 1: THE EMA PULLBACK AS A REACTION LEVEL, COUNTS ONLY (GBPUSD, development data only). Read-only. The holdout stays sealed.",
+   "n_funcs": 9,
+   "n_classes": 0,
+   "funcs": [
+    "er_1h",
+    "trend_up",
+    "touch_flags",
+    "cell_positions",
+    "run_counts",
+    "_f",
+    "render_markdown",
+    "selftest",
+    "main"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "studyn_counts.json",
+    "studyn_counts.md"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/wave1.py": {
+   "loc": 692,
+   "size": 35755,
+   "doc": "observatory/wave1.py",
+   "n_funcs": 19,
+   "n_classes": 1,
+   "funcs": [
+    "wilson",
+    "norm_p",
+    "bh_fdr",
+    "stratified_diff",
+    "trend_test",
+    "cluster_slope_test",
+    "sample_label",
+    "verdict",
+    "tally",
+    "_by_direction",
+    "run_b1",
+    "run_b2",
+    "run_b6",
+    "ledger_check_and_write"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "observatory_data/holdout_ledger.jsonl",
+    "wave1_report.md",
+    "wave1_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/wave2.py": {
+   "loc": 630,
+   "size": 35722,
+   "doc": "observatory/wave2.py",
+   "n_funcs": 14,
+   "n_classes": 1,
+   "funcs": [
+    "fvg_arrays",
+    "_tally",
+    "run_c1",
+    "run_c5",
+    "retest_result",
+    "_r_of",
+    "run_c7",
+    "run_wave2",
+    "_pp",
+    "_r",
+    "render_markdown",
+    "_mk",
+    "selftest",
+    "main"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "observatory_data/holdout_ledger.jsonl",
+    "wave2_report.md",
+    "wave2_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/wave3.py": {
+   "loc": 370,
+   "size": 20732,
+   "doc": "observatory/wave3.py",
+   "n_funcs": 12,
+   "n_classes": 0,
+   "funcs": [
+    "htf_labels",
+    "config_context",
+    "_episodes",
+    "_arm",
+    "_gap",
+    "run_config",
+    "run_wave3",
+    "_pp",
+    "render_markdown",
+    "_aggregate",
+    "selftest",
+    "main"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "wave3_report.md",
+    "wave3_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/wave4.py": {
+   "loc": 1144,
+   "size": 68864,
+   "doc": "observatory/wave4.py",
+   "n_funcs": 37,
+   "n_classes": 0,
+   "funcs": [
+    "verdict",
+    "fragile_suffix",
+    "_mean_test",
+    "_welch",
+    "_strat_mean_diff",
+    "sweep_signals",
+    "crt_events_1h",
+    "crt_events_b",
+    "collapse",
+    "_play",
+    "locate",
+    "_last_outside",
+    "measure_event",
+    "baseline_net"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "wave4_report.md",
+    "wave4_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/wave5.py": {
+   "loc": 524,
+   "size": 28279,
+   "doc": "observatory/wave5.py",
+   "n_funcs": 14,
+   "n_classes": 1,
+   "funcs": [
+    "extension_X",
+    "bin_of",
+    "ca_components",
+    "combined_trend",
+    "_table",
+    "null_sd",
+    "_aggregate",
+    "run_tf",
+    "run_wave5",
+    "ext_readiness",
+    "_pp",
+    "render_markdown",
+    "selftest",
+    "main"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "wave5_report.md",
+    "wave5_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "observatory/wave6.py": {
+   "loc": 522,
+   "size": 26973,
+   "doc": "observatory/wave6.py",
+   "n_funcs": 17,
+   "n_classes": 1,
+   "funcs": [
+    "_week",
+    "stratified_group_diff",
+    "_collect",
+    "rel",
+    "run_tf",
+    "run_k_descriptive",
+    "session_profile",
+    "transition_matrix",
+    "verdict",
+    "run_wave6",
+    "_p",
+    "render_markdown",
+    "_garch_series",
+    "selftest"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "wave6_report.md",
+    "wave6_results.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "quarantine/studyl.py": {
+   "loc": 493,
+   "size": 28821,
+   "doc": "Observatory \u2014 STUDY L, STAGE 1: THE HEIKIN ASHI PULLBACK-EXHAUSTION PATTERN, COUNTS ONLY (GBPUSD, development data only). Read-only. The holdout stays sealed.",
+   "n_funcs": 20,
+   "n_classes": 0,
+   "funcs": [
+    "ns_of",
+    "ha",
+    "setup_flags",
+    "long_events",
+    "space",
+    "usable",
+    "count_cell",
+    "artifact_stats",
+    "load_tf",
+    "run_counts",
+    "atr14",
+    "swing_levels",
+    "zone_touch_flags",
+    "doji_flags"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "studyl_counts.json",
+    "studyl_counts.md"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "rebuild_shadow_stats.py": {
+   "loc": 109,
+   "size": 4443,
+   "doc": "rebuild_shadow_stats.py",
+   "n_funcs": 1,
+   "n_classes": 0,
+   "funcs": [
+    "rebuild"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "recover_direction_state.py": {
+   "loc": 254,
+   "size": 10472,
+   "doc": "Recovery / quarantine tool for the 2026-09-28 stale-bias promotion incident.",
+   "n_funcs": 11,
+   "n_classes": 0,
+   "funcs": [
+    "_is_transplant_key",
+    "_git",
+    "_commits_for",
+    "_state_at",
+    "_summ",
+    "_atomic_write",
+    "_append_jsonl",
+    "cmd_list",
+    "cmd_restore",
+    "cmd_mark_only",
+    "main"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "scanner_observation.py"
+   ],
+   "data_files": [
+    "markov_transitions.json",
+    "quarantine_log.jsonl",
+    "state.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "regression_sweep.py": {
+   "loc": 144,
+   "size": 7703,
+   "doc": "",
+   "n_funcs": 3,
+   "n_classes": 3,
+   "funcs": [
+    "check",
+    "flaky",
+    "make_df"
+   ],
+   "imports_external": [
+    "pandas",
+    "scanner"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "shadow_trade_log.jsonl",
+    "test_log.jsonl"
+   ],
+   "env_vars": [
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN",
+    "TWELVE_DATA_KEY"
+   ],
+   "network": [
+    "requests"
+   ],
+   "file_writes": 3,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "repair_logged_counts.py": {
+   "loc": 71,
+   "size": 2717,
+   "doc": "repair_logged_counts.py",
+   "n_funcs": 1,
+   "n_classes": 0,
+   "funcs": [
+    "repair"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "research_dataset.py": {
+   "loc": 509,
+   "size": 24737,
+   "doc": "research_dataset.py",
+   "n_funcs": 12,
+   "n_classes": 1,
+   "funcs": [
+    "_read_jsonl",
+    "load_candles",
+    "load_zones",
+    "load_scan_index",
+    "load_structure_digest_log",
+    "load_thesis_context_log",
+    "load_full_context",
+    "outcome_window",
+    "touch_events",
+    "session_bucket",
+    "matched_session_timestamps",
+    "development_holdout_boundary"
+   ],
+   "imports_external": [
+    "pandas"
+   ],
+   "imports_internal": [
+    "scanner_common.py"
+   ],
+   "data_files": [
+    "ohlc_15m_log.jsonl",
+    "ohlc_1h_log.jsonl",
+    "ohlc_5m_log.jsonl",
+    "scan_index_log.jsonl",
+    "structure_digest_log.jsonl",
+    "thesis_context_log.jsonl",
+    "zone_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "research_lab.py": {
+   "loc": 560,
+   "size": 28318,
+   "doc": "research_lab.py",
+   "n_funcs": 11,
+   "n_classes": 0,
+   "funcs": [
+    "_classify_reaction",
+    "_distribution",
+    "wilson_interval",
+    "_resolve_split",
+    "_first_touch",
+    "zone_reaction_test",
+    "touch_history_test",
+    "run_test",
+    "run_sweep",
+    "_print_breakdown",
+    "_print_report"
+   ],
+   "imports_external": [
+    "pandas"
+   ],
+   "imports_internal": [
+    "research_dataset.py",
+    "scanner_common.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "router/bot_router.py": {
+   "loc": 203,
+   "size": 9727,
+   "doc": "bot_router.py: one Telegram chat, several bots, one switch.",
+   "n_funcs": 1,
+   "n_classes": 3,
+   "funcs": [
+    "build_default_router"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "btc_bot/btc_commands.py"
+   ],
+   "data_files": [
+    "accounts.json",
+    "state.json"
+   ],
+   "env_vars": [],
+   "network": [
+    "telegram"
+   ],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "router/test_bot_router.py": {
+   "loc": 136,
+   "size": 6233,
+   "doc": "",
+   "n_funcs": 1,
+   "n_classes": 1,
+   "funcs": [
+    "fake_bot_handler"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "router/bot_router.py"
+   ],
+   "data_files": [
+    "state.json"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "scanner_common.py": {
+   "loc": 1893,
+   "size": 96868,
+   "doc": "scanner_common.py",
+   "n_funcs": 28,
+   "n_classes": 0,
+   "funcs": [
+    "_json_default",
+    "atomic_write_json",
+    "atomic_write_jsonl",
+    "refine_next_event_for_display",
+    "classify_conviction",
+    "next_scan_id",
+    "append_permanent_jsonl",
+    "apply_state_updates",
+    "load_state",
+    "save_state",
+    "load_markov_data",
+    "save_markov_data",
+    "load_stats",
+    "save_stats"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas",
+    "requests"
+   ],
+   "imports_internal": [],
+   "data_files": [
+    "account_profiles.json",
+    "bank_transactions.jsonl",
+    "bias_ab_log.json",
+    "bias_minleg_log.json",
+    "brain_log.jsonl",
+    "briefing_log.jsonl",
+    "calibration_log.jsonl",
+    "failure_case_log.jsonl",
+    "leg_obs_log.jsonl",
+    "leg_obs_state.json",
+    "live_trade_log.jsonl",
+    "market_event_pending.jsonl",
+    "market_intent_case_log.jsonl",
+    "market_intent_log.jsonl",
+    "market_intent_state.json",
+    "markov_transitions.json",
+    "pasted-text.txt",
+    "scan_index_log.jsonl",
+    "shadow_state.json",
+    "shadow_stats.json",
+    "shadow_trade_log.jsonl",
+    "state.json",
+    "stats.json",
+    "structure_digest_log.jsonl",
+    "thesis_context_log.jsonl"
+   ],
+   "env_vars": [
+    "DIAGNOSTIC_MODE",
+    "GROUP_CHAT_ID",
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN"
+   ],
+   "network": [
+    "requests",
+    "telegram"
+   ],
+   "file_writes": 4,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "scanner_integrity.py": {
+   "loc": 616,
+   "size": 27194,
+   "doc": "scanner_integrity.py",
+   "n_funcs": 16,
+   "n_classes": 1,
+   "funcs": [
+    "_field_is_required",
+    "_json_permissive_family",
+    "dataclass_schema_report",
+    "_signature",
+    "_load_baseline",
+    "_save_baseline",
+    "structural_signature_check",
+    "_rule_continuation_snapshot_presence",
+    "_rule_thesis_breakcount_copresence",
+    "_rule_thesis_freshness",
+    "run_relationship_checks",
+    "_read_pipeline_log",
+    "continuity_report",
+    "_default_dataclass_checks"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "scanner_common.py",
+    "scanner_observation.py"
+   ],
+   "data_files": [
+    "integrity_baseline.json",
+    "pipeline_checkpoints.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "scanner_live.py": {
+   "loc": 4455,
+   "size": 238836,
+   "doc": "scanner_live.py",
+   "n_funcs": 39,
+   "n_classes": 0,
+   "funcs": [
+    "send_telegram",
+    "compute_code_version",
+    "write_candle_cache",
+    "_log_structure_digest",
+    "_log_thesis_context",
+    "_log_new_zones",
+    "append_ohlc_history",
+    "_fallback_ohlc",
+    "fetch_ohlc",
+    "apply_leg_ownership",
+    "release_leg",
+    "evaluate_rule_of_law",
+    "_record_undelivered_signal",
+    "_append_live_trade_log"
+   ],
+   "imports_external": [
+    "pandas",
+    "requests"
+   ],
+   "imports_internal": [
+    "brain.py",
+    "leg_age.py",
+    "market_read.py",
+    "mil.py",
+    "min_scanner.py",
+    "momentum_read.py",
+    "scanner_common.py",
+    "scanner_observation.py",
+    "worldstate.py"
+   ],
+   "data_files": [
+    "candle_cache.json",
+    "inbox.jsonl",
+    "market_event_log.jsonl",
+    "ohlc_15m_log.jsonl",
+    "ohlc_1h_log.jsonl",
+    "ohlc_5m_log.jsonl",
+    "rejected_live_queue.jsonl",
+    "scan_log.jsonl",
+    "signal_event_log.jsonl"
+   ],
+   "env_vars": [
+    "TWELVE_DATA_KEY"
+   ],
+   "network": [
+    "requests",
+    "telegram"
+   ],
+   "file_writes": 6,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/live-scan.yml"
+   ]
+  },
+  "scanner_observation.py": {
+   "loc": 4959,
+   "size": 248435,
+   "doc": "scanner_observation.py",
+   "n_funcs": 65,
+   "n_classes": 11,
+   "funcs": [
+    "_track_extreme_rejections",
+    "check_leg_anchor_survival",
+    "_promotion_confirmed",
+    "_macro_swing_updates",
+    "_campaign_updates",
+    "compute_macro_bias",
+    "compute_macro_bias_shadow_old_rule",
+    "compute_macro_bias_min_leg_gate",
+    "capture_prior_leg_snapshot",
+    "capture_prior_continuation_snapshot",
+    "_measured_move_bucket",
+    "compute_measured_move_extension",
+    "compute_campaign_extension",
+    "_build_phase_narrative"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas"
+   ],
+   "imports_internal": [
+    "scanner_common.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "set_group_commands.py": {
+   "loc": 87,
+   "size": 3733,
+   "doc": "set_group_commands.py",
+   "n_funcs": 1,
+   "n_classes": 0,
+   "funcs": [
+    "main"
+   ],
+   "imports_external": [
+    "requests"
+   ],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [
+    "GROUP_CHAT_ID",
+    "TELEGRAM_TOKEN"
+   ],
+   "network": [
+    "requests",
+    "telegram"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "shadow_investigation.py": {
+   "loc": 299,
+   "size": 16135,
+   "doc": "Shadow experiment investigation \u2014 condition-level reconstruction for any",
+   "n_funcs": 2,
+   "n_classes": 0,
+   "funcs": [
+    "investigate_experiment",
+    "main"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "investigation_lib.py"
+   ],
+   "data_files": [
+    "leg_obs_log.jsonl",
+    "shadow_investigation_per_trade.csv",
+    "shadow_investigation_report.md",
+    "shadow_trade_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 2,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/investigation.yml"
+   ]
+  },
+  "signal_outcomes.py": {
+   "loc": 220,
+   "size": 9662,
+   "doc": "signal_outcomes.py \u2014 resolve undelivered-signal records into outcomes,",
+   "n_funcs": 8,
+   "n_classes": 0,
+   "funcs": [
+    "_read_jsonl",
+    "load_signal_events",
+    "load_candles",
+    "resolve_signal",
+    "resolve_all",
+    "_wilson",
+    "summarize",
+    "run"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [
+    "ohlc_5m_log.jsonl",
+    "signal_event_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "system_ledger.py": {
+   "loc": 645,
+   "size": 27639,
+   "doc": "SYSTEM OVERVIEW LEDGER \u2014 per system-overview-ledger-schema.md (design doc,",
+   "n_funcs": 26,
+   "n_classes": 0,
+   "funcs": [
+    "_read_raw_jsonl",
+    "_date_of",
+    "_bucket_by_day",
+    "_methodology_split",
+    "_count_coverage",
+    "_count_shadow_experiments",
+    "_count_bank",
+    "_count_forward_observation",
+    "_count_failure_investigation",
+    "_count_phase",
+    "build_daily_ledger",
+    "_sum_counts",
+    "build_period_ledger",
+    "_append_jsonl"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "scanner_common.py"
+   ],
+   "data_files": [
+    "bank_transactions.jsonl",
+    "daily_ledger.jsonl",
+    "failure_case_log.jsonl",
+    "ledger_corrections.jsonl",
+    "leg_obs_log.jsonl",
+    "monthly_ledger.jsonl",
+    "scan_log.jsonl",
+    "shadow_trade_log.jsonl",
+    "weekly_ledger.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 1,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "test_bias_window.py": {
+   "loc": 67,
+   "size": 3426,
+   "doc": "Pins the 26 Oct 2026 finding: the bias leg origin (= invalidation level)",
+   "n_funcs": 2,
+   "n_classes": 2,
+   "funcs": [
+    "_candles",
+    "_leg"
+   ],
+   "imports_external": [
+    "pandas"
+   ],
+   "imports_internal": [
+    "scanner_common.py"
+   ],
+   "data_files": [
+    "ohlc_1h_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "test_consolidation_gate.py": {
+   "loc": 32,
+   "size": 2220,
+   "doc": "Pins: a reversal seen right after CONSOLIDATION faces the same size gate as one seen from BULLISH/BEARISH.",
+   "n_funcs": 2,
+   "n_classes": 1,
+   "funcs": [
+    "_load",
+    "replay"
+   ],
+   "imports_external": [
+    "pandas"
+   ],
+   "imports_internal": [
+    "scanner_common.py",
+    "scanner_observation.py"
+   ],
+   "data_files": [
+    "ohlc_15m_log.jsonl",
+    "ohlc_1h_log.jsonl"
+   ],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "test_detect_bos_impulse.py": {
+   "loc": 151,
+   "size": 6508,
+   "doc": "Unit tests for detect_bos_impulse() \u2014 the fractal-based dominant-leg",
+   "n_funcs": 6,
+   "n_classes": 0,
+   "funcs": [
+    "make_df",
+    "test_clean_bullish_bos",
+    "test_insufficient_fractals_returns_none",
+    "test_origin_invalidation_resets_dominant",
+    "test_choch_flips_dominant_direction",
+    "test_reformation_after_invalidation_is_not_choch"
+   ],
+   "imports_external": [
+    "pandas",
+    "scanner"
+   ],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "test_leg_age.py": {
+   "loc": 107,
+   "size": 5679,
+   "doc": "Run: python test_leg_age.py -- Phase C item 1: leg maturity label, its wiring, and mutation tests.",
+   "n_funcs": 2,
+   "n_classes": 3,
+   "funcs": [
+    "ws",
+    "base_state"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "comms/bus.py",
+    "comms/bus_adapters.py",
+    "comms/bus_contract.py",
+    "leg_age.py",
+    "scanner_observation.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "test_leg_survival.py": {
+   "loc": 43,
+   "size": 2271,
+   "doc": "Pins the survival-check retrace bug (27 Oct 2026). Run next to scanner_observation.py.",
+   "n_funcs": 2,
+   "n_classes": 1,
+   "funcs": [
+    "frame",
+    "bull"
+   ],
+   "imports_external": [
+    "pandas"
+   ],
+   "imports_internal": [
+    "scanner_observation.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "test_mil_mutations.py": {
+   "loc": 292,
+   "size": 12822,
+   "doc": "test_mil_mutations.py",
+   "n_funcs": 11,
+   "n_classes": 0,
+   "funcs": [
+    "check",
+    "make_understanding",
+    "make_observed",
+    "test_maintain_thesis",
+    "test_evaluate_scenarios_mutating_path",
+    "test_evaluate_scenarios_noop_path",
+    "test_generate_expectations",
+    "test_track_counter_candidate_fresh_episode",
+    "test_track_counter_candidate_continuing_episode_nested_isolation",
+    "test_track_counter_candidate_fizzle_history_isolation",
+    "test_track_counter_candidate_history_cap"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "mil.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "test_momentum_read.py": {
+   "loc": 280,
+   "size": 15349,
+   "doc": "Run: python test_momentum_read.py \u2014 the momentum.state calculation on SYNTHETIC data only (no history has been",
+   "n_funcs": 4,
+   "n_classes": 5,
+   "funcs": [
+    "mk",
+    "end_of",
+    "line",
+    "get"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "momentum_read.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [
+    "requests"
+   ],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "validate_weights.py": {
+   "loc": 114,
+   "size": 4286,
+   "doc": "validate_weights.py",
+   "n_funcs": 1,
+   "n_classes": 0,
+   "funcs": [
+    "main"
+   ],
+   "imports_external": [
+    "numpy",
+    "pandas",
+    "sklearn"
+   ],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": true,
+   "run_by_workflows": []
+  },
+  "worldstate.py": {
+   "loc": 355,
+   "size": 19131,
+   "doc": "worldstate.py",
+   "n_funcs": 3,
+   "n_classes": 0,
+   "funcs": [
+    "_ws_freshness",
+    "build_world_state",
+    "format_world_state"
+   ],
+   "imports_external": [],
+   "imports_internal": [
+    "min_scanner.py",
+    "scanner_common.py"
+   ],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "yen_fix_bot/jp_calendar.py": {
+   "loc": 112,
+   "size": 4793,
+   "doc": "Japanese holidays + the 'settlement day' rule used in the backtest.",
+   "n_funcs": 9,
+   "n_classes": 0,
+   "funcs": [
+    "_nth_weekday",
+    "_equinox",
+    "national_holidays",
+    "jp_holiday",
+    "bank_holiday",
+    "rule_day",
+    "flags",
+    "upcoming",
+    "holidays_between"
+   ],
+   "imports_external": [],
+   "imports_internal": [],
+   "data_files": [],
+   "env_vars": [],
+   "network": [],
+   "file_writes": 0,
+   "has_main": false,
+   "run_by_workflows": []
+  },
+  "yen_fix_bot/yen_fix_bot.py": {
+   "loc": 268,
+   "size": 18441,
+   "doc": "Yen-fix PAPER trader + journal.   Short USDJPY at 09:55 Tokyo (00:55 UTC), close 10:30 Tokyo (01:30 UTC), settlement days only.",
+   "n_funcs": 18,
+   "n_classes": 0,
+   "funcs": [
+    "utc",
+    "loc",
+    "live_price",
+    "fetch_bars",
+    "compute",
+    "read_rows",
+    "write_rows",
+    "md_entry",
+    "append_md",
+    "cmd_settle",
+    "cmd_summary",
+    "send_telegram",
+    "_now",
+    "cmd_entry"
+   ],
+   "imports_external": [
+    "requests"
+   ],
+   "imports_internal": [
+    "yen_fix_bot/jp_calendar.py"
+   ],
+   "data_files": [
+    "config.json",
+    "journal.md",
+    "trades.csv",
+    "upcoming_calendar.md"
+   ],
+   "env_vars": [
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN",
+    "TWELVE_API_KEY",
+    "TWELVE_DATA_KEY"
+   ],
+   "network": [
+    "requests",
+    "telegram"
+   ],
+   "file_writes": 3,
+   "has_main": true,
+   "run_by_workflows": [
+    ".github/workflows/yen-fix-paper.yml"
+   ]
+  }
+ },
+ "reverse_imports": {
+  "scanner_common.py": [
+   "backfill_system_ledger.py",
+   "comms/stress_chat.py",
+   "comms/test_chat.py",
+   "min_scanner.py",
+   "research_dataset.py",
+   "research_lab.py",
+   "scanner_integrity.py",
+   "scanner_live.py",
+   "scanner_observation.py",
+   "system_ledger.py",
+   "test_bias_window.py",
+   "test_consolidation_gate.py",
+   "worldstate.py"
+  ],
+  "system_ledger.py": [
+   "backfill_system_ledger.py",
+   "min_scanner.py"
+  ],
+  "btc_bot/btc_bank.py": [
+   "btc_bot/btc_commands.py",
+   "btc_bot/data/btc_commands.py",
+   "btc_bot/data/test_btc_bot.py",
+   "btc_bot/data/test_btc_new.py",
+   "btc_bot/data/test_btc_props.py",
+   "btc_bot/data/turtle_btc.py",
+   "btc_bot/sweep_btc.py",
+   "btc_bot/test_btc_bot.py",
+   "btc_bot/test_btc_new.py",
+   "btc_bot/test_btc_props.py",
+   "btc_bot/turtle_btc.py"
+  ],
+  "btc_bot/btc_engine.py": [
+   "btc_bot/btc_commands.py",
+   "btc_bot/btc_history.py",
+   "btc_bot/btc_report.py",
+   "btc_bot/btc_scan.py",
+   "btc_bot/data/btc_commands.py",
+   "btc_bot/data/btc_history.py",
+   "btc_bot/data/btc_report.py",
+   "btc_bot/data/btc_scan.py",
+   "btc_bot/data/test_btc_bot.py",
+   "btc_bot/data/test_btc_new.py",
+   "btc_bot/data/test_btc_props.py",
+   "btc_bot/data/turtle_btc.py",
+   "btc_bot/sweep_btc.py",
+   "btc_bot/test_btc_bot.py",
+   "btc_bot/test_btc_new.py",
+   "btc_bot/test_btc_props.py",
+   "btc_bot/turtle_btc.py"
+  ],
+  "btc_bot/btc_journal.py": [
+   "btc_bot/btc_commands.py",
+   "btc_bot/data/btc_commands.py",
+   "btc_bot/data/turtle_btc.py",
+   "btc_bot/turtle_btc.py"
+  ],
+  "btc_bot/btc_report.py": [
+   "btc_bot/btc_commands.py",
+   "btc_bot/data/btc_commands.py",
+   "btc_bot/data/test_btc_bot.py",
+   "btc_bot/data/test_btc_new.py",
+   "btc_bot/data/turtle_btc.py",
+   "btc_bot/test_btc_bot.py",
+   "btc_bot/test_btc_new.py",
+   "btc_bot/turtle_btc.py"
+  ],
+  "btc_bot/btc_stats.py": [
+   "btc_bot/btc_commands.py",
+   "btc_bot/data/btc_commands.py",
+   "btc_bot/data/test_btc_new.py",
+   "btc_bot/data/test_btc_props.py",
+   "btc_bot/data/turtle_btc.py",
+   "btc_bot/sweep_btc.py",
+   "btc_bot/test_btc_new.py",
+   "btc_bot/test_btc_props.py",
+   "btc_bot/turtle_btc.py"
+  ],
+  "btc_bot/btc_scan.py": [
+   "btc_bot/btc_report.py",
+   "btc_bot/data/btc_report.py",
+   "btc_bot/data/test_btc_bot.py",
+   "btc_bot/data/test_btc_props.py",
+   "btc_bot/data/turtle_btc.py",
+   "btc_bot/test_btc_bot.py",
+   "btc_bot/test_btc_props.py",
+   "btc_bot/turtle_btc.py"
+  ],
+  "btc_bot/data/turtle_btc.py": [
+   "btc_bot/data/test_btc_bot.py",
+   "btc_bot/data/test_btc_net.py",
+   "btc_bot/data/test_btc_new.py",
+   "btc_bot/sweep_btc.py",
+   "btc_bot/test_btc_bot.py",
+   "btc_bot/test_btc_net.py",
+   "btc_bot/test_btc_new.py"
+  ],
+  "btc_bot/btc_commands.py": [
+   "btc_bot/data/test_btc_new.py",
+   "btc_bot/data/turtle_btc.py",
+   "btc_bot/test_btc_new.py",
+   "btc_bot/turtle_btc.py",
+   "router/bot_router.py"
+  ],
+  "btc_bot/btc_history.py": [
+   "btc_bot/data/test_btc_new.py",
+   "btc_bot/data/turtle_btc.py",
+   "btc_bot/sweep_btc.py",
+   "btc_bot/test_btc_new.py",
+   "btc_bot/turtle_btc.py"
+  ],
+  "btc_bot/data/test_btc_bot.py": [
+   "btc_bot/data/test_btc_new.py",
+   "btc_bot/test_btc_new.py"
+  ],
+  "comms/inspector.py": [
+   "comms/attack_inspector.py",
+   "comms/test_bus_quiet.py",
+   "comms/test_bus_runner.py",
+   "comms/test_inspector.py",
+   "comms/test_plainwords.py"
+  ],
+  "comms/test_inspector.py": [
+   "comms/attack_inspector.py"
+  ],
+  "comms/bus_runner.py": [
+   "comms/audit_real_1h_flip.py",
+   "comms/blind_eval.py",
+   "comms/comms_inspector.py",
+   "comms/stress_chat.py",
+   "comms/test_bot_menu.py",
+   "comms/test_bus_investigate.py",
+   "comms/test_bus_know.py",
+   "comms/test_bus_questions.py",
+   "comms/test_bus_quiet.py",
+   "comms/test_bus_review_fresh.py",
+   "comms/test_bus_runner.py",
+   "comms/test_bus_signals.py",
+   "comms/test_bus_taken.py",
+   "comms/test_case_reconstruct.py",
+   "comms/test_chat.py",
+   "comms/test_clarify.py",
+   "comms/test_comms_inspector.py",
+   "comms/test_converse.py",
+   "comms/test_state_history.py",
+   "comms/test_stress_fixes.py",
+   "comms/test_tradetalk.py"
+  ],
+  "comms/ledger.py": [
+   "comms/audit_real_1h_flip.py",
+   "comms/blind_eval.py",
+   "comms/bus.py",
+   "comms/bus_adapters.py",
+   "comms/bus_contract.py",
+   "comms/bus_runner.py",
+   "comms/case_reconstruct.py",
+   "comms/comms_inspector.py",
+   "comms/conversation_search.py",
+   "comms/inspector.py",
+   "comms/market_reconstruct.py",
+   "comms/quiet_mode.py",
+   "comms/research_objects.py",
+   "comms/state_history.py",
+   "comms/test_bus.py",
+   "comms/test_bus_adapters.py",
+   "comms/test_bus_contract.py",
+   "comms/test_bus_investigate.py",
+   "comms/test_bus_know.py",
+   "comms/test_bus_questions.py",
+   "comms/test_bus_quiet.py",
+   "comms/test_bus_runner.py",
+   "comms/test_bus_signals.py",
+   "comms/test_bus_taken.py",
+   "comms/test_case_reconstruct.py",
+   "comms/test_clarify.py",
+   "comms/test_comms_inspector.py",
+   "comms/test_converse.py",
+   "comms/test_inspector.py",
+   "comms/test_ledger_catalog.py",
+   "comms/test_research_objects.py",
+   "comms/test_state_history.py",
+   "comms/test_tradetalk.py",
+   "comms/user_catalog.py"
+  ],
+  "comms/market_reconstruct.py": [
+   "comms/audit_real_1h_flip.py",
+   "comms/bus_runner.py",
+   "comms/test_converse.py",
+   "comms/test_stress_fixes.py"
+  ],
+  "comms/test_converse.py": [
+   "comms/battery.py",
+   "comms/battery_regression.py",
+   "comms/stress_hard.py",
+   "comms/test_chat_isolation.py",
+   "comms/test_idea.py"
+  ],
+  "comms/converse.py": [
+   "comms/blind_eval.py",
+   "comms/bus_runner.py",
+   "comms/stress_chat.py",
+   "comms/test_chat.py",
+   "comms/test_converse.py"
+  ],
+  "comms/bus_adapters.py": [
+   "comms/bus.py",
+   "comms/bus_runner.py",
+   "comms/test_bus.py",
+   "comms/test_bus_adapters.py",
+   "comms/test_bus_know.py",
+   "comms/test_bus_questions.py",
+   "comms/test_bus_runner.py",
+   "comms/test_bus_signals.py",
+   "comms/test_state_history.py",
+   "test_leg_age.py"
+  ],
+  "comms/bus_contract.py": [
+   "comms/bus.py",
+   "comms/bus_adapters.py",
+   "comms/bus_runner.py",
+   "comms/test_bus.py",
+   "comms/test_bus_adapters.py",
+   "comms/test_bus_contract.py",
+   "comms/test_bus_review_fresh.py",
+   "comms/test_bus_signals.py",
+   "comms/test_converse.py",
+   "comms/test_ledger_catalog.py",
+   "comms/test_state_history.py",
+   "test_leg_age.py"
+  ],
+  "comms/informal.py": [
+   "comms/bus.py",
+   "comms/bus_runner.py",
+   "comms/converse.py",
+   "comms/stress_chat.py",
+   "comms/test_chat.py",
+   "comms/test_converse.py",
+   "comms/test_stress_fixes.py"
+  ],
+  "comms/plainwords.py": [
+   "comms/bus.py",
+   "comms/bus_runner.py",
+   "comms/idea_review.py",
+   "comms/test_inspector.py",
+   "comms/test_plainwords.py"
+  ],
+  "comms/voice.py": [
+   "comms/bus.py",
+   "comms/bus_runner.py",
+   "comms/case_reconstruct.py",
+   "comms/test_converse.py"
+  ],
+  "comms/bus.py": [
+   "comms/bus_runner.py",
+   "comms/comms_inspector.py",
+   "comms/test_bot_menu.py",
+   "comms/test_bus.py",
+   "comms/test_bus_contract.py",
+   "comms/test_bus_investigate.py",
+   "comms/test_bus_know.py",
+   "comms/test_bus_questions.py",
+   "comms/test_bus_quiet.py",
+   "comms/test_bus_review_fresh.py",
+   "comms/test_bus_runner.py",
+   "comms/test_bus_signals.py",
+   "comms/test_comms_inspector.py",
+   "comms/test_converse.py",
+   "comms/test_ledger_catalog.py",
+   "comms/test_state_history.py",
+   "test_leg_age.py"
+  ],
+  "comms/case_reconstruct.py": [
+   "comms/bus_runner.py",
+   "comms/test_case_reconstruct.py"
+  ],
+  "comms/chat.py": [
+   "comms/bus_runner.py",
+   "comms/clarify.py",
+   "comms/converse.py",
+   "comms/stress_chat.py",
+   "comms/test_chat.py",
+   "comms/test_tradetalk.py"
+  ],
+  "comms/chat_policy.py": [
+   "comms/bus_runner.py",
+   "comms/converse.py",
+   "comms/test_chat.py"
+  ],
+  "comms/chat_records.py": [
+   "comms/bus_runner.py",
+   "comms/chat_policy.py",
+   "comms/stress_chat.py",
+   "comms/test_chat.py"
+  ],
+  "comms/clarify.py": [
+   "comms/bus_runner.py",
+   "comms/test_clarify.py"
+  ],
+  "comms/conversation_search.py": [
+   "comms/bus_runner.py",
+   "comms/test_converse.py"
+  ],
+  "comms/guard.py": [
+   "comms/bus_runner.py",
+   "comms/stress_chat.py",
+   "comms/test_plainwords.py"
+  ],
+  "comms/idea_review.py": [
+   "comms/bus_runner.py",
+   "comms/test_idea.py"
+  ],
+  "comms/quiet_mode.py": [
+   "comms/bus_runner.py",
+   "comms/test_bot_menu.py",
+   "comms/test_bus_quiet.py"
+  ],
+  "comms/timeref.py": [
+   "comms/bus_runner.py",
+   "comms/case_reconstruct.py",
+   "comms/chat.py",
+   "comms/conversation_search.py",
+   "comms/converse.py",
+   "comms/market_reconstruct.py",
+   "comms/test_converse.py",
+   "comms/test_stress_fixes.py"
+  ],
+  "comms/tradetalk.py": [
+   "comms/bus_runner.py",
+   "comms/converse.py",
+   "comms/test_tradetalk.py"
+  ],
+  "comms/user_catalog.py": [
+   "comms/bus_runner.py",
+   "comms/stress_chat.py",
+   "comms/test_bus.py",
+   "comms/test_bus_adapters.py",
+   "comms/test_bus_contract.py",
+   "comms/test_bus_investigate.py",
+   "comms/test_bus_know.py",
+   "comms/test_bus_questions.py",
+   "comms/test_bus_runner.py",
+   "comms/test_bus_taken.py",
+   "comms/test_case_reconstruct.py",
+   "comms/test_chat.py",
+   "comms/test_converse.py",
+   "comms/test_ledger_catalog.py",
+   "comms/test_state_history.py"
+  ],
+  "comms/set_bot_commands.py": [
+   "comms/comms_inspector.py",
+   "comms/test_bot_menu.py"
+  ],
+  "mil.py": [
+   "comms/inspector.py",
+   "comms/test_bus_adapters.py",
+   "comms/test_bus_runner.py",
+   "comms/test_inspector.py",
+   "scanner_live.py",
+   "test_mil_mutations.py"
+  ],
+  "comms/chat_wording_samples.py": [
+   "comms/stress_chat.py",
+   "comms/test_chat.py"
+  ],
+  "comms/test_chat.py": [
+   "comms/stress_chat.py",
+   "comms/test_blind_eval.py",
+   "comms/test_clarify.py",
+   "comms/test_tradetalk.py"
+  ],
+  "comms/test_idea.py": [
+   "comms/stress_idea.py"
+  ],
+  "comms/battery.py": [
+   "comms/test_battery.py"
+  ],
+  "comms/battery_regression.py": [
+   "comms/test_battery.py"
+  ],
+  "comms/stress_hard.py": [
+   "comms/test_battery.py"
+  ],
+  "comms/blind_eval.py": [
+   "comms/test_blind_eval.py"
+  ],
+  "comms/research_objects.py": [
+   "comms/test_bus.py",
+   "comms/test_bus_adapters.py",
+   "comms/test_bus_questions.py",
+   "comms/test_research_objects.py"
+  ],
+  "comms/test_bus_signals.py": [
+   "comms/test_bus_quiet.py",
+   "comms/test_bus_taken.py",
+   "comms/test_case_reconstruct.py"
+  ],
+  "comms/test_bus_taken.py": [
+   "comms/test_bus_review_fresh.py",
+   "comms/test_case_reconstruct.py"
+  ],
+  "min_scanner.py": [
+   "comms/test_bus_signals.py",
+   "scanner_live.py",
+   "worldstate.py"
+  ],
+  "comms/state_history.py": [
+   "comms/test_case_reconstruct.py",
+   "comms/test_inspector.py",
+   "comms/test_state_history.py"
+  ],
+  "scanner_live.py": [
+   "comms/test_chat_isolation.py",
+   "comms/test_inspector.py"
+  ],
+  "comms/comms_inspector.py": [
+   "comms/test_comms_inspector.py"
+  ],
+  "comms/test_bus_runner.py": [
+   "comms/test_converse.py"
+  ],
+  "comms/fast_gate.py": [
+   "comms/test_fast_gate.py"
+  ],
+  "scanner_observation.py": [
+   "comms/test_plainwords.py",
+   "market_read.py",
+   "min_scanner.py",
+   "recover_direction_state.py",
+   "scanner_integrity.py",
+   "scanner_live.py",
+   "test_consolidation_gate.py",
+   "test_leg_age.py",
+   "test_leg_survival.py"
+  ],
+  "momentum_read.py": [
+   "comms/test_state_history.py",
+   "scanner_live.py",
+   "test_momentum_read.py"
+  ],
+  "edge_finder_lib.py": [
+   "edge_finder.py"
+  ],
+  "brain.py": [
+   "edge_finder_lib.py",
+   "market_read.py",
+   "scanner_live.py"
+  ],
+  "investigation_lib.py": [
+   "edge_finder_lib.py",
+   "live_investigation.py",
+   "shadow_investigation.py"
+  ],
+  "market_awareness/test_awareness.py": [
+   "market_awareness/test_overlap_check.py"
+  ],
+  "scanner_integrity.py": [
+   "min_scanner.py"
+  ],
+  "observatory/studya.py": [
+   "observatory/auditg.py",
+   "observatory/studyb.py",
+   "observatory/studyc.py",
+   "observatory/studyd.py",
+   "observatory/studye.py",
+   "observatory/studyf.py",
+   "observatory/studyg.py",
+   "observatory/studyh.py"
+  ],
+  "observatory/studyb.py": [
+   "observatory/auditg.py",
+   "observatory/studyc.py",
+   "observatory/studyd.py",
+   "observatory/studye.py",
+   "observatory/studyf.py",
+   "observatory/studyg.py",
+   "observatory/studyh.py",
+   "observatory/studyi.py",
+   "observatory/studyi_run.py",
+   "observatory/studyj.py",
+   "observatory/studyj_run.py",
+   "observatory/studyk.py"
+  ],
+  "observatory/studyc.py": [
+   "observatory/auditg.py",
+   "observatory/studyd.py",
+   "observatory/studye.py",
+   "observatory/studyf.py",
+   "observatory/studyg.py",
+   "observatory/studyh.py",
+   "observatory/studyi_run.py",
+   "observatory/studyj_run.py"
+  ],
+  "research_dataset.py": [
+   "research_lab.py"
+  ],
+  "router/bot_router.py": [
+   "router/test_bot_router.py"
+  ],
+  "leg_age.py": [
+   "scanner_live.py",
+   "test_leg_age.py"
+  ],
+  "market_read.py": [
+   "scanner_live.py"
+  ],
+  "worldstate.py": [
+   "scanner_live.py"
+  ],
+  "yen_fix_bot/jp_calendar.py": [
+   "yen_fix_bot/yen_fix_bot.py"
+  ]
+ },
+ "workflows": {
+  ".github/workflows/btc_bot.yml": {
+   "name": "BTC bot",
+   "size": 3164,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "btc_bot/turtle_btc.py"
+   ],
+   "secrets": [
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN",
+    "TWELVE_DATA_KEY"
+   ],
+   "pushes": true,
+   "commits_files": [
+    "\"btc_bot/data/$f\"",
+    "btc_bot/data/backtest"
+   ],
+   "concurrency": "btc-bot-state"
+  },
+  ".github/workflows/btc_sweep.yml": {
+   "name": "BTC window test",
+   "size": 1849,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "btc_bot/sweep_btc.py"
+   ],
+   "secrets": [
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN"
+   ],
+   "pushes": true,
+   "commits_files": [
+    "btc_bot/data/sweep"
+   ],
+   "concurrency": "btc-bot-state"
+  },
+  ".github/workflows/download-fx-data.yml": {
+   "name": "Download FX data",
+   "size": 1610,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "convert_dukascopy.py"
+   ],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": null
+  },
+  ".github/workflows/download-fx-history.yml": {
+   "name": "Download FX history",
+   "size": 2201,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "convert_dukascopy.py"
+   ],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": null
+  },
+  ".github/workflows/download-twelvedata.yml": {
+   "name": "Download Twelve Data",
+   "size": 1477,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "../download_twelvedata.py"
+   ],
+   "secrets": [
+    "TWELVE_DATA_KEY"
+   ],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": null
+  },
+  ".github/workflows/edge-finder.yml": {
+   "name": "GBPUSD SMC Scanner \u2014 Edge Finder (manual)",
+   "size": 5205,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "edge_finder.py"
+   ],
+   "secrets": [],
+   "pushes": true,
+   "commits_files": [
+    "edge_finder_log.jsonl"
+   ],
+   "concurrency": "gbpusd-scanner-edge-finder"
+  },
+  ".github/workflows/edge-research.yml": {
+   "name": "GBPUSD SMC Scanner \u2014 Edge Research (automated)",
+   "size": 5333,
+   "dispatch": true,
+   "schedule": true,
+   "scripts": [
+    "edge_finder.py"
+   ],
+   "secrets": [
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN"
+   ],
+   "pushes": true,
+   "commits_files": [
+    "candidate_registry.json",
+    "edge_finder_log.jsonl"
+   ],
+   "concurrency": "gbpusd-scanner-edge-research"
+  },
+  ".github/workflows/investigation.yml": {
+   "name": "GBPUSD SMC Scanner \u2014 Trade Investigation",
+   "size": 6280,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "live_investigation.py",
+    "shadow_investigation.py"
+   ],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [
+    "/ commit"
+   ],
+   "concurrency": "gbpusd-scanner-investigation"
+  },
+  ".github/workflows/ledger-backfill.yml": {
+   "name": "One-off \u2014 Backfill System Ledger",
+   "size": 2500,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "backfill_system_ledger.py"
+   ],
+   "secrets": [
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN"
+   ],
+   "pushes": true,
+   "commits_files": [
+    "daily_ledger.jsonl"
+   ],
+   "concurrency": null
+  },
+  ".github/workflows/live-scan.yml": {
+   "name": "GBPUSD SMC Scanner \u2014 Live",
+   "size": 18790,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "check_layer_imports.py",
+    "comms/bus_runner.py",
+    "comms/fast_gate.py",
+    "comms/inspector.py",
+    "comms/state_history.py",
+    "ingest.py",
+    "scanner_live.py"
+   ],
+   "secrets": [
+    "DATABASE_URL",
+    "GROUP_CHAT_ID",
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN",
+    "TWELVE_DATA_KEY"
+   ],
+   "pushes": true,
+   "commits_files": [
+    "\"$f\""
+   ],
+   "concurrency": "gbpusd-scanner-live"
+  },
+  ".github/workflows/min-scan.yml": {
+   "name": "GBPUSD SMC Scanner \u2014 Market Intelligence Network",
+   "size": 9975,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "check_layer_imports.py",
+    "ingest.py",
+    "min_scanner.py"
+   ],
+   "secrets": [
+    "DATABASE_URL",
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN"
+   ],
+   "pushes": true,
+   "commits_files": [
+    "\"$f\""
+   ],
+   "concurrency": "gbpusd-scanner-min"
+  },
+  ".github/workflows/observatory-auditg.yml": {
+   "name": "Observatory \u2014 Audit of the extended history and Study G (manual, read-only)",
+   "size": 3060,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-auditg"
+  },
+  ".github/workflows/observatory-block.yml": {
+   "name": "Observatory \u2014 run one study on one block of the history (manual, read-only)",
+   "size": 4932,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-block-${{"
+  },
+  ".github/workflows/observatory-crt2.yml": {
+   "name": "Observatory \u2014 CRT follow-up, CRT-2 (manual, read-only)",
+   "size": 2905,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-crt2"
+  },
+  ".github/workflows/observatory-crt3.yml": {
+   "name": "Observatory \u2014 CRT-3, does crossing the level add anything? (manual, read-only)",
+   "size": 3568,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-crt3"
+  },
+  ".github/workflows/observatory-data1m.yml": {
+   "name": "Observatory \u2014 1-minute data audit (manual, read-only, counts only)",
+   "size": 2550,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-data1m"
+  },
+  ".github/workflows/observatory-fetch.yml": {
+   "name": "Observatory \u2014 Fetch GBPUSD candles (manual, free-plan safe)",
+   "size": 4704,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [
+    "TWELVE_DATA_KEY"
+   ],
+   "pushes": true,
+   "commits_files": [
+    "observatory_data/raw"
+   ],
+   "concurrency": "observatory-fetch"
+  },
+  ".github/workflows/observatory-gates.yml": {
+   "name": "Observatory \u2014 Gates (manual, read-only)",
+   "size": 4310,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-gates"
+  },
+  ".github/workflows/observatory-quant1.yml": {
+   "name": "Observatory \u2014 Quantitative programme Phases 1-2, Bachelier and the GBPUSD reality check (manual, read-only)",
+   "size": 2660,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-quant1"
+  },
+  ".github/workflows/observatory-standards.yml": {
+   "name": "Observatory \u2014 Program standards check on Studies G and H (manual, read-only)",
+   "size": 3102,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-standards"
+  },
+  ".github/workflows/observatory-studya.yml": {
+   "name": "Observatory \u2014 Study A, market persistence (manual, read-only)",
+   "size": 3382,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studya"
+  },
+  ".github/workflows/observatory-studyb.yml": {
+   "name": "Observatory \u2014 Study B, structure break and pullback penetration (manual, read-only)",
+   "size": 3829,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyb"
+  },
+  ".github/workflows/observatory-studyc.yml": {
+   "name": "Observatory \u2014 Study C, Fibonacci zones and pullback depth (manual, read-only)",
+   "size": 3814,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyc"
+  },
+  ".github/workflows/observatory-studyd.yml": {
+   "name": "Observatory \u2014 Study D, the original Study D ladder (manual, read-only)",
+   "size": 4042,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyd"
+  },
+  ".github/workflows/observatory-studye.yml": {
+   "name": "Observatory \u2014 Study E, price progress, path cost and time (manual, read-only)",
+   "size": 4227,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studye"
+  },
+  ".github/workflows/observatory-studyf.yml": {
+   "name": "Observatory \u2014 Study F, the previous-day box (manual, read-only)",
+   "size": 4557,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyf"
+  },
+  ".github/workflows/observatory-studyg.yml": {
+   "name": "Observatory \u2014 Study G, session highs and lows (manual, read-only)",
+   "size": 4486,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyg"
+  },
+  ".github/workflows/observatory-studyh.yml": {
+   "name": "Observatory \u2014 Study H, buy low / sell high range definitions (manual, read-only)",
+   "size": 4193,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyh"
+  },
+  ".github/workflows/observatory-studyi.yml": {
+   "name": "Observatory \u2014 Study I stage 1, counts-only gate (manual, read-only)",
+   "size": 3434,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyi"
+  },
+  ".github/workflows/observatory-studyj-run.yml": {
+   "name": "Observatory \u2014 Study J stage 2, the frozen ladder test (manual, read-only, runs ONCE)",
+   "size": 3146,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyj-run"
+  },
+  ".github/workflows/observatory-studyj.yml": {
+   "name": "Observatory \u2014 Study J stage 1, ladder funnel counts only (manual, read-only)",
+   "size": 2931,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyj"
+  },
+  ".github/workflows/observatory-studyk.yml": {
+   "name": "Observatory \u2014 Study K stage 1, entry timing and retracement-area counts only (manual, read-only)",
+   "size": 2888,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyk"
+  },
+  ".github/workflows/observatory-studyl.yml": {
+   "name": "Observatory \u2014 Study L stage 1, Heikin Ashi pattern + 1H support-resistance zones + 15M doji, counts only (manual, read-only)",
+   "size": 3050,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyl"
+  },
+  ".github/workflows/observatory-studyn.yml": {
+   "name": "Observatory \u2014 Study N stage 1, EMA pullback as a reaction level, counts only (manual, read-only)",
+   "size": 3000,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-studyn"
+  },
+  ".github/workflows/observatory-wave1.yml": {
+   "name": "Observatory \u2014 Wave 1 experiments (manual, read-only)",
+   "size": 2670,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-wave1"
+  },
+  ".github/workflows/observatory-wave2.yml": {
+   "name": "Observatory \u2014 Wave 2 experiments, FVG (manual, read-only)",
+   "size": 2472,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-wave2"
+  },
+  ".github/workflows/observatory-wave3.yml": {
+   "name": "Observatory \u2014 Wave 3 experiments, timeframe combinations (manual, read-only)",
+   "size": 2604,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-wave3"
+  },
+  ".github/workflows/observatory-wave4.yml": {
+   "name": "Observatory \u2014 Wave 4 experiments, CRT + outside bar (manual, read-only)",
+   "size": 2508,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-wave4"
+  },
+  ".github/workflows/observatory-wave5.yml": {
+   "name": "Observatory \u2014 Wave 5 experiments, extension (manual, read-only)",
+   "size": 3427,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-wave5"
+  },
+  ".github/workflows/observatory-wave6.yml": {
+   "name": "Observatory \u2014 Wave 6 experiments, volatility persistence and market state (manual, read-only)",
+   "size": 2876,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "observatory-wave6"
+  },
+  ".github/workflows/recover-once.yml": {
+   "name": "ONE-OFF recover direction state",
+   "size": 9353,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "/tmp/recover.py"
+   ],
+   "secrets": [],
+   "pushes": true,
+   "commits_files": [
+    "\"$f\"",
+    "quarantine"
+   ],
+   "concurrency": "gbpusd-scanner-live"
+  },
+  ".github/workflows/research-repair-2021-fridays.yml": {
+   "name": "Research - 2021 Friday repair attempt (isolated, nothing committed)",
+   "size": 2480,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [
+    "TWELVE_DATA_KEY"
+   ],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": null
+  },
+  ".github/workflows/set-commands.yml": {
+   "name": "Set Telegram menu",
+   "size": 794,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "comms/set_bot_commands.py"
+   ],
+   "secrets": [
+    "TELEGRAM_TOKEN"
+   ],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": null
+  },
+  ".github/workflows/signal-watchdog.yml": {
+   "name": "GBPUSD SMC Scanner \u2014 Watchdog",
+   "size": 3069,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN",
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN"
+   ],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": null
+  },
+  ".github/workflows/stale-run-canceller.yml": {
+   "name": "GBPUSD SMC Scanner \u2014 Stale Run Canceller",
+   "size": 2277,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN"
+   ],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": null
+  },
+  ".github/workflows/tests.yml": {
+   "name": "Tests (layer rules, MIL, catalog, BUS, inspector)",
+   "size": 2575,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "check_layer_imports.py",
+    "comms/comms_inspector.py"
+   ],
+   "secrets": [],
+   "pushes": false,
+   "commits_files": [],
+   "concurrency": "tests"
+  },
+  ".github/workflows/v5-audit.yml": {
+   "name": "V5 Repository Audit (read-only)",
+   "size": 1371,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "v5_audit/audit_repo.py"
+   ],
+   "secrets": [],
+   "pushes": true,
+   "commits_files": [
+    "v5_audit/AUDIT_MANIFEST.md v5_audit/AUDIT_MANIFEST.json"
+   ],
+   "concurrency": "v5-audit"
+  },
+  ".github/workflows/yen-fix-paper.yml": {
+   "name": "Yen Fix Paper Trader",
+   "size": 3753,
+   "dispatch": true,
+   "schedule": false,
+   "scripts": [
+    "yen_fix_bot/yen_fix_bot.py"
+   ],
+   "secrets": [
+    "TELEGRAM_CHAT_ID",
+    "TELEGRAM_TOKEN",
+    "TWELVE_DATA_KEY"
+   ],
+   "pushes": true,
+   "commits_files": [
+    "yen_fix_bot/journal yen_fix_bot/upcoming_calendar.md"
+   ],
+   "concurrency": "yen-fix-paper"
+  }
+ },
+ "data": {
+  ".gitattributes": {
+   "cat": "other",
+   "size": 77,
+   "referenced_by": []
+  },
+  "account_profiles.json": {
+   "cat": "json",
+   "size": 122,
+   "type": "dict",
+   "top_keys": [
+    "methodology_version",
+    "active",
+    "profiles"
+   ],
+   "n_keys": 3,
+   "referenced_by": [
+    "comms/blind_eval.py",
+    "comms/chat_records.py",
+    "comms/test_chat.py",
+    "scanner_common.py"
+   ]
+  },
+  "bank_transactions.jsonl": {
+   "cat": "log_jsonl",
+   "size": 2092256,
+   "lines": 5801,
+   "first": "keys=bank_id,methodology_version,txn_key,source,r_achieved,risk_pct,cost_r,risk_dollars",
+   "last": "keys=bank_id,methodology_version,txn_key,source,r_achieved,risk_pct,cost_r,risk_dollars",
+   "referenced_by": [
+    "backfill_system_ledger.py",
+    "scanner_common.py",
+    "system_ledger.py"
+   ]
+  },
+  "bias_ab_log.json": {
+   "cat": "json",
+   "size": 71476,
+   "type": "list",
+   "n": 500,
+   "referenced_by": [
+    "scanner_common.py"
+   ]
+  },
+  "brain_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 14370,
+   "lines": 8,
+   "first": "keys=logged_at,world_state_generated_at,understanding",
+   "last": "keys=logged_at,world_state_generated_at,understanding",
+   "referenced_by": [
+    "scanner_common.py"
+   ]
+  },
+  "briefing_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3548,
+   "lines": 1,
+   "first": "keys=logged_at,briefing",
+   "last": "keys=logged_at,briefing",
+   "referenced_by": [
+    "scanner_common.py"
+   ]
+  },
+  "btc_bot/SETUP.md": {
+   "cat": "doc",
+   "size": 3193,
+   "referenced_by": []
+  },
+  "btc_bot/accounts.json": {
+   "cat": "json",
+   "size": 516,
+   "type": "dict",
+   "top_keys": [
+    "accounts"
+   ],
+   "n_keys": 1,
+   "referenced_by": [
+    "btc_bot/data/test_btc_bot.py",
+    "btc_bot/data/test_btc_new.py",
+    "btc_bot/data/turtle_btc.py",
+    "btc_bot/sweep_btc.py",
+    "btc_bot/test_btc_bot.py",
+    "btc_bot/test_btc_new.py",
+    "btc_bot/turtle_btc.py",
+    "router/bot_router.py"
+   ]
+  },
+  "btc_bot/data/Keep.txt": {
+   "cat": "doc",
+   "size": 2,
+   "referenced_by": []
+  },
+  "btc_bot/data/SETUP.md": {
+   "cat": "doc",
+   "size": 3193,
+   "referenced_by": []
+  },
+  "btc_bot/data/accounts.json": {
+   "cat": "json",
+   "size": 516,
+   "type": "dict",
+   "top_keys": [
+    "accounts"
+   ],
+   "n_keys": 1,
+   "referenced_by": [
+    "btc_bot/data/test_btc_bot.py",
+    "btc_bot/data/test_btc_new.py",
+    "btc_bot/data/turtle_btc.py",
+    "btc_bot/sweep_btc.py",
+    "btc_bot/test_btc_bot.py",
+    "btc_bot/test_btc_new.py",
+    "btc_bot/turtle_btc.py",
+    "router/bot_router.py"
+   ]
+  },
+  "btc_bot/data/backtest/account_trades.csv": {
+   "cat": "csv",
+   "size": 80657,
+   "referenced_by": [
+    "btc_bot/data/test_btc_new.py",
+    "btc_bot/data/turtle_btc.py",
+    "btc_bot/test_btc_new.py",
+    "btc_bot/turtle_btc.py"
+   ]
+  },
+  "btc_bot/data/backtest/strategy_trades.csv": {
+   "cat": "csv",
+   "size": 37699,
+   "referenced_by": [
+    "btc_bot/data/test_btc_new.py",
+    "btc_bot/data/turtle_btc.py",
+    "btc_bot/test_btc_new.py",
+    "btc_bot/turtle_btc.py"
+   ]
+  },
+  "btc_bot/data/bank_ledger.jsonl": {
+   "cat": "log_jsonl",
+   "size": 10174,
+   "lines": 32,
+   "first": "ts=2026-11-28T06:32:16+00:00",
+   "last": "ts=2026-12-03T23:30:19+00:00",
+   "referenced_by": [
+    "btc_bot/btc_commands.py",
+    "btc_bot/data/btc_commands.py",
+    "btc_bot/data/test_btc_bot.py",
+    "btc_bot/data/turtle_btc.py",
+    "btc_bot/test_btc_bot.py",
+    "btc_bot/turtle_btc.py"
+   ]
+  },
+  "btc_bot/data/history_30m.csv": {
+   "cat": "csv",
+   "size": 2008993,
+   "referenced_by": [
+    "btc_bot/data/test_btc_new.py",
+    "btc_bot/data/turtle_btc.py",
+    "btc_bot/sweep_btc.py",
+    "btc_bot/test_btc_new.py",
+    "btc_bot/turtle_btc.py"
+   ]
+  },
+  "btc_bot/data/latest.json": {
+   "cat": "json",
+   "size": 831,
+   "type": "dict",
+   "top_keys": [
+    "asof",
+    "cfg",
+    "statuses",
+    "updated_utc"
+   ],
+   "n_keys": 4,
+   "referenced_by": [
+    "btc_bot/btc_commands.py",
+    "btc_bot/data/btc_commands.py",
+    "btc_bot/data/test_btc_new.py",
+    "btc_bot/data/turtle_btc.py",
+    "btc_bot/test_btc_new.py",
+    "btc_bot/turtle_btc.py"
+   ]
+  },
+  "btc_bot/data/scans.jsonl": {
+   "cat": "log_jsonl",
+   "size": 437097,
+   "lines": 168,
+   "first": "ts=2026-11-28T06:32:17+00:00",
+   "last": "ts=2026-12-05T05:30:18+00:00",
+   "referenced_by": [
+    "btc_bot/btc_commands.py",
+    "btc_bot/data/btc_commands.py",
+    "btc_bot/data/test_btc_bot.py",
+    "btc_bot/data/turtle_btc.py",
+    "btc_bot/test_btc_bot.py",
+    "btc_bot/turtle_btc.py"
+   ]
+  },
+  "btc_bot/data/state.json": {
+   "cat": "json",
+   "size": 150,
+   "type": "dict",
+   "top_keys": [
+    "last_close_time",
+    "last_scan_close_time",
+    "last_report_day",
+    "updated_utc"
+   ],
+   "n_keys": 4,
+   "referenced_by": [
+    "btc_bot/data/turtle_btc.py",
+    "btc_bot/turtle_btc.py",
+    "comms/bus_adapters.py",
+    "comms/bus_runner.py",
+    "comms/chat_records.py",
+    "comms/comms_inspector.py",
+    "comms/inspector.py",
+    "comms/state_history.py",
+    "comms/test_bus_investigate.py",
+    "comms/test_bus_runner.py"
+   ]
+  },
+  "btc_bot/data/sweep/summary.txt": {
+   "cat": "doc",
+   "size": 1875,
+   "referenced_by": [
+    "btc_bot/sweep_btc.py"
+   ]
+  },
+  "btc_bot/data/sweep/trades_10_5.csv": {
+   "cat": "csv",
+   "size": 20210,
+   "referenced_by": []
+  },
+  "btc_bot/data/sweep/trades_15_10.csv": {
+   "cat": "csv",
+   "size": 21515,
+   "referenced_by": []
+  },
+  "btc_bot/data/sweep/trades_15_5.csv": {
+   "cat": "csv",
+   "size": 17409,
+   "referenced_by": []
+  },
+  "btc_bot/data/sweep/trades_20_10.csv": {
+   "cat": "csv",
+   "size": 19602,
+   "referenced_by": []
+  },
+  "btc_bot/data/sweep/trades_20_15.csv": {
+   "cat": "csv",
+   "size": 22654,
+   "referenced_by": []
+  },
+  "btc_bot/data/sweep/trades_5_2.csv": {
+   "cat": "csv",
+   "size": 20333,
+   "referenced_by": []
+  },
+  "btc_bot/data/sweep/trades_6_3.csv": {
+   "cat": "csv",
+   "size": 20870,
+   "referenced_by": []
+  },
+  "btc_bot/data/trades.jsonl": {
+   "cat": "log_jsonl",
+   "size": 7588,
+   "lines": 10,
+   "first": "ts=2026-11-29T23:30:16+00:00",
+   "last": "ts=2026-12-04T21:30:18+00:00",
+   "referenced_by": [
+    "btc_bot/btc_commands.py",
+    "btc_bot/data/btc_commands.py",
+    "btc_bot/data/test_btc_bot.py",
+    "btc_bot/data/test_btc_new.py",
+    "btc_bot/data/turtle_btc.py",
+    "btc_bot/test_btc_bot.py",
+    "btc_bot/test_btc_new.py",
+    "btc_bot/turtle_btc.py"
+   ]
+  },
+  "candle_cache.json": {
+   "cat": "json",
+   "size": 30619,
+   "type": "dict",
+   "top_keys": [
+    "cached_at",
+    "5min",
+    "15min",
+    "1h"
+   ],
+   "n_keys": 4,
+   "referenced_by": [
+    "min_scanner.py",
+    "scanner_live.py"
+   ]
+  },
+  "comms/BLIND_TEST_GUIDE.md": {
+   "cat": "doc",
+   "size": 4294,
+   "referenced_by": []
+  },
+  "comms/CAPABILITY_ASSESSMENT_CHARTWORK.md": {
+   "cat": "doc",
+   "size": 7163,
+   "referenced_by": []
+  },
+  "comms/CHARTWORK_CHANGE_PLAN_V3.md": {
+   "cat": "doc",
+   "size": 10712,
+   "referenced_by": []
+  },
+  "comms/DEFECT_REGISTER.md": {
+   "cat": "doc",
+   "size": 2558,
+   "referenced_by": []
+  },
+  "comms/FREEZE_RECORD.md": {
+   "cat": "doc",
+   "size": 3294,
+   "referenced_by": []
+  },
+  "comms/REPORT_CONVERSATION.md": {
+   "cat": "doc",
+   "size": 2268,
+   "referenced_by": []
+  },
+  "comms/REPORT_EVIDENCE.md": {
+   "cat": "doc",
+   "size": 942,
+   "referenced_by": []
+  },
+  "comms/REPORT_INTEGRITY.md": {
+   "cat": "doc",
+   "size": 1614,
+   "referenced_by": []
+  },
+  "comms/REPORT_VERIFICATION_ROUND.md": {
+   "cat": "doc",
+   "size": 9985,
+   "referenced_by": []
+  },
+  "comms/STRESS_CHAT_REPORT.md": {
+   "cat": "doc",
+   "size": 13539,
+   "referenced_by": []
+  },
+  "comms/STRESS_TEST_REPORT.md": {
+   "cat": "doc",
+   "size": 23021,
+   "referenced_by": []
+  },
+  "comms/SYNTHESIS_DESIGN.md": {
+   "cat": "doc",
+   "size": 8850,
+   "referenced_by": []
+  },
+  "comms/research-repair-2021-1.zip": {
+   "cat": "other",
+   "size": 21143,
+   "referenced_by": []
+  },
+  "comms/stress_chat_results.json": {
+   "cat": "json",
+   "size": 467,
+   "type": "dict",
+   "top_keys": [
+    "rates",
+    "failures"
+   ],
+   "n_keys": 2,
+   "referenced_by": [
+    "comms/stress_chat.py"
+   ]
+  },
+  "daily_ledger.jsonl": {
+   "cat": "log_jsonl",
+   "size": 144704,
+   "lines": 128,
+   "first": "keys=ledger_date,generated_at,schema_version,subsystems",
+   "last": "keys=ledger_date,day_number,generated_at,schema_version,coverage,subsystems",
+   "referenced_by": [
+    "system_ledger.py"
+   ]
+  },
+  "exp3_poi_pre_sr_archive.jsonl": {
+   "cat": "log_jsonl",
+   "size": 12801,
+   "lines": 27,
+   "first": "keys=trade_id,methodology_version,resolved_at,experiment,variant,tier_number,atr_pips,target_r",
+   "last": "keys=trade_id,methodology_version,resolved_at,experiment,variant,tier_number,atr_pips,target_r",
+   "referenced_by": []
+  },
+  "failure_case_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 23241846,
+   "lines": 11176,
+   "first": "keys=case_number,methodology_version,id,opened_at,tier_label,tier_number,direction,expected",
+   "last": "keys=case_number,methodology_version,id,experiment,opened_at,tier_label,tier_number,direction",
+   "referenced_by": [
+    "backfill_system_ledger.py",
+    "comms/chat_records.py",
+    "comms/test_chat.py",
+    "ingest.py",
+    "scanner_common.py",
+    "system_ledger.py"
+   ]
+  },
+  "fixture_real_state.json": {
+   "cat": "json",
+   "size": 30206,
+   "type": "dict",
+   "top_keys": [
+    "status",
+    "scan_id",
+    "market_data_timestamp",
+    "ohlc_history_last_ts_5min",
+    "ohlc_history_last_ts_15min",
+    "ohlc_history_last_ts_1h",
+    "macro_atr_1h",
+    "macro_bias_confirmed",
+    "macro_bias_stale",
+    "mil_understanding",
+    "shadow_macro_bias_confirmed",
+    "shadow_minleg_bias_confirmed"
+   ],
+   "n_keys": 96,
+   "referenced_by": [
+    "comms/attack_inspector.py",
+    "comms/comms_inspector.py",
+    "comms/test_bus.py",
+    "comms/test_bus_adapters.py",
+    "comms/test_bus_investigate.py",
+    "comms/test_bus_runner.py",
+    "comms/test_bus_signals.py",
+    "comms/test_chat.py",
+    "comms/test_comms_inspector.py",
+    "comms/test_inspector.py"
+   ]
+  },
+  "inbox.jsonl": {
+   "cat": "log_jsonl",
+   "size": 6092,
+   "lines": 46,
+   "first": "keys=update_id,chat_id,text,received_at",
+   "last": "keys=update_id,chat_id,text,received_at",
+   "referenced_by": [
+    "comms/blind_eval.py",
+    "comms/bus_runner.py",
+    "comms/comms_inspector.py",
+    "comms/test_blind_eval.py",
+    "comms/test_bus_investigate.py",
+    "comms/test_bus_know.py",
+    "comms/test_bus_questions.py",
+    "comms/test_bus_quiet.py",
+    "comms/test_bus_review_fresh.py",
+    "comms/test_bus_runner.py"
+   ]
+  },
+  "inspector_state.json": {
+   "cat": "json",
+   "size": 29572,
+   "type": "dict",
+   "top_keys": [
+    "sizes",
+    "schema",
+    "schema_ref",
+    "runs",
+    "disagree_ok",
+    "present_families",
+    "last_run_at"
+   ],
+   "n_keys": 7,
+   "referenced_by": [
+    "comms/bus_runner.py",
+    "comms/inspector.py",
+    "comms/test_inspector.py"
+   ]
+  },
+  "integrity_ledger.jsonl": {
+   "cat": "log_jsonl",
+   "size": 652691,
+   "lines": 796,
+   "first": "ts=2026-10-14T11:15:24.872913+00:00",
+   "last": "ts=2026-12-17T09:34:27.145613+00:00",
+   "referenced_by": [
+    "comms/bus_adapters.py",
+    "comms/bus_runner.py",
+    "comms/inspector.py",
+    "comms/test_bus.py",
+    "comms/test_bus_quiet.py",
+    "comms/test_bus_runner.py",
+    "comms/test_inspector.py"
+   ]
+  },
+  "leg_obs_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 268793,
+   "lines": 190,
+   "first": "keys=id,methodology_version,leg_id,opened_at,bars_open,last_processed_candle,fate,resolved_at",
+   "last": "keys=id,methodology_version,leg_id,opened_at,bars_open,last_processed_candle,fate,resolved_at",
+   "referenced_by": [
+    "backfill_system_ledger.py",
+    "comms/bus_adapters.py",
+    "comms/bus_runner.py",
+    "edge_finder.py",
+    "ingest.py",
+    "live_investigation.py",
+    "scanner_common.py",
+    "shadow_investigation.py",
+    "system_ledger.py"
+   ]
+  },
+  "leg_obs_state.json": {
+   "cat": "json",
+   "size": 2333,
+   "type": "dict",
+   "top_keys": [
+    "open",
+    "closed_ids",
+    "methodology_version",
+    "_persisted_at"
+   ],
+   "n_keys": 4,
+   "referenced_by": [
+    "scanner_common.py"
+   ]
+  },
+  "live_trade_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 7911,
+   "lines": 8,
+   "first": "keys=pair,direction,entry_price,exit_price,sl,tp,opened_at,closed_at",
+   "last": "keys=pair,direction,entry_price,exit_price,sl,tp,opened_at,closed_at",
+   "referenced_by": [
+    "ingest.py",
+    "live_investigation.py",
+    "scanner_common.py"
+   ]
+  },
+  "market_awareness/AUDIT_RESEARCH_DATASET.md": {
+   "cat": "doc",
+   "size": 8000,
+   "referenced_by": []
+  },
+  "market_awareness/PLAN_DEVELOPMENT_VALIDATION.md": {
+   "cat": "doc",
+   "size": 5634,
+   "referenced_by": []
+  },
+  "market_awareness/REPORT_MARKET_AWARENESS.md": {
+   "cat": "doc",
+   "size": 2721,
+   "referenced_by": []
+  },
+  "market_awareness/REPORT_OVERLAP_CHECK_DEV.md": {
+   "cat": "doc",
+   "size": 5184,
+   "referenced_by": []
+  },
+  "market_awareness/SPEC_MARKET_AWARENESS.md": {
+   "cat": "doc",
+   "size": 9265,
+   "referenced_by": []
+  },
+  "market_awareness/audit_result.json": {
+   "cat": "json",
+   "size": 9253,
+   "type": "dict",
+   "top_keys": [
+    "1h",
+    "15m",
+    "5m"
+   ],
+   "n_keys": 3,
+   "referenced_by": []
+  },
+  "market_awareness/ema_result.txt": {
+   "cat": "doc",
+   "size": 684,
+   "referenced_by": []
+  },
+  "market_awareness/it": {
+   "cat": "other",
+   "size": 30237,
+   "referenced_by": []
+  },
+  "market_awareness/overlap_result_dev_ORIGINAL.json": {
+   "cat": "json",
+   "size": 5178,
+   "type": "dict",
+   "top_keys": [
+    "input",
+    "dataset",
+    "coverage",
+    "comparability",
+    "overlap_between_windows",
+    "measure_similarity_spearman_descriptive_only",
+    "point_in_time",
+    "reproducibility",
+    "friday_floor_sensitivity"
+   ],
+   "n_keys": 9,
+   "referenced_by": []
+  },
+  "market_event_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 82528,
+   "lines": 235,
+   "first": "keys=leg_obs_id,category,headline,story_impact,code,identity,recorded_at,scan_id",
+   "last": "keys=leg_obs_id,category,headline,story_impact,code,identity,recorded_at,scan_id",
+   "referenced_by": [
+    "comms/bus_adapters.py",
+    "comms/bus_runner.py",
+    "scanner_live.py"
+   ]
+  },
+  "market_event_pending.jsonl": {
+   "cat": "log_jsonl",
+   "size": 9096,
+   "lines": 20,
+   "first": "keys=leg_obs_id,category,headline,story_impact,code,identity,recorded_at,scan_id",
+   "last": "keys=leg_obs_id,category,headline,story_impact,code,identity,recorded_at,scan_id",
+   "referenced_by": [
+    "scanner_common.py"
+   ]
+  },
+  "market_intent_case_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 27844,
+   "lines": 23,
+   "first": "keys=case_number,methodology_version,id,opened_at,macro_bias,phase,watch_codes,materialized_codes",
+   "last": "keys=case_number,methodology_version,id,opened_at,macro_bias,phase,watch_codes,materialized_codes",
+   "referenced_by": [
+    "scanner_common.py"
+   ]
+  },
+  "market_intent_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 472459,
+   "lines": 500,
+   "first": "keys=id,methodology_version,leg_id,opened_at,bars_open,last_processed_candle,macro_bias,phase",
+   "last": "keys=id,methodology_version,leg_id,opened_at,bars_open,last_processed_candle,macro_bias,phase",
+   "referenced_by": [
+    "scanner_common.py"
+   ]
+  },
+  "market_intent_state.json": {
+   "cat": "json",
+   "size": 1307,
+   "type": "dict",
+   "top_keys": [
+    "open",
+    "methodology_version",
+    "_persisted_at"
+   ],
+   "n_keys": 3,
+   "referenced_by": [
+    "scanner_common.py"
+   ]
+  },
+  "markov_transitions.json": {
+   "cat": "json",
+   "size": 1517777,
+   "type": "dict",
+   "top_keys": [
+    "transitions",
+    "calibration_predictions"
+   ],
+   "n_keys": 2,
+   "referenced_by": [
+    "recover_direction_state.py",
+    "scanner_common.py"
+   ]
+  },
+  "monthly_ledger.jsonl": {
+   "cat": "log_jsonl",
+   "size": 8563,
+   "lines": 5,
+   "first": "keys=period_start,period_end,days_covered,coverage,generated_at,schema_version,subsystems",
+   "last": "keys=period_start,period_end,days_covered,coverage,generated_at,schema_version,subsystems",
+   "referenced_by": [
+    "system_ledger.py"
+   ]
+  },
+  "observatory_data/raw/GBPUSD_15m.jsonl": {
+   "cat": "log_jsonl",
+   "size": 19403894,
+   "lines": 173356,
+   "first": "datetime=2020-01-30 12:15:00",
+   "last": "datetime=2026-10-04 10:30:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1h.jsonl": {
+   "cat": "log_jsonl",
+   "size": 4869593,
+   "lines": 43506,
+   "first": "datetime=2020-01-30 12:00:00",
+   "last": "datetime=2026-10-04 09:00:00",
+   "referenced_by": [
+    "observatory/auditg.py"
+   ]
+  },
+  "observatory_data/raw/GBPUSD_1m_2024-10.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3346013,
+   "lines": 29878,
+   "first": "datetime=2024-10-03 00:00:00",
+   "last": "datetime=2024-10-31 23:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2024-11.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3354043,
+   "lines": 29947,
+   "first": "datetime=2024-11-01 00:00:00",
+   "last": "datetime=2024-11-29 21:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2024-12.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3250521,
+   "lines": 29025,
+   "first": "datetime=2024-12-01 22:05:00",
+   "last": "datetime=2024-12-31 12:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-01.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3472591,
+   "lines": 31015,
+   "first": "datetime=2025-01-01 18:09:00",
+   "last": "datetime=2025-01-31 21:58:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-02.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3160567,
+   "lines": 28225,
+   "first": "datetime=2025-02-02 22:00:00",
+   "last": "datetime=2025-02-28 21:58:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-03.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3280144,
+   "lines": 29287,
+   "first": "datetime=2025-03-02 22:00:00",
+   "last": "datetime=2025-03-31 23:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-04.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3488293,
+   "lines": 31146,
+   "first": "datetime=2025-04-01 00:00:00",
+   "last": "datetime=2025-04-30 23:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-05.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3479913,
+   "lines": 31071,
+   "first": "datetime=2025-05-01 00:00:00",
+   "last": "datetime=2025-05-30 21:29:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-06.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3302035,
+   "lines": 29483,
+   "first": "datetime=2025-06-01 23:00:00",
+   "last": "datetime=2025-06-30 23:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-07.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3662315,
+   "lines": 32700,
+   "first": "datetime=2025-07-01 00:00:00",
+   "last": "datetime=2025-07-31 23:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-08.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3334430,
+   "lines": 29772,
+   "first": "datetime=2025-08-01 00:00:00",
+   "last": "datetime=2025-08-31 23:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-09.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3509455,
+   "lines": 31335,
+   "first": "datetime=2025-09-01 00:00:00",
+   "last": "datetime=2025-09-30 23:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-10.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3648483,
+   "lines": 32577,
+   "first": "datetime=2025-10-01 00:00:00",
+   "last": "datetime=2025-10-31 21:42:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-11.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3187991,
+   "lines": 28490,
+   "first": "datetime=2025-11-02 22:15:00",
+   "last": "datetime=2025-11-30 23:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2025-12.jsonl": {
+   "cat": "log_jsonl",
+   "size": 3459214,
+   "lines": 31014,
+   "first": "datetime=2025-12-01 00:00:00",
+   "last": "datetime=2025-12-31 12:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2026-01.jsonl": {
+   "cat": "log_jsonl",
+   "size": 4567821,
+   "lines": 40958,
+   "first": "datetime=2026-01-01 13:00:00",
+   "last": "datetime=2026-01-31 23:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2026-02.jsonl": {
+   "cat": "log_jsonl",
+   "size": 4338186,
+   "lines": 38891,
+   "first": "datetime=2026-02-01 00:00:00",
+   "last": "datetime=2026-02-28 23:59:00",
+   "referenced_by": [
+    "data1m.py",
+    "observatory/data1m.py",
+    "observatory/fetch.py"
+   ]
+  },
+  "observatory_data/raw/GBPUSD_1m_2026-03.jsonl": {
+   "cat": "log_jsonl",
+   "size": 4975348,
+   "lines": 44606,
+   "first": "datetime=2026-03-01 00:00:00",
+   "last": "datetime=2026-03-31 23:59:00",
+   "referenced_by": [
+    "data1m.py",
+    "observatory/data1m.py",
+    "observatory/fetch.py"
+   ]
+  },
+  "observatory_data/raw/GBPUSD_1m_2026-04.jsonl": {
+   "cat": "log_jsonl",
+   "size": 4818036,
+   "lines": 43192,
+   "first": "datetime=2026-04-01 00:00:00",
+   "last": "datetime=2026-04-30 23:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2026-05.jsonl": {
+   "cat": "log_jsonl",
+   "size": 4979732,
+   "lines": 44640,
+   "first": "datetime=2026-05-01 00:00:00",
+   "last": "datetime=2026-05-31 23:59:00",
+   "referenced_by": []
+  },
+  "observatory_data/raw/GBPUSD_1m_2026-06.jsonl": {
+   "cat": "log_jsonl",
+   "size": 2730979,
+   "lines": 24480,
+   "first": "datetime=2026-06-01 00:00:00",
+   "last": "datetime=2026-06-17 23:59:00",
+   "referenced_by": [
+    "observatory/fetch.py"
+   ]
+  },
+  "observatory_data/raw/GBPUSD_5m.jsonl": {
+   "cat": "log_jsonl",
+   "size": 57187687,
+   "lines": 510939,
+   "first": "datetime=2020-03-18 15:05:00",
+   "last": "datetime=2026-10-11 22:50:00",
+   "referenced_by": [
+    "data1m.py",
+    "observatory/data1m.py",
+    "observatory/fetch.py"
+   ]
+  },
+  "observatory_data/raw/fetch_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 5929,
+   "lines": 7,
+   "first": "keys=started_utc,start,end,timeframes,budget_credits,estimated_credits,estimated_total,dry_run",
+   "last": "keys=started_utc,start,end,timeframes,budget_credits,estimated_credits,estimated_total,dry_run",
+   "referenced_by": [
+    "observatory/fetch.py"
+   ]
+  },
+  "ohlc_15m_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 779383,
+   "lines": 7114,
+   "first": "datetime=2026-09-01T16:30:00+00:00",
+   "last": "datetime=2026-12-17T10:45:00+00:00",
+   "referenced_by": [
+    "comms/bus_runner.py",
+    "comms/chat.py",
+    "comms/chat_records.py",
+    "comms/stress_chat.py",
+    "comms/stress_hard.py",
+    "comms/test_bus_runner.py",
+    "comms/test_chat.py",
+    "comms/test_idea.py",
+    "market_awareness/audit_research_dataset.py",
+    "research_dataset.py"
+   ]
+  },
+  "ohlc_1h_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 1082622,
+   "lines": 9881,
+   "first": "datetime=2026-08-28T07:00:00+00:00",
+   "last": "datetime=2026-12-17T10:00:00+00:00",
+   "referenced_by": [
+    "comms/bus_runner.py",
+    "comms/chat.py",
+    "comms/chat_records.py",
+    "comms/test_bus_runner.py",
+    "comms/test_chat.py",
+    "comms/test_converse.py",
+    "market_awareness/audit_research_dataset.py",
+    "research_dataset.py",
+    "scanner_live.py",
+    "test_bias_window.py"
+   ]
+  },
+  "ohlc_5m_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 1749072,
+   "lines": 15962,
+   "first": "datetime=2026-09-01T22:40:00+00:00",
+   "last": "datetime=2026-12-17T11:00:00+00:00",
+   "referenced_by": [
+    "comms/battery_regression.py",
+    "comms/bus_runner.py",
+    "comms/chat.py",
+    "comms/chat_records.py",
+    "comms/stress_chat.py",
+    "comms/stress_hard.py",
+    "comms/test_bus_quiet.py",
+    "comms/test_bus_runner.py",
+    "comms/test_chat.py",
+    "comms/test_converse.py"
+   ]
+  },
+  "quarantine/markov_transitions_contaminated_20260929T065917Z.json": {
+   "cat": "json",
+   "size": 1517576,
+   "type": "dict",
+   "top_keys": [
+    "transitions",
+    "calibration_predictions"
+   ],
+   "n_keys": 2,
+   "referenced_by": []
+  },
+  "quarantine/markov_transitions_contaminated_20260929T083322Z.json": {
+   "cat": "json",
+   "size": 1517522,
+   "type": "dict",
+   "top_keys": [
+    "transitions",
+    "calibration_predictions"
+   ],
+   "n_keys": 2,
+   "referenced_by": []
+  },
+  "quarantine/state_contaminated_20260929T065917Z.json": {
+   "cat": "json",
+   "size": 5806,
+   "type": "dict",
+   "top_keys": [
+    "replaced_values"
+   ],
+   "n_keys": 1,
+   "referenced_by": []
+  },
+  "quarantine/state_contaminated_20260929T083322Z.json": {
+   "cat": "json",
+   "size": 3224,
+   "type": "dict",
+   "top_keys": [
+    "replaced_values"
+   ],
+   "n_keys": 1,
+   "referenced_by": []
+  },
+  "quarantine_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 2351,
+   "lines": 2,
+   "first": "keys=logged_at,action,quarantine_start,reason,restored_from_commit,restored_commit_time,keys_replaced,markov",
+   "last": "keys=logged_at,action,quarantine_start,reason,restored_from_commit,restored_commit_time,keys_replaced,markov",
+   "referenced_by": [
+    "recover_direction_state.py"
+   ]
+  },
+  "rejected_live_queue.jsonl": {
+   "cat": "log_jsonl",
+   "size": 0,
+   "lines": 0,
+   "first": null,
+   "last": null,
+   "referenced_by": [
+    "min_scanner.py",
+    "scanner_live.py"
+   ]
+  },
+  "requirements.txt": {
+   "cat": "doc",
+   "size": 38,
+   "referenced_by": []
+  },
+  "router/keep.txt": {
+   "cat": "doc",
+   "size": 2,
+   "referenced_by": []
+  },
+  "scan_index_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 461847,
+   "lines": 6997,
+   "first": "keys=scan_id,scanned_at",
+   "last": "keys=scan_id,scanned_at",
+   "referenced_by": [
+    "research_dataset.py",
+    "scanner_common.py"
+   ]
+  },
+  "scan_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 461448,
+   "lines": 9048,
+   "first": "keys=scanned_at",
+   "last": "keys=scanned_at",
+   "referenced_by": [
+    "comms/chat_records.py",
+    "comms/test_chat.py",
+    "scanner_live.py",
+    "system_ledger.py"
+   ]
+  },
+  "shadow_state.json": {
+   "cat": "json",
+   "size": 184908,
+   "type": "dict",
+   "top_keys": [
+    "pending",
+    "last_leg",
+    "methodology_version",
+    "last_processed_candle",
+    "logged_trade_ids",
+    "drained_leg_ids",
+    "seen_legs",
+    "_persisted_at",
+    "rejected_live_last_price"
+   ],
+   "n_keys": 9,
+   "referenced_by": [
+    "scanner_common.py"
+   ]
+  },
+  "shadow_stats.json": {
+   "cat": "json",
+   "size": 2317,
+   "type": "dict",
+   "top_keys": [
+    "_methodology_version",
+    "EXP1_STRUCTURE",
+    "EXP2_FIB",
+    "EXP3_POI",
+    "EXP4_LIQUIDITY",
+    "EXP5_ABLATION",
+    "EXP6_ALT_BIAS",
+    "EXP7_TIER_ATR",
+    "EXPE_REJECTED_LIVE",
+    "EXP8_CISD",
+    "EXP4_POLICY_LAB",
+    "EXP3_SR"
+   ],
+   "n_keys": 13,
+   "referenced_by": [
+    "scanner_common.py"
+   ]
+  },
+  "shadow_stats.json.bak": {
+   "cat": "json",
+   "size": 1578,
+   "type": "dict",
+   "top_keys": [
+    "_methodology_version",
+    "EXP1_STRUCTURE",
+    "EXP2_FIB",
+    "EXP3_POI",
+    "EXP4_LIQUIDITY",
+    "EXP5_ABLATION",
+    "EXP6_ALT_BIAS",
+    "EXP7_TIER_ATR",
+    "EXPE_REJECTED_LIVE"
+   ],
+   "n_keys": 9,
+   "referenced_by": []
+  },
+  "shadow_stats.json.pre_logged_repair.bak": {
+   "cat": "other",
+   "size": 1534,
+   "referenced_by": []
+  },
+  "shadow_trade_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 17655369,
+   "lines": 15123,
+   "first": "keys=resolved_at,experiment,variant,tier_number,atr_pips,direction,opened_at,bars_open",
+   "last": "keys=trade_id,methodology_version,resolved_at,experiment,variant,tier_number,atr_pips,target_r",
+   "referenced_by": [
+    "comms/chat_records.py",
+    "comms/test_chat.py",
+    "edge_finder.py",
+    "ingest.py",
+    "regression_sweep.py",
+    "scanner_common.py",
+    "shadow_investigation.py",
+    "system_ledger.py"
+   ]
+  },
+  "shadow_trade_log.jsonl.bak": {
+   "cat": "other",
+   "size": 809863,
+   "referenced_by": []
+  },
+  "signal_event_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 71338,
+   "lines": 17,
+   "first": "keys=event_id,status,fired_at,scan_id,entry_candle_ts,pair,tier_label,direction",
+   "last": "keys=event_id,status,fired_at,scan_id,entry_candle_ts,pair,tier_label,direction",
+   "referenced_by": [
+    "comms/bus_adapters.py",
+    "comms/bus_contract.py",
+    "comms/bus_runner.py",
+    "comms/chat_records.py",
+    "comms/stress_chat.py",
+    "comms/test_bus_signals.py",
+    "comms/test_chat.py",
+    "scanner_live.py",
+    "signal_outcomes.py"
+   ]
+  },
+  "sr_levels_state.json": {
+   "cat": "json",
+   "size": 26652,
+   "type": "dict",
+   "top_keys": [
+    "levels",
+    "next_id",
+    "methodology_version"
+   ],
+   "n_keys": 3,
+   "referenced_by": [
+    "min_scanner.py"
+   ]
+  },
+  "state.json": {
+   "cat": "json",
+   "size": 14472,
+   "type": "dict",
+   "top_keys": [
+    "status",
+    "scan_id",
+    "market_data_timestamp",
+    "code_version",
+    "ohlc_history_last_ts_5min",
+    "ohlc_history_last_ts_15min",
+    "ohlc_history_last_ts_1h",
+    "momentum_state",
+    "macro_atr_1h",
+    "macro_bias_confirmed",
+    "macro_bias_stale",
+    "macro_leg_direction"
+   ],
+   "n_keys": 92,
+   "referenced_by": [
+    "btc_bot/data/turtle_btc.py",
+    "btc_bot/turtle_btc.py",
+    "comms/bus_adapters.py",
+    "comms/bus_runner.py",
+    "comms/chat_records.py",
+    "comms/comms_inspector.py",
+    "comms/inspector.py",
+    "comms/state_history.py",
+    "comms/test_bus_investigate.py",
+    "comms/test_bus_runner.py"
+   ]
+  },
+  "state_history_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 11793352,
+   "lines": 4904,
+   "first": "ts=2026-10-15T14:40:15.404777+00:00",
+   "last": "ts=2026-12-17T11:09:39.952313+00:00",
+   "referenced_by": [
+    "comms/audit_real_1h_flip.py",
+    "comms/bus_runner.py",
+    "comms/state_history.py",
+    "comms/stress_hard.py",
+    "comms/test_case_reconstruct.py",
+    "comms/test_idea.py",
+    "comms/test_state_history.py",
+    "comms/test_stress_fixes.py"
+   ]
+  },
+  "stats.json": {
+   "cat": "json",
+   "size": 6094,
+   "type": "dict",
+   "top_keys": [
+    "total_scans",
+    "consolidation_skip",
+    "atr_invalid",
+    "signals_very_low_atr",
+    "signals_low_atr",
+    "regime_shift_skip",
+    "session_skip",
+    "no_leg_owner",
+    "tier1_signals",
+    "tier2_signals",
+    "tier3_signals",
+    "ownership_upgrades"
+   ],
+   "n_keys": 42,
+   "referenced_by": [
+    "comms/fast_gate.py",
+    "comms/test_fast_gate.py",
+    "scanner_common.py"
+   ]
+  },
+  "structure_digest_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 4166066,
+   "lines": 6083,
+   "first": "keys=structure,location,liquidity,scan_id,scanned_at",
+   "last": "keys=structure,location,liquidity,regime,scan_id,scanned_at",
+   "referenced_by": [
+    "comms/audit_real_1h_flip.py",
+    "comms/battery.py",
+    "comms/battery_regression.py",
+    "comms/bus_runner.py",
+    "comms/stress_hard.py",
+    "comms/test_converse.py",
+    "comms/test_idea.py",
+    "research_dataset.py",
+    "scanner_common.py"
+   ]
+  },
+  "thesis_context_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 5656528,
+   "lines": 6004,
+   "first": "keys=scan_id,scanned_at,phase,break_count,transition_cause,trend_health,failure_risk,confidence",
+   "last": "keys=scan_id,scanned_at,phase,break_count,transition_cause,trend_health,failure_risk,confidence",
+   "referenced_by": [
+    "comms/audit_real_1h_flip.py",
+    "comms/battery.py",
+    "comms/battery_regression.py",
+    "comms/bus_runner.py",
+    "comms/stress_hard.py",
+    "comms/test_converse.py",
+    "comms/test_idea.py",
+    "research_dataset.py",
+    "scanner_common.py"
+   ]
+  },
+  "user_ledger.jsonl": {
+   "cat": "log_jsonl",
+   "size": 517537,
+   "lines": 452,
+   "first": "ts=2026-10-14T10:20:22.589112+00:00",
+   "last": "ts=2026-12-17T08:44:38.307382+00:00",
+   "referenced_by": [
+    "comms/blind_eval.py",
+    "comms/bus_adapters.py",
+    "comms/bus_runner.py",
+    "comms/test_blind_eval.py",
+    "comms/test_bus_investigate.py",
+    "comms/test_bus_know.py",
+    "comms/test_bus_questions.py",
+    "comms/test_case_reconstruct.py",
+    "comms/user_catalog.py"
+   ]
+  },
+  "weekly_ledger.jsonl": {
+   "cat": "log_jsonl",
+   "size": 28543,
+   "lines": 17,
+   "first": "keys=period_start,period_end,days_covered,coverage,generated_at,schema_version,subsystems",
+   "last": "keys=period_start,period_end,days_covered,coverage,generated_at,schema_version,subsystems",
+   "referenced_by": [
+    "system_ledger.py"
+   ]
+  },
+  "yen_fix_bot/config.json": {
+   "cat": "json",
+   "size": 538,
+   "type": "dict",
+   "top_keys": [
+    "symbol",
+    "entry_utc",
+    "exit_utc",
+    "stop_pct",
+    "cost_pips",
+    "accounts",
+    "skip_flagged_days",
+    "backfill_days",
+    "display_tz"
+   ],
+   "n_keys": 9,
+   "referenced_by": [
+    "yen_fix_bot/yen_fix_bot.py"
+   ]
+  },
+  "yen_fix_bot/journal/journal.md": {
+   "cat": "doc",
+   "size": 2001,
+   "referenced_by": [
+    "yen_fix_bot/yen_fix_bot.py"
+   ]
+  },
+  "yen_fix_bot/journal/trades.csv": {
+   "cat": "csv",
+   "size": 666,
+   "referenced_by": [
+    "yen_fix_bot/yen_fix_bot.py"
+   ]
+  },
+  "yen_fix_bot/requirements.txt": {
+   "cat": "doc",
+   "size": 9,
+   "referenced_by": []
+  },
+  "yen_fix_bot/upcoming_calendar.md": {
+   "cat": "doc",
+   "size": 2161,
+   "referenced_by": [
+    "yen_fix_bot/yen_fix_bot.py"
+   ]
+  },
+  "zone_log.jsonl": {
+   "cat": "log_jsonl",
+   "size": 120604,
+   "lines": 391,
+   "first": "keys=zone_type,direction,timeframe,high,low,formation_time,mitigated,identity_key",
+   "last": "keys=zone_type,direction,timeframe,high,low,formation_time,mitigated,identity_key",
+   "referenced_by": [
+    "comms/audit_real_1h_flip.py",
+    "comms/battery_regression.py",
+    "comms/bus_runner.py",
+    "comms/stress_hard.py",
+    "comms/test_converse.py",
+    "comms/test_idea.py",
+    "research_dataset.py"
+   ]
+  }
+ }
+}

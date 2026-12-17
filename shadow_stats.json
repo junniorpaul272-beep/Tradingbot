@@ -2,11 +2,11 @@
   "_methodology_version": 2,
   "EXP1_STRUCTURE": {
     "logged": 618,
-    "resolved": 591,
-    "wins": 309,
-    "losses": 282,
-    "timed_out": 473,
-    "sum_r": 37.942398217468316,
+    "resolved": 596,
+    "wins": 311,
+    "losses": 285,
+    "timed_out": 478,
+    "sum_r": 37.6111436864315,
     "hit_1r": 85,
     "hit_2r": 23,
     "hit_3r": 8
@@ -45,12 +45,12 @@
     "hit_3r": 0
   },
   "EXP5_ABLATION": {
-    "logged": 1180,
-    "resolved": 1053,
-    "wins": 509,
-    "losses": 544,
-    "timed_out": 814,
-    "sum_r": 24.24934539085493,
+    "logged": 1181,
+    "resolved": 1058,
+    "wins": 511,
+    "losses": 547,
+    "timed_out": 819,
+    "sum_r": 23.91809085981811,
     "hit_1r": 177,
     "hit_2r": 48,
     "hit_3r": 16
@@ -68,35 +68,35 @@
   },
   "EXP7_TIER_ATR": {
     "logged": 250,
-    "resolved": 207,
-    "wins": 105,
+    "resolved": 209,
+    "wins": 107,
     "losses": 102,
-    "timed_out": 146,
-    "sum_r": 14.805588804887082,
-    "hit_1r": 45,
+    "timed_out": 148,
+    "sum_r": 15.273993147079786,
+    "hit_1r": 46,
     "hit_2r": 14,
     "hit_3r": 4
   },
   "EXPE_REJECTED_LIVE": {
-    "logged": 1220,
-    "resolved": 1196,
-    "wins": 469,
+    "logged": 1221,
+    "resolved": 1197,
+    "wins": 470,
     "losses": 727,
-    "timed_out": 133,
-    "sum_r": 396.2660404763005,
+    "timed_out": 134,
+    "sum_r": 396.3670978797176,
     "hit_1r": 801,
     "hit_2r": 664,
     "hit_3r": 577
   },
   "EXP8_CISD": {
     "logged": 306,
-    "resolved": 303,
-    "wins": 79,
+    "resolved": 306,
+    "wins": 82,
     "losses": 224,
-    "timed_out": 54,
-    "sum_r": -58.516128647926045,
-    "hit_1r": 132,
-    "hit_2r": 75,
+    "timed_out": 57,
+    "sum_r": -56.8709673576036,
+    "hit_1r": 135,
+    "hit_2r": 78,
     "hit_3r": 39
   },
   "EXP4_POLICY_LAB": {
@@ -121,5 +121,5 @@
     "hit_2r": 21,
     "hit_3r": 12
   },
-  "_persisted_at": "2026-12-16T15:57:22.472973+00:00"
+  "_persisted_at": "2026-12-17T07:02:33.424697+00:00"
 }

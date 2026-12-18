@@ -4,8 +4,8 @@
     "methodology_version": 1,
     "leg_id": "BULLISH|1.28171|1.27167",
     "opened_at": "2026-12-18T07:05:36.138123+00:00",
-    "bars_open": 12,
-    "last_processed_candle": "2026-12-18T07:55:00+00:00",
+    "bars_open": 13,
+    "last_processed_candle": "2026-12-18T08:00:00+00:00",
     "macro_bias": "BULLISH",
     "phase": "expansion",
     "watch_codes": [
@@ -20,8 +20,12 @@
       "Order block already mitigated",
       "Low-ATR warning \u2014 4.3p, below the 6p floor"
     ],
-    "materialized_codes": [],
-    "materialized_at_bar": {},
+    "materialized_codes": [
+      "PULLBACK_TO_FIB_POCKET"
+    ],
+    "materialized_at_bar": {
+      "PULLBACK_TO_FIB_POCKET": 13
+    },
     "fate": null,
     "leg_fate": null,
     "resolved_at": null,
@@ -36,5 +40,5 @@
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-18T08:03:41.456001+00:00"
+  "_persisted_at": "2026-12-18T08:08:36.492768+00:00"
 }

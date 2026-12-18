@@ -1,11 +1,11 @@
 {
   "open": {
-    "id": "fa20c9aa5216",
+    "id": "7aad2f37b821",
     "methodology_version": 1,
-    "leg_id": "BULLISH|1.28034|1.27167",
-    "opened_at": "2026-12-18T07:00:44.953242+00:00",
+    "leg_id": "BULLISH|1.28171|1.27167",
+    "opened_at": "2026-12-18T07:05:36.138123+00:00",
     "bars_open": 0,
-    "last_processed_candle": "2026-12-18T06:50:00+00:00",
+    "last_processed_candle": "2026-12-18T06:55:00+00:00",
     "macro_bias": "BULLISH",
     "phase": "expansion",
     "watch_codes": [
@@ -18,7 +18,7 @@
       "HTF bias: BULLISH",
       "Fresh 15M BOS aligned with bias",
       "Order block already mitigated",
-      "Low-ATR warning \u2014 4.4p, below the 6p floor"
+      "Low-ATR warning \u2014 4.3p, below the 6p floor"
     ],
     "materialized_codes": [],
     "materialized_at_bar": {},
@@ -27,14 +27,14 @@
     "resolved_at": null,
     "tags": {
       "phase": "expansion",
-      "atr_5m_pips": 4.408666474501725,
+      "atr_5m_pips": 4.260842940965051,
       "break_count": 1,
-      "campaign_continuation_count": 1,
+      "campaign_continuation_count": 2,
       "num_watch_codes": 1,
       "num_caution_codes": 1,
       "very_low_atr_warning": false
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-18T07:00:47.835843+00:00"
+  "_persisted_at": "2026-12-18T07:05:39.171002+00:00"
 }

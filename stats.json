@@ -1,5 +1,5 @@
 {
-  "total_scans": 13143,
+  "total_scans": 13144,
   "consolidation_skip": 699,
   "atr_invalid": 0,
   "signals_very_low_atr": 4,
@@ -16,7 +16,7 @@
   "wins": 4,
   "losses": 8,
   "first_scan": "2026-07-01",
-  "last_scan": "2026-12-18 15:10",
+  "last_scan": "2026-12-18 15:15",
   "last_update_id": 628997712,
   "result_logged_for_signal": "2026-09-28 10:35 UTC",
   "last_closed_trade": {
@@ -237,7 +237,7 @@
     "4-5p": 2749,
     "5-6p": 1323,
     "6-7p": 530,
-    "7-8p": 271,
+    "7-8p": 272,
     "8-9p": 97,
     "9-10p": 54,
     "10p+": 13

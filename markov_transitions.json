@@ -10,7 +10,7 @@
       "CONSOLIDATION": 497,
       "BEARISH_STALE": 1,
       "BULLISH_STALE": 3,
-      "BEARISH_FRESH": 11,
+      "BEARISH_FRESH": 12,
       "BULLISH_FRESH": 1
     },
     "BEARISH_STALE": {
@@ -32,36 +32,6 @@
     }
   },
   "calibration_predictions": [
-    {
-      "stated_prob": 0.0013,
-      "predicted_state": "BULLISH_FRESH",
-      "actual_happened": false,
-      "from_state": "BEARISH_FRESH"
-    },
-    {
-      "stated_prob": 0.0003,
-      "predicted_state": "BULLISH_STALE",
-      "actual_happened": false,
-      "from_state": "BEARISH_FRESH"
-    },
-    {
-      "stated_prob": 0.9937,
-      "predicted_state": "BEARISH_FRESH",
-      "actual_happened": true,
-      "from_state": "BEARISH_FRESH"
-    },
-    {
-      "stated_prob": 0.0016,
-      "predicted_state": "BEARISH_STALE",
-      "actual_happened": false,
-      "from_state": "BEARISH_FRESH"
-    },
-    {
-      "stated_prob": 0.0031,
-      "predicted_state": "CONSOLIDATION",
-      "actual_happened": false,
-      "from_state": "BEARISH_FRESH"
-    },
     {
       "stated_prob": 0.0013,
       "predicted_state": "BULLISH_FRESH",
@@ -60030,6 +60000,36 @@
       "stated_prob": 0.9613,
       "predicted_state": "CONSOLIDATION",
       "actual_happened": true,
+      "from_state": "CONSOLIDATION"
+    },
+    {
+      "stated_prob": 0.0039,
+      "predicted_state": "BULLISH_FRESH",
+      "actual_happened": false,
+      "from_state": "CONSOLIDATION"
+    },
+    {
+      "stated_prob": 0.0077,
+      "predicted_state": "BULLISH_STALE",
+      "actual_happened": false,
+      "from_state": "CONSOLIDATION"
+    },
+    {
+      "stated_prob": 0.0232,
+      "predicted_state": "BEARISH_FRESH",
+      "actual_happened": true,
+      "from_state": "CONSOLIDATION"
+    },
+    {
+      "stated_prob": 0.0039,
+      "predicted_state": "BEARISH_STALE",
+      "actual_happened": false,
+      "from_state": "CONSOLIDATION"
+    },
+    {
+      "stated_prob": 0.9614,
+      "predicted_state": "CONSOLIDATION",
+      "actual_happened": false,
       "from_state": "CONSOLIDATION"
     }
   ]

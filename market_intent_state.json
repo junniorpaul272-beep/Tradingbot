@@ -1,11 +1,11 @@
 {
   "open": {
-    "id": "e15b6a0d6420",
+    "id": "36b3d13b2273",
     "methodology_version": 1,
     "leg_id": "BULLISH|1.28176|1.27418",
-    "opened_at": "2026-12-22T15:39:37.217897+00:00",
+    "opened_at": "2026-12-22T15:44:39.602498+00:00",
     "bars_open": 0,
-    "last_processed_candle": "2026-12-22T15:30:00+00:00",
+    "last_processed_candle": "2026-12-22T15:35:00+00:00",
     "macro_bias": "BULLISH",
     "phase": "exhaustion",
     "watch_codes": [
@@ -24,7 +24,7 @@
       "Order block confirmed, unmitigated",
       "1H volatility expanding",
       "Bias marked stale \u2014 founding leg already invalidated",
-      "Low-ATR warning \u2014 4.6p, below the 6p floor"
+      "Low-ATR warning \u2014 4.9p, below the 6p floor"
     ],
     "materialized_codes": [],
     "materialized_at_bar": {},
@@ -33,7 +33,7 @@
     "resolved_at": null,
     "tags": {
       "phase": "exhaustion",
-      "atr_5m_pips": 4.645668578386021,
+      "atr_5m_pips": 4.946245116156766,
       "break_count": null,
       "campaign_continuation_count": 73,
       "num_watch_codes": 4,
@@ -42,5 +42,5 @@
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-22T15:39:39.857566+00:00"
+  "_persisted_at": "2026-12-22T15:44:42.735208+00:00"
 }

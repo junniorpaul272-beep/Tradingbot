@@ -4,8 +4,8 @@
     "methodology_version": 3,
     "leg_id": "BEARISH|1.28176|1.27418",
     "opened_at": "2026-12-22T07:07:27.765315+00:00",
-    "bars_open": 56,
-    "last_processed_candle": "2026-12-22T11:35:00+00:00",
+    "bars_open": 57,
+    "last_processed_candle": "2026-12-22T11:40:00+00:00",
     "fate": null,
     "resolved_at": null,
     "formation_state": {
@@ -61,9 +61,14 @@
         "bar": 36,
         "kind": "choch",
         "detail": "15M CHoCH confirmed"
+      },
+      {
+        "bar": 57,
+        "kind": "break",
+        "detail": "New 15M break \u2014 count now 2"
       }
     ],
-    "_tl_last_break_count": 1,
+    "_tl_last_break_count": 2,
     "_tl_choch_active": true,
     "_tl_last_phase": "expansion"
   },
@@ -80,5 +85,5 @@
     "BEARISH|1.32246|1.31970"
   ],
   "methodology_version": 3,
-  "_persisted_at": "2026-12-22T11:47:27.463292+00:00"
+  "_persisted_at": "2026-12-22T11:52:27.147518+00:00"
 }

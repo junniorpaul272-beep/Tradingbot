@@ -1,45 +1,43 @@
 {
   "open": {
-    "id": "4e8191a5a4c8",
+    "id": "c2f88464bed4",
     "methodology_version": 1,
-    "leg_id": "BEARISH|1.28176|1.27418",
-    "opened_at": "2026-12-22T07:05:40.412810+00:00",
-    "bars_open": 70,
-    "last_processed_candle": "2026-12-22T12:45:00+00:00",
-    "macro_bias": "BEARISH",
-    "phase": "expansion",
+    "leg_id": "BULLISH|1.28176|1.27418",
+    "opened_at": "2026-12-22T14:02:36.547036+00:00",
+    "bars_open": 0,
+    "last_processed_candle": "2026-12-22T13:55:00+00:00",
+    "macro_bias": "BULLISH",
+    "phase": "exhaustion",
     "watch_codes": [
-      "PULLBACK_TO_FIB_POCKET"
+      "PULLBACK_TO_OB",
+      "PULLBACK_TO_FIB_POCKET",
+      "SWEEP_AND_RECLAIM"
     ],
     "caution_codes": [
-      "UNSWEPT_CHOCH",
-      "ATR_INCOMPATIBLE"
+      "AGING_CAMPAIGN"
     ],
     "reasons": [
-      "HTF bias: BEARISH",
+      "HTF bias: BULLISH",
       "Fresh 15M BOS aligned with bias",
-      "15M CHoCH confirming direction",
-      "Very-low-ATR warning \u2014 4.0p, below the 4p floor"
+      "Order block confirmed, unmitigated",
+      "1H volatility expanding",
+      "Bias marked stale \u2014 founding leg already invalidated"
     ],
-    "materialized_codes": [
-      "PULLBACK_TO_FIB_POCKET"
-    ],
-    "materialized_at_bar": {
-      "PULLBACK_TO_FIB_POCKET": 16
-    },
+    "materialized_codes": [],
+    "materialized_at_bar": {},
     "fate": null,
     "leg_fate": null,
     "resolved_at": null,
     "tags": {
-      "phase": "expansion",
-      "atr_5m_pips": 3.9815900251313248,
-      "break_count": 2,
-      "campaign_continuation_count": 2,
-      "num_watch_codes": 1,
-      "num_caution_codes": 2,
-      "very_low_atr_warning": true
+      "phase": "exhaustion",
+      "atr_5m_pips": 7.16333862050954,
+      "break_count": null,
+      "campaign_continuation_count": 73,
+      "num_watch_codes": 3,
+      "num_caution_codes": 1,
+      "very_low_atr_warning": false
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-22T12:56:05.820133+00:00"
+  "_persisted_at": "2026-12-22T14:02:40.702245+00:00"
 }

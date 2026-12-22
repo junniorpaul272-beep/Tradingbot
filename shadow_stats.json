@@ -67,7 +67,7 @@
     "hit_3r": 0
   },
   "EXP7_TIER_ATR": {
-    "logged": 262,
+    "logged": 263,
     "resolved": 221,
     "wins": 108,
     "losses": 113,
@@ -100,7 +100,7 @@
     "hit_3r": 40
   },
   "EXP4_POLICY_LAB": {
-    "logged": 70,
+    "logged": 72,
     "resolved": 70,
     "wins": 23,
     "losses": 47,
@@ -121,5 +121,5 @@
     "hit_2r": 23,
     "hit_3r": 13
   },
-  "_persisted_at": "2026-12-22T14:12:26.038574+00:00"
+  "_persisted_at": "2026-12-22T14:17:27.392993+00:00"
 }

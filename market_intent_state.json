@@ -1,9 +1,9 @@
 {
   "open": {
-    "id": "136ac2c19611",
+    "id": "1a33d2989ab9",
     "methodology_version": 1,
     "leg_id": "BULLISH|1.28176|1.27418",
-    "opened_at": "2026-12-22T14:07:38.550716+00:00",
+    "opened_at": "2026-12-22T14:08:42.746003+00:00",
     "bars_open": 0,
     "last_processed_candle": "2026-12-22T14:00:00+00:00",
     "macro_bias": "BULLISH",
@@ -39,5 +39,5 @@
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-22T14:07:41.376464+00:00"
+  "_persisted_at": "2026-12-22T14:08:46.091657+00:00"
 }

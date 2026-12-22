@@ -1,11 +1,11 @@
 {
   "open": {
-    "id": "085b7234b918",
+    "id": "aeb03dec9ad2",
     "methodology_version": 1,
     "leg_id": "BULLISH|1.28176|1.27418",
-    "opened_at": "2026-12-22T14:13:48.871277+00:00",
+    "opened_at": "2026-12-22T14:18:39.292278+00:00",
     "bars_open": 0,
-    "last_processed_candle": "2026-12-22T14:05:00+00:00",
+    "last_processed_candle": "2026-12-22T14:10:00+00:00",
     "macro_bias": "BULLISH",
     "phase": "exhaustion",
     "watch_codes": [
@@ -30,7 +30,7 @@
     "resolved_at": null,
     "tags": {
       "phase": "exhaustion",
-      "atr_5m_pips": 6.69512964567253,
+      "atr_5m_pips": 6.282447100218126,
       "break_count": null,
       "campaign_continuation_count": 73,
       "num_watch_codes": 3,
@@ -39,5 +39,5 @@
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-22T14:13:51.630145+00:00"
+  "_persisted_at": "2026-12-22T14:18:42.289466+00:00"
 }

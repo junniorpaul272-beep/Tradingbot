@@ -1,11 +1,11 @@
 {
   "open": {
-    "id": "aeb03dec9ad2",
+    "id": "564175bb4e7f",
     "methodology_version": 1,
     "leg_id": "BULLISH|1.28176|1.27418",
-    "opened_at": "2026-12-22T14:18:39.292278+00:00",
+    "opened_at": "2026-12-22T14:23:40.043146+00:00",
     "bars_open": 0,
-    "last_processed_candle": "2026-12-22T14:10:00+00:00",
+    "last_processed_candle": "2026-12-22T14:15:00+00:00",
     "macro_bias": "BULLISH",
     "phase": "exhaustion",
     "watch_codes": [
@@ -14,14 +14,16 @@
       "SWEEP_AND_RECLAIM"
     ],
     "caution_codes": [
-      "AGING_CAMPAIGN"
+      "AGING_CAMPAIGN",
+      "ATR_INCOMPATIBLE"
     ],
     "reasons": [
       "HTF bias: BULLISH",
       "Fresh 15M BOS aligned with bias",
       "Order block confirmed, unmitigated",
       "1H volatility expanding",
-      "Bias marked stale \u2014 founding leg already invalidated"
+      "Bias marked stale \u2014 founding leg already invalidated",
+      "Low-ATR warning \u2014 6.0p, below the 6p floor"
     ],
     "materialized_codes": [],
     "materialized_at_bar": {},
@@ -30,14 +32,14 @@
     "resolved_at": null,
     "tags": {
       "phase": "exhaustion",
-      "atr_5m_pips": 6.282447100218126,
+      "atr_5m_pips": 5.951452394395253,
       "break_count": null,
       "campaign_continuation_count": 73,
       "num_watch_codes": 3,
-      "num_caution_codes": 1,
+      "num_caution_codes": 2,
       "very_low_atr_warning": false
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-22T14:18:42.289466+00:00"
+  "_persisted_at": "2026-12-22T14:23:42.877057+00:00"
 }

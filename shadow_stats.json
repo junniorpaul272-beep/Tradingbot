@@ -68,22 +68,22 @@
   },
   "EXP7_TIER_ATR": {
     "logged": 261,
-    "resolved": 218,
+    "resolved": 220,
     "wins": 108,
-    "losses": 110,
+    "losses": 112,
     "timed_out": 151,
-    "sum_r": 7.997056646448581,
+    "sum_r": 5.997056646448581,
     "hit_1r": 46,
     "hit_2r": 14,
     "hit_3r": 4
   },
   "EXPE_REJECTED_LIVE": {
     "logged": 1238,
-    "resolved": 1214,
+    "resolved": 1215,
     "wins": 472,
-    "losses": 742,
+    "losses": 743,
     "timed_out": 137,
-    "sum_r": 386.47239850615233,
+    "sum_r": 385.47239850615233,
     "hit_1r": 805,
     "hit_2r": 666,
     "hit_3r": 578
@@ -121,5 +121,5 @@
     "hit_2r": 23,
     "hit_3r": 13
   },
-  "_persisted_at": "2026-12-22T10:12:27.198365+00:00"
+  "_persisted_at": "2026-12-22T10:17:31.565335+00:00"
 }

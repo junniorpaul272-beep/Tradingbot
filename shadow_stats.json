@@ -1,7 +1,7 @@
 {
   "_methodology_version": 2,
   "EXP1_STRUCTURE": {
-    "logged": 636,
+    "logged": 637,
     "resolved": 610,
     "wins": 311,
     "losses": 299,
@@ -12,7 +12,7 @@
     "hit_3r": 8
   },
   "EXP2_FIB": {
-    "logged": 12135,
+    "logged": 12138,
     "resolved": 12033,
     "wins": 3170,
     "losses": 8863,
@@ -45,7 +45,7 @@
     "hit_3r": 0
   },
   "EXP5_ABLATION": {
-    "logged": 1223,
+    "logged": 1224,
     "resolved": 1095,
     "wins": 519,
     "losses": 576,
@@ -121,5 +121,5 @@
     "hit_2r": 23,
     "hit_3r": 13
   },
-  "_persisted_at": "2026-12-23T14:32:32.990618+00:00"
+  "_persisted_at": "2026-12-23T14:37:32.963676+00:00"
 }

@@ -1,51 +1,46 @@
 {
   "open": {
-    "id": "ec4e4ae1abcb",
+    "id": "31d8538b4c2c",
     "methodology_version": 3,
-    "leg_id": "BULLISH|1.27887|1.27309",
-    "opened_at": "2026-12-24T14:07:32.469752+00:00",
-    "bars_open": 11,
-    "last_processed_candle": "2026-12-24T14:50:00+00:00",
+    "leg_id": "BULLISH|1.28076|1.27309",
+    "opened_at": "2026-12-24T15:07:27.161491+00:00",
+    "bars_open": 0,
+    "last_processed_candle": "2026-12-24T14:55:00+00:00",
     "fate": null,
     "resolved_at": null,
     "formation_state": {
       "macro_was_choch": true,
       "macro_leg_direction": "BULLISH",
-      "macro_leg_length_pips": 57.8,
+      "macro_leg_length_pips": 76.7,
       "bos_15m_direction": "BULLISH",
       "bos_15m_break_count": 2,
       "bos_15m_was_choch": true,
-      "atr_pips": 4.18,
+      "atr_pips": 4.95,
       "atr_percentile_15m": 98.2,
       "market_phase": "expansion",
-      "market_phase_age_bars": 36,
-      "measured_move_ratio": 0.681,
+      "market_phase_age_bars": 50,
+      "measured_move_ratio": 0.903,
       "measured_move_bucket": "UNDER_100",
       "transition_cause": "CHOCH",
-      "campaign_extension_multiple": 1.0,
-      "campaign_continuation_count": 1,
+      "campaign_extension_multiple": 1.33,
+      "campaign_continuation_count": 15,
       "atr_bucket": "high_vol",
       "session": "london_ny_overlap",
       "bias_state": "fresh",
       "spike_state": "normal",
-      "trend_strength_atr_mult": 4.57,
+      "trend_strength_atr_mult": 6.2,
       "volatility_state": "expanding",
-      "compression_ratio": 2.15,
-      "pullback_depth_pct": 6.2
+      "compression_ratio": 4.13,
+      "pullback_depth_pct": 1.6
     },
     "tier1_touched_bar": null,
     "tier2_touched_bar": null,
-    "tier3_touched_bar": 1,
+    "tier3_touched_bar": null,
     "timeline": [
       {
         "bar": 0,
         "kind": "formed",
         "detail": "Leg formed \u2014 Bullish (via CHoCH)"
-      },
-      {
-        "bar": 1,
-        "kind": "zone_touch",
-        "detail": "Tier 3 zone touched (CHoCH/BOS aligned)"
       }
     ],
     "_tl_last_break_count": 2,
@@ -65,5 +60,5 @@
     "BEARISH|1.32246|1.31970"
   ],
   "methodology_version": 3,
-  "_persisted_at": "2026-12-24T15:02:24.040088+00:00"
+  "_persisted_at": "2026-12-24T15:07:35.661309+00:00"
 }

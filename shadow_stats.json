@@ -79,13 +79,13 @@
   },
   "EXPE_REJECTED_LIVE": {
     "logged": 1247,
-    "resolved": 1223,
+    "resolved": 1224,
     "wins": 473,
-    "losses": 750,
+    "losses": 751,
     "timed_out": 140,
-    "sum_r": 379.51185563897013,
-    "hit_1r": 807,
-    "hit_2r": 667,
+    "sum_r": 378.51185563897013,
+    "hit_1r": 808,
+    "hit_2r": 668,
     "hit_3r": 578
   },
   "EXP8_CISD": {
@@ -121,5 +121,5 @@
     "hit_2r": 23,
     "hit_3r": 13
   },
-  "_persisted_at": "2026-12-24T10:57:32.810853+00:00"
+  "_persisted_at": "2026-12-24T11:02:49.302078+00:00"
 }

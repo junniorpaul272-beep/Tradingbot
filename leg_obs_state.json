@@ -4,8 +4,8 @@
     "methodology_version": 3,
     "leg_id": "BEARISH|1.28158|1.27338",
     "opened_at": "2026-12-23T15:07:32.726302+00:00",
-    "bars_open": 145,
-    "last_processed_candle": "2026-12-24T09:50:00+00:00",
+    "bars_open": 170,
+    "last_processed_candle": "2026-12-24T11:55:00+00:00",
     "fate": null,
     "resolved_at": null,
     "formation_state": {
@@ -61,10 +61,15 @@
         "bar": 112,
         "kind": "zone_touch",
         "detail": "Tier 2 zone touched (Fib pocket)"
+      },
+      {
+        "bar": 170,
+        "kind": "choch",
+        "detail": "15M CHoCH confirmed"
       }
     ],
-    "_tl_last_break_count": 3,
-    "_tl_choch_active": false,
+    "_tl_last_break_count": 1,
+    "_tl_choch_active": true,
     "_tl_last_phase": "expansion"
   },
   "closed_ids": [
@@ -80,5 +85,5 @@
     "BEARISH|1.32246|1.31970"
   ],
   "methodology_version": 3,
-  "_persisted_at": "2026-12-24T10:02:42.950903+00:00"
+  "_persisted_at": "2026-12-24T12:07:25.827270+00:00"
 }

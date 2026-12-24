@@ -90,14 +90,14 @@
   },
   "EXP8_CISD": {
     "logged": 320,
-    "resolved": 318,
-    "wins": 87,
+    "resolved": 320,
+    "wins": 89,
     "losses": 231,
     "timed_out": 59,
-    "sum_r": -51.74513954303442,
-    "hit_1r": 141,
-    "hit_2r": 82,
-    "hit_3r": 42
+    "sum_r": -45.74513954303442,
+    "hit_1r": 143,
+    "hit_2r": 84,
+    "hit_3r": 44
   },
   "EXP4_POLICY_LAB": {
     "logged": 72,
@@ -121,5 +121,5 @@
     "hit_2r": 23,
     "hit_3r": 13
   },
-  "_persisted_at": "2026-12-24T10:42:25.654719+00:00"
+  "_persisted_at": "2026-12-24T10:47:23.702362+00:00"
 }

@@ -1,11 +1,11 @@
 {
   "open": {
-    "id": "0c6a16b9fd3c",
+    "id": "8cd4d1c63249",
     "methodology_version": 1,
-    "leg_id": "BULLISH|1.28076|1.27309",
-    "opened_at": "2026-12-24T15:04:40.175609+00:00",
-    "bars_open": 11,
-    "last_processed_candle": "2026-12-24T15:50:00+00:00",
+    "leg_id": "BULLISH|1.28249|1.27309",
+    "opened_at": "2026-12-25T07:05:34.927888+00:00",
+    "bars_open": 0,
+    "last_processed_candle": "2026-12-25T06:55:00+00:00",
     "macro_bias": "BULLISH",
     "phase": "expansion",
     "watch_codes": [
@@ -21,8 +21,7 @@
       "15M CHoCH confirming direction",
       "1H volatility expanding",
       "Order block already mitigated",
-      "Low-ATR warning \u2014 5.0p, below the 6p floor",
-      "2.5 ATR from EMA_100 \u2014 extended"
+      "Low-ATR warning \u2014 5.3p, below the 6p floor"
     ],
     "materialized_codes": [],
     "materialized_at_bar": {},
@@ -31,14 +30,14 @@
     "resolved_at": null,
     "tags": {
       "phase": "expansion",
-      "atr_5m_pips": 4.9502431781172875,
-      "break_count": 1,
-      "campaign_continuation_count": 15,
+      "atr_5m_pips": 5.289042616356528,
+      "break_count": 2,
+      "campaign_continuation_count": 1,
       "num_watch_codes": 1,
       "num_caution_codes": 2,
       "very_low_atr_warning": false
     }
   },
   "methodology_version": 1,
-  "_persisted_at": "2026-12-24T15:58:48.674888+00:00"
+  "_persisted_at": "2026-12-25T07:05:37.786259+00:00"
 }

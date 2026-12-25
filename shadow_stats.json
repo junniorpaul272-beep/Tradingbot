@@ -2,23 +2,23 @@
   "_methodology_version": 2,
   "EXP1_STRUCTURE": {
     "logged": 644,
-    "resolved": 617,
+    "resolved": 622,
     "wins": 312,
-    "losses": 305,
-    "timed_out": 488,
-    "sum_r": 22.3566907330513,
-    "hit_1r": 85,
+    "losses": 310,
+    "timed_out": 493,
+    "sum_r": 20.259785519329952,
+    "hit_1r": 86,
     "hit_2r": 23,
     "hit_3r": 8
   },
   "EXP2_FIB": {
     "logged": 12310,
-    "resolved": 12189,
+    "resolved": 12208,
     "wins": 3203,
-    "losses": 8986,
+    "losses": 9005,
     "timed_out": 562,
-    "sum_r": -149.11453033995545,
-    "hit_1r": 7009,
+    "sum_r": -168.11453033995545,
+    "hit_1r": 7018,
     "hit_2r": 4799,
     "hit_3r": 3619
   },
@@ -46,12 +46,12 @@
   },
   "EXP5_ABLATION": {
     "logged": 1237,
-    "resolved": 1106,
-    "wins": 524,
-    "losses": 582,
-    "timed_out": 842,
-    "sum_r": -1.6078260406963105,
-    "hit_1r": 181,
+    "resolved": 1115,
+    "wins": 526,
+    "losses": 589,
+    "timed_out": 851,
+    "sum_r": -3.320209896309336,
+    "hit_1r": 186,
     "hit_2r": 48,
     "hit_3r": 16
   },
@@ -68,36 +68,36 @@
   },
   "EXP7_TIER_ATR": {
     "logged": 270,
-    "resolved": 227,
+    "resolved": 229,
     "wins": 109,
-    "losses": 118,
-    "timed_out": 156,
-    "sum_r": 1.5826887519328001,
-    "hit_1r": 46,
+    "losses": 120,
+    "timed_out": 158,
+    "sum_r": 1.0370018262078726,
+    "hit_1r": 47,
     "hit_2r": 14,
     "hit_3r": 4
   },
   "EXPE_REJECTED_LIVE": {
     "logged": 1250,
-    "resolved": 1224,
+    "resolved": 1227,
     "wins": 473,
-    "losses": 751,
-    "timed_out": 140,
-    "sum_r": 378.51185563897013,
-    "hit_1r": 808,
-    "hit_2r": 668,
+    "losses": 754,
+    "timed_out": 142,
+    "sum_r": 376.9511779363392,
+    "hit_1r": 810,
+    "hit_2r": 669,
     "hit_3r": 578
   },
   "EXP8_CISD": {
     "logged": 321,
-    "resolved": 320,
-    "wins": 89,
+    "resolved": 321,
+    "wins": 90,
     "losses": 231,
     "timed_out": 59,
-    "sum_r": -45.74513954303442,
-    "hit_1r": 143,
-    "hit_2r": 84,
-    "hit_3r": 44
+    "sum_r": -42.74513954303442,
+    "hit_1r": 144,
+    "hit_2r": 85,
+    "hit_3r": 45
   },
   "EXP4_POLICY_LAB": {
     "logged": 74,
@@ -121,5 +121,5 @@
     "hit_2r": 23,
     "hit_3r": 13
   },
-  "_persisted_at": "2026-12-24T15:57:27.735830+00:00"
+  "_persisted_at": "2026-12-25T07:02:43.730812+00:00"
 }
